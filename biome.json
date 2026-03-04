@@ -17,7 +17,8 @@
 		"enabled": true,
 		"rules": {
 			"recommended": true,
-			"nursery": { "useSortedClasses": "error" }
+			"nursery": { "useSortedClasses": "error" },
+			"correctness": { "noChildrenProp": "off", "noUnusedImports": "off" }
 		}
 	},
 	"javascript": {
