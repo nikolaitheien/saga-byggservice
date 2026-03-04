@@ -18,7 +18,11 @@
 		"rules": {
 			"recommended": true,
 			"nursery": { "useSortedClasses": "error" },
-			"correctness": { "noChildrenProp": "off", "noUnusedImports": "off" }
+			"correctness": {
+				"noChildrenProp": "off",
+				"noUnusedImports": "off",
+				"noUnusedVariables": "off"
+			}
 		}
 	},
 	"javascript": {

@@ -1,0 +1,136 @@
+---
+import { ChevronDown, Menu, X } from "lucide-react";
+import logo from "@/assets/logo.svg";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+---
+
+<header 
+    id="site-header" 
+    data-scrolled="false"
+    class="group fixed top-0 z-50 w-full transition-all duration-300 border-none bg-transparent data-[scrolled=true]:bg-background/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:shadow-lg"
+>
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+        
+        <a 
+            href="/#hjem" 
+            aria-label="Saga Byggservice - Hjem" 
+            class="flex items-center transition-opacity hover:opacity-90 rounded-md focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 relative z-[60]"
+        >
+            <img 
+                src={logo.src} 
+                alt="Saga Byggservice Logo" 
+                class="h-10 w-auto transition-all group-data-[scrolled=true]:brightness-0" 
+            />
+        </a>
+        
+        <nav aria-label="Hovednavigasjon (Desktop)" class="hidden md:block">
+            <ul class="flex items-center gap-6">
+                <li class="relative group/dropdown">
+                    <a 
+                        href="/#tjenester" 
+                        class="inline-flex items-center gap-1 px-2 py-1 rounded-md transition-colors text-background hover:text-background/80 group-data-[scrolled=true]:text-foreground group-data-[scrolled=true]:hover:text-foreground/70"
+                        aria-expanded="false"
+                    >
+                        Tjenester
+                        <ChevronDown className="size-4 transition-transform duration-200 group-hover/dropdown:rotate-180" />
+                    </a>
+                    <div class="absolute left-0 top-full pt-2 opacity-0 translate-y-2 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-hover/dropdown:visible transition-all duration-200">
+                        <ul class="w-56 rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md outline-none">
+                            <li><a href="/tjenester/bad" class="block rounded-sm px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground">Totalrenovering av bad</a></li>
+                            <li><a href="/tjenester/tilbygg" class="block rounded-sm px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground">Tilbygg og påbygg</a></li>
+                            <li class="my-1 h-px bg-muted"></li>
+                            <li><a href="/#tjenester" class="block rounded-sm px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Se alle tjenester</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="/#prosjekter" class="px-2 py-1 rounded-md transition-colors text-background hover:text-background/80 group-data-[scrolled=true]:text-foreground group-data-[scrolled=true]:hover:text-foreground/70">Prosjekter</a></li>
+                <li><a href="/#kundeomtaler" class="px-2 py-1 rounded-md transition-colors text-background hover:text-background/80 group-data-[scrolled=true]:text-foreground group-data-[scrolled=true]:hover:text-foreground/70">Kundeomtaler</a></li>
+                <li>
+                    <a href="/#kontakt" class={cn(buttonVariants({ variant: "default", size: "default" }), "transition-all duration-300 shadow-none", "group-data-[scrolled=false]:bg-background group-data-[scrolled=false]:text-foreground hover:group-data-[scrolled=false]:bg-background/90")}>
+                        Kontakt oss
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <button 
+            id="mobile-menu-btn" 
+            class="md:hidden p-2 -mr-2 relative z-[60] text-background group-data-[scrolled=true]:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="Åpne meny"
+        >
+            <Menu className="size-7" />
+        </button>
+    </div>
+</header>
+
+<div id="mobile-menu-backdrop" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none md:hidden"></div>
+
+<div id="mobile-menu-drawer" class="fixed inset-y-0 right-0 z-[70] w-[300px] max-w-[80vw] bg-background border-l border-border p-6 shadow-2xl transition-transform duration-300 translate-x-full md:hidden flex flex-col">
+    <div class="flex items-center justify-between mb-8 mt-4">
+        <span class="font-bold text-xl tracking-tight">Meny</span>
+        <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Lukk meny">
+            <X className="size-6" />
+        </button>
+    </div>
+
+    <nav aria-label="Hovednavigasjon (Mobil)" class="flex flex-col gap-6 overflow-y-auto">
+        <div class="space-y-3">
+            <p class="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Tjenester</p>
+            <div class="flex flex-col gap-3 pl-4 border-l-2 border-muted">
+                <a href="/tjenester/bad" class="mobile-link text-lg font-medium transition-colors hover:text-primary">Totalrenovering av bad</a>
+                <a href="/tjenester/tilbygg" class="mobile-link text-lg font-medium transition-colors hover:text-primary">Tilbygg og påbygg</a>
+                <a href="/#tjenester" class="mobile-link text-lg font-medium text-muted-foreground transition-colors hover:text-primary">Se alle tjenester</a>
+            </div>
+        </div>
+        
+        <a href="/#prosjekter" class="mobile-link text-lg font-semibold transition-colors hover:text-primary">Prosjekter</a>
+        <a href="/#kundeomtaler" class="mobile-link text-lg font-semibold transition-colors hover:text-primary">Kundeomtaler</a>
+        
+        <div class="mt-auto pt-8 pb-4">
+            <a href="/#kontakt" class={`mobile-link w-full ${cn(buttonVariants({ variant: "default", size: "lg" }))}`}>
+                Kontakt oss
+            </a>
+        </div>
+    </nav>
+</div>
+
+<script>
+    const header = document.getElementById('site-header');
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const backdrop = document.getElementById('mobile-menu-backdrop');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    
+    const onScroll = () => {
+        if (window.scrollY > 50) {
+            header?.setAttribute('data-scrolled', 'true');
+        } else {
+            header?.setAttribute('data-scrolled', 'false');
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); 
+
+    const openMenu = () => {
+        drawer?.classList.remove('translate-x-full');
+        backdrop?.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden'; 
+    };
+
+    const closeMenu = () => {
+        drawer?.classList.add('translate-x-full');
+        backdrop?.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = ''; 
+    };
+
+    mobileBtn?.addEventListener('click', openMenu);
+    closeBtn?.addEventListener('click', closeMenu);
+    backdrop?.addEventListener('click', closeMenu);
+
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+</script>

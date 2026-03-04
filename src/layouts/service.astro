@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import Contact from "@/components/sections/contact.astro";
+import Layout from "@/layouts/layout.astro";
+
+const {
+	title,
+	description,
+	image,
+	heroTitle,
+	heroSubtitle,
+	contactTitle,
+	contactDescription,
+} = Astro.props;
+---
+
+<Layout title={title} description={description}>
+    <div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
+        <Image 
+            src={image} 
+            alt={heroTitle} 
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+        />
+        <div class="absolute inset-0 bg-black/60"></div> 
+        
+        <div class="relative z-10 text-center px-6 mt-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+                {heroTitle}
+            </h1>
+            {heroSubtitle && (
+                <p class="text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
+                    {heroSubtitle}
+                </p>
+            )}
+        </div>
+    </div>
+
+    <main class="py-16 md:py-24 bg-background">
+        <article class="max-w-4xl mx-auto px-6">
+            <slot />
+        </article>
+    </main>
+
+    <Contact title={contactTitle} description={contactDescription} />
+</Layout>

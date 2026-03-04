@@ -1,33 +1,18 @@
 ---
-import "@/styles/global.css";
 import Contact from "@/components/sections/contact.astro";
 import Hero from "@/components/sections/hero.astro";
 import Projects from "@/components/sections/projects.astro";
 import Services from "@/components/sections/services.astro";
 import Testimonials from "@/components/sections/testimonials.astro";
+import Layout from "@/layouts/layout.astro";
 ---
 
-<!doctype html>
-<html lang="no" class="dark scroll-smooth">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Saga Byggservice - Over 20 års erfaring med totalrenovering av bolig i Drøbak, Nesodden, Ås og Vestby." />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <title>Saga Byggservice | Din tømrer i Drøbak</title>
-    </head>
-    <body class="bg-background text-foreground antialiased font-inter">
-        
-        <main>
-            <Hero />
-            <Services />
-            <Projects />
-            <Testimonials />
-            <Contact />
-        </main>
-
-        <footer class="py-8 bg-background border-t border-border text-center text-muted-foreground text-sm">
-            <p>&copy; 2026 Saga Byggservice AS. Alle rettigheter reservert.</p>
-        </footer>
-    </body>
-</html>
+<Layout>
+    <main>
+        <Hero />
+        <Services />
+        <Projects />
+        <Testimonials />
+        <Contact />
+    </main>
+</Layout>

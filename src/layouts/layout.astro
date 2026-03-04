@@ -1,0 +1,35 @@
+---
+import "@/styles/global.css";
+import Navbar from "@/components/navbar.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Saga Byggservice | Din tømrer i Drøbak",
+	description = "Saga Byggservice - Over 20 års erfaring med totalrenovering av bolig i Drøbak, Nesodden, Ås og Vestby.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="no" class="scroll-smooth scroll-pt-16">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content={description} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <title>{title}</title>
+    </head>
+    <body class="bg-background text-foreground antialiased font-inter">
+        
+        <Navbar />
+        
+        <slot />
+
+        <footer class="py-8 bg-background border-t border-border text-center text-muted-foreground text-sm">
+            <p>&copy; 2026 Saga Byggservice AS. Alle rettigheter reservert.</p>
+        </footer>
+    </body>
+</html>
