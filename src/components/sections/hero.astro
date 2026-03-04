@@ -1,6 +1,5 @@
 ---
 import { getImage } from "astro:assets";
-import { Hammer } from "lucide-react";
 import hero1 from "@/assets/hero_1.avif";
 import hero2 from "@/assets/hero_2.avif";
 import hero3 from "@/assets/hero_3.avif";
@@ -24,11 +23,6 @@ const optHero3 = await getImage({ src: hero3, format: "avif" });
 
     <div class="max-w-6xl mx-auto px-6 w-full z-10 text-white">
         <div class="space-y-8 max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium backdrop-blur-md">
-                <Hammer className="size-4" />
-                <span>Saga Byggservice AS</span>
-            </div>
-            
             <h1 class="text-5xl md:text-7xl font-bold tracking-tight">
                 Håndverk med <br /> 
                 <span class="text-primary">stolthet</span>

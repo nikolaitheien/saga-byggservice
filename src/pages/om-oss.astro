@@ -1,0 +1,146 @@
+---
+import { Image } from "astro:assets";
+import aboutUsImg from "@/assets/about_us.avif";
+import jonasImg from "@/assets/jonas.avif";
+import mariusImg from "@/assets/marius.avif";
+import Testimonials from "@/components/sections/testimonials.astro";
+import Layout from "@/layouts/layout.astro";
+---
+
+<Layout title="Om oss - Saga Byggservice">
+  {/* Fjernet breddebegrensninger fra main */}
+  <main>
+    
+    {/* 1. HERO SEKSJON */}
+    <section class="py-24 sm:py-32">
+      {/* Inner wrapper for innholdsbegrensning */}
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-16 lg:gap-x-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              Håndverk av ypperste kvalitet i Follo
+            </h1>
+            <p class="text-xl leading-relaxed text-foreground font-medium">
+              Vi er ditt lokale tømrerfirma som utfører store og små oppdrag i Drøbak, Nesodden, Ås og Vestby. For oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den best mulig – sammen med deg.
+            </p>
+            <p class="text-base leading-relaxed text-muted-foreground">
+              Saga Byggservice ble grunnlagt i 2004 med en enkel visjon: å levere solid håndverk i vår egen region. Det som startet som et lite tømrerfirma i Drøbak, har i dag vokst til et anerkjent byggefirma med et dedikert team av fagfolk og hundrevis av fornøyde kunder. Vi har høy yrkesstolthet, lever av vårt ettermæle, og har til og med en egen lakkavdeling for avanserte fargeløsninger.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 relative mt-10 lg:mt-0">
+            <div class="absolute -inset-y-6 -inset-x-6 bg-muted border border-border rounded-3xl transform rotate-3 -z-10 hidden sm:block transition-colors"></div>
+            <Image 
+              src={aboutUsImg} 
+              alt="Tømrere fra Saga Byggservice i arbeid" 
+              class="relative rounded-2xl shadow-xl border border-border object-cover w-full h-auto aspect-[4/5]" 
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 2. VERDIER / HVORFOR VELGE OSS - Full bredde med subtil bakgrunn */}
+    <section class="py-24 bg-muted/30 border-y border-border">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold tracking-tight text-foreground">
+            Hvorfor velge Saga Byggservice?
+          </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <article class="bg-card text-card-foreground p-8 rounded-2xl border border-border shadow-sm flex flex-col hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold mb-4">Kvalitet fremfor hastighet</h3>
+            <p class="text-muted-foreground flex-grow leading-relaxed">
+              Hvert prosjekt får den tiden det fortjener. Vi benytter kun godkjente materialer og arbeider etter gjeldende bransjestandarder for varige løsninger og høy finish.
+            </p>
+          </article>
+
+          <article class="bg-card text-card-foreground p-8 rounded-2xl border border-border shadow-sm flex flex-col hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold mb-4">Tett og åpen dialog</h3>
+            <p class="text-muted-foreground flex-grow leading-relaxed">
+              Kommunikasjon er kjernen i et godt resultat. Du får tydelige avtaler, strukturert prosjektstyring og en fast kontaktperson gjennom hele byggeprosessen.
+            </p>
+          </article>
+
+          <article class="bg-card text-card-foreground p-8 rounded-2xl border border-border shadow-sm flex flex-col hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold mb-4">Ingen overraskelser</h3>
+            <p class="text-muted-foreground flex-grow leading-relaxed">
+              Du velger selv om du foretrekker timepris eller fastpris. Uansett får du et tydelig og transparent tilbud helt uten skjulte kostnader.
+            </p>
+          </article>
+
+          <article class="bg-card text-card-foreground p-8 rounded-2xl border border-border shadow-sm flex flex-col hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold mb-4">Ansvar og garanti</h3>
+            <p class="text-muted-foreground flex-grow leading-relaxed">
+              Vi gir garanti på alt utført arbeid i henhold til norsk lovverk og sørger for all nødvendig dokumentasjon. Skulle noe oppstå, tar vi alltid ansvar.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {/* 3. TEAM SEKSJON */}
+    <section class="py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-foreground">Møt Teamet</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div class="bg-card text-card-foreground p-8 rounded-2xl border border-border text-center shadow-sm hover:shadow-md transition-shadow">
+            <Image 
+              src={mariusImg} 
+              alt="Marius Andreassen - Daglig leder i Saga Byggservice" 
+              class="w-40 h-40 rounded-full mx-auto object-cover mb-6 border-4 border-background shadow-md" 
+            />
+            <h3 class="text-2xl font-bold text-foreground">Marius Andreassen</h3>
+            <p class="text-primary font-medium mb-4">Daglig leder</p>
+            <div class="text-muted-foreground space-y-2">
+              <p><a href="tel:+4797579899" class="hover:text-primary transition-colors">+47 975 79 899</a></p>
+              <p><a href="mailto:sagabyggservice@gmail.com" class="hover:text-primary transition-colors">sagabyggservice@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="bg-card text-card-foreground p-8 rounded-2xl border border-border text-center shadow-sm hover:shadow-md transition-shadow">
+            <Image 
+              src={jonasImg} 
+              alt="Jonas Rosseid - Prosjektleder i Saga Byggservice" 
+              class="w-40 h-40 rounded-full mx-auto object-cover mb-6 border-4 border-background shadow-md" 
+            />
+            <h3 class="text-2xl font-bold text-foreground">Jonas Rosseid</h3>
+            <p class="text-primary font-medium mb-4">Prosjektleder</p>
+            <div class="text-muted-foreground space-y-2">
+              <p><a href="tel:+4793861558" class="hover:text-primary transition-colors">+47 938 61 558</a></p>
+              <p><a href="mailto:sagabyggservice.jonas@gmail.com" class="hover:text-primary transition-colors">sagabyggservice.jonas@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 4. KUNDEOMTALER (Denne må kanskje også oppdateres innvendig) */}
+    <Testimonials bgColor="bg-muted/50" />
+
+    {/* 5. CALL TO ACTION - Full bredde med Primary farge */}
+    <section class="bg-primary text-primary-foreground py-24 border-t border-border mt-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-6">
+          Klar for å starte ditt neste prosjekt?
+        </h2>
+        <p class="text-lg leading-relaxed text-primary-foreground/90 mb-10 max-w-2xl mx-auto">
+          Ta kontakt med oss for en uforpliktende prat og en befaring. Vi er klare til å hjelpe deg med å realisere dine byggeplaner i Follo.
+        </p>
+        <a 
+          href="/kontakt" 
+          class="inline-flex items-center justify-center rounded-lg bg-background px-8 py-4 text-base font-bold text-foreground shadow-sm hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition-colors border border-border"
+        >
+          Kontakt oss i dag
+        </a>
+      </div>
+    </section>
+
+  </main>
+</Layout>

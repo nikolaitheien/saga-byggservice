@@ -1,4 +1,5 @@
 ---
+import AboutUs from "@/components/sections/about-us.astro";
 import Contact from "@/components/sections/contact.astro";
 import Hero from "@/components/sections/hero.astro";
 import Projects from "@/components/sections/projects.astro";
@@ -7,11 +8,12 @@ import Testimonials from "@/components/sections/testimonials.astro";
 import Layout from "@/layouts/layout.astro";
 ---
 
-<Layout>
+<Layout isTransparentHero={true}>
     <main>
         <Hero />
         <Services />
         <Projects />
+        <AboutUs />
         <Testimonials />
         <Contact />
     </main>
