@@ -1,0 +1,49 @@
+---
+import { Mail, Phone } from "lucide-react";
+import ContactForm from "@/components/contact-form";
+---
+
+<section id="kontakt" class="py-24 md:py-32 bg-muted/30">
+    <div class="max-w-6xl mx-auto px-6">
+        
+        <header class="mb-16 text-center max-w-2xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Ta kontakt for en prat</h2>
+            <p class="text-muted-foreground mt-4 text-lg">
+                Fyll ut skjemaet under for en uforpliktende befaring, eller slå på tråden.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            
+            <div class="space-y-8">
+                <div class="flex items-center gap-4 p-6 rounded-2xl bg-card border border-border shadow-sm">
+                    <div class="p-3 rounded-xl bg-primary/10">
+                        <Phone className="size-6 text-primary" />
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold">Ring Jonas</h3>
+                        <p class="text-muted-foreground mt-1">+47 123 45 678</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4 p-6 rounded-2xl bg-card border border-border shadow-sm">
+                    <div class="p-3 rounded-xl bg-primary/10">
+                        <Mail className="size-6 text-primary" />
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold">Send e-post</h3>
+                        <p class="text-muted-foreground mt-1">post@sagabygg.no</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute -inset-1 bg-linear-to-r from-primary/20 to-blue-500/20 rounded-3xl blur-2xl opacity-50"></div>
+                <div class="relative bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl p-6 md:p-8 shadow-2xl">
+                    <ContactForm client:load />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
