@@ -1,0 +1,64 @@
+---
+import { X } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+---
+
+<div id="mobile-menu-backdrop" class="fixed inset-0 z-60 bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none md:hidden"></div>
+
+<div id="mobile-menu-drawer" class="fixed inset-y-0 right-0 z-70 w-75 max-w-[80vw] bg-background border-l border-border p-6 shadow-2xl transition-transform duration-300 translate-x-full md:hidden flex flex-col">
+    <div class="flex items-center justify-between mb-8 mt-4">
+        <span class="font-bold text-xl tracking-tight">Meny</span>
+        <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Lukk meny">
+            <X className="size-6" />
+        </button>
+    </div>
+
+    <nav aria-label="Hovednavigasjon (Mobil)" class="flex flex-col gap-6 overflow-y-auto">
+        <div class="space-y-3">
+            <p class="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Tjenester</p>
+            <div class="flex flex-col gap-3 pl-4 border-l-2 border-muted">
+                <a href="/tjenester/bad" class="mobile-link text-lg font-medium transition-colors hover:text-primary">Totalrenovering av bad</a>
+                <a href="/tjenester/tilbygg" class="mobile-link text-lg font-medium transition-colors hover:text-primary">Tilbygg og påbygg</a>
+                <a href="/#tjenester" class="mobile-link text-lg font-medium text-muted-foreground transition-colors hover:text-primary">Se alle tjenester</a>
+            </div>
+        </div>
+        
+        <a href="/#prosjekter" class="mobile-link text-lg font-semibold transition-colors hover:text-primary">Prosjekter</a>
+        <a href="/#kundeomtaler" class="mobile-link text-lg font-semibold transition-colors hover:text-primary">Kundeomtaler</a>
+        
+        <div class="mt-auto pt-8 pb-4">
+            <a href="/#kontakt" class={`mobile-link w-full ${cn(buttonVariants({ variant: "default", size: "lg" }))}`}>
+                Kontakt oss
+            </a>
+        </div>
+    </nav>
+</div>
+
+<script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const backdrop = document.getElementById('mobile-menu-backdrop');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    
+    const openMenu = () => {
+        drawer?.classList.remove('translate-x-full');
+        backdrop?.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden'; 
+    };
+
+    const closeMenu = () => {
+        drawer?.classList.add('translate-x-full');
+        backdrop?.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = ''; 
+    };
+
+    mobileBtn?.addEventListener('click', openMenu);
+    closeBtn?.addEventListener('click', closeMenu);
+    backdrop?.addEventListener('click', closeMenu);
+
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+</script>
