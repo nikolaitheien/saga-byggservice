@@ -3,11 +3,18 @@ import { Menu } from "lucide-react";
 import logo from "@/assets/logo.svg";
 import DesktopNav from "@/components/navigation/desktop.astro";
 import MobileDrawer from "@/components/navigation/mobile.astro";
+
+interface Props {
+	isTransparentHero?: boolean;
+}
+
+const { isTransparentHero = false } = Astro.props;
 ---
 
 <header 
     id="site-header" 
-    data-scrolled="false"
+    data-scrolled={isTransparentHero ? "false" : "true"}
+    data-transparent-hero={isTransparentHero.toString()}
     class="group fixed top-0 z-50 w-full transition-all duration-300 border-none bg-transparent data-[scrolled=true]:bg-background/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:shadow-lg"
 >
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -40,15 +47,18 @@ import MobileDrawer from "@/components/navigation/mobile.astro";
 
 <script>
     const header = document.getElementById('site-header');
+    const isTransparentHero = header?.getAttribute('data-transparent-hero') === 'true';
     
-    const onScroll = () => {
-        if (window.scrollY > 50) {
-            header?.setAttribute('data-scrolled', 'true');
-        } else {
-            header?.setAttribute('data-scrolled', 'false');
-        }
-    };
+    if (isTransparentHero && header) {
+        const onScroll = () => {
+            if (window.scrollY > 50) {
+                header.setAttribute('data-scrolled', 'true');
+            } else {
+                header.setAttribute('data-scrolled', 'false');
+            }
+        };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); 
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll(); 
+    }
 </script>

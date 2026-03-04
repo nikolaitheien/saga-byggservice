@@ -17,15 +17,15 @@ import { cn } from "@/lib/utils";
             </a>
             <div class="absolute left-0 top-full pt-2 opacity-0 translate-y-2 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-hover/dropdown:visible transition-all duration-200">
                 <ul class="w-56 rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md outline-none">
-                    <li><a href="/tjenester/bad" class="block rounded-sm px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground">Totalrenovering av bad</a></li>
+                    <li><a href="/tjenester/bad" class="block rounded-sm px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground">Bad</a></li>
                     <li><a href="/tjenester/tilbygg" class="block rounded-sm px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground">Tilbygg og påbygg</a></li>
-                    <li class="my-1 h-px bg-muted"></li>
-                    <li><a href="/#tjenester" class="block rounded-sm px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Se alle tjenester</a></li>
                 </ul>
             </div>
         </li>
         <li><a href="/#prosjekter" class="px-2 py-1 rounded-md transition-colors text-background hover:text-background/80 group-data-[scrolled=true]:text-foreground group-data-[scrolled=true]:hover:text-foreground/70">Prosjekter</a></li>
         <li><a href="/#kundeomtaler" class="px-2 py-1 rounded-md transition-colors text-background hover:text-background/80 group-data-[scrolled=true]:text-foreground group-data-[scrolled=true]:hover:text-foreground/70">Kundeomtaler</a></li>
+        <li><a href="/om-oss" class="px-2 py-1 rounded-md transition-colors text-background hover:text-background/80 group-data-[scrolled=true]:text-foreground group-data-[scrolled=true]:hover:text-foreground/70">Om oss</a></li>
+
         <li>
             <a href="/#kontakt" class={cn(buttonVariants({ variant: "default", size: "default" }), "transition-all duration-300 shadow-none", "group-data-[scrolled=false]:bg-background group-data-[scrolled=false]:text-foreground hover:group-data-[scrolled=false]:bg-background/90")}>
                 Kontakt oss

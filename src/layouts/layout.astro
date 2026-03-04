@@ -1,15 +1,18 @@
 ---
 import "@/styles/global.css";
-import Navbar from "@/components/navbar.astro";
+import Footer from "@/components/footer.astro";
+import Navbar from "@/components/navigation/navbar.astro";
 
 interface Props {
 	title?: string;
 	description?: string;
+	isTransparentHero?: boolean;
 }
 
 const {
 	title = "Saga Byggservice | Din tømrer i Drøbak",
 	description = "Saga Byggservice - Over 20 års erfaring med totalrenovering av bolig i Drøbak, Nesodden, Ås og Vestby.",
+	isTransparentHero = false,
 } = Astro.props;
 ---
 
@@ -24,12 +27,10 @@ const {
     </head>
     <body class="bg-background text-foreground antialiased font-inter">
         
-        <Navbar />
+        <Navbar isTransparentHero={isTransparentHero} />
         
         <slot />
 
-        <footer class="py-8 bg-background border-t border-border text-center text-muted-foreground text-sm">
-            <p>&copy; 2026 Saga Byggservice AS. Alle rettigheter reservert.</p>
-        </footer>
+        <Footer />
     </body>
 </html>
