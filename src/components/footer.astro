@@ -1,110 +1,95 @@
 ---
-import { BriefcaseBusiness, Clock, Mail, MapPin, Phone } from "lucide-react";
+import briefcaseIcon from "@/assets/icons/briefcase.svg";
+import clockIcon from "@/assets/icons/clock.svg";
+import facebookIcon from "@/assets/icons/facebook.svg";
+import instagramIcon from "@/assets/icons/instagram.svg";
+import mailIcon from "@/assets/icons/mail.svg";
+import mapPinIcon from "@/assets/icons/map-pin.svg";
+import phoneIcon from "@/assets/icons/phone.svg";
 import logo from "@/assets/logo.svg";
 
 const currentYear = new Date().getFullYear();
+
+const linkClasses = `
+  hover:text-foreground hover:underline transition-colors 
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 
+  rounded-sm
+`;
+
+const navLinks = [
+	{ href: "/#hjem", label: "Hjem" },
+	{ href: "/#tjenester", label: "Tjenester" },
+	{ href: "/prosjekter", label: "Tidligere prosjekter" },
+	{ href: "/om-oss", label: "Om oss" },
+	{ href: "/kontakt", label: "Kontakt oss" },
+];
+
+const iconStyle = "size-5 shrink-0 opacity-70 brightness-100 invert-0";
 ---
 
-<footer class="bg-secondary/80 border-t border-border mt-16">
+<footer class="bg-taupe-500/40">
     <div class="max-w-6xl mx-auto px-6 py-12 md:py-16">
-        {/* Changed to 4 columns on desktop */}
         <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
             
-            {/* Column 1: Brand & Description - Spans 2 columns (50%) */}
             <div class="flex flex-col gap-4 md:col-span-2">
                 <a href="/#hjem" class="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md w-fit">
-                    <img 
-                        src={logo.src} 
-                        alt="Saga Byggservice Logo" 
-                        class="h-10 w-auto brightness-0" 
-                    />
+                    <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" />
                 </a>
                 <p class="text-sm text-muted-foreground leading-relaxed max-w-sm">
-                    Saga Byggservice leverer håndverk av høy kvalitet. Vi hjelper deg med alt fra små oppussingsprosjekter til store totalrenoveringer. Din trygghet, vårt ansvar.
-                    Din spesialist på totalrenovering av bolig i Follo-regionen. Med over 20 års erfaring leverer vi håndverk av høyeste kvalitet.
+                    Saga Byggservice leverer håndverk av høy kvalitet i Follo-regionen. Med over 20 års erfaring hjelper vi deg med alt fra oppussing til totalrenovering.
                 </p>
             </div>
 
-            {/* Column 2: Contact Info - Spans 1 column (25%) */}
             <div>
-                <h3 class="font-semibold text-foreground mb-4">KONTAKT OSS</h3>
-                <ul class="space-y-4 text-sm text-muted-foreground">
-                    
-                    <li class="flex items-center gap-3">
-                        <Phone className="size-5 shrink-0 text-foreground/70" />
-                        <a href="tel:+4700000000" class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
-                            +47 XX XX XX XX
-                        </a>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <Mail className="size-5 shrink-0 text-foreground/70" />
-                        <a href="mailto:post@sagabyggservice.no" class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
-                            sagabyggservice@gmail.no
-                        </a>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <MapPin className="size-5 shrink-0 text-foreground/70" />
-                        <a 
-                            href="https://share.google/4Ir5mLJgiMnUaTlbd" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                        >
-                            Holterteigen 9C, 1444
-                        </a>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <Clock className="size-5 shrink-0 text-foreground/70" />
-                        <span>Man - Fre: 08:00 - 16:00</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <BriefcaseBusiness className="size-5 shrink-0 text-foreground/70" />
-                        <span>Org.nr: 914 617 974</span>
-                    </li>
-                    <li class="flex items-center gap-4 pt-2">
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
-                            {/* Inline SVG replacing Lucide Facebook */}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                            </svg>
-                        </a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
-                            {/* Inline SVG replacing Lucide Instagram */}
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5">
-                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                            </svg>
-                        </a>
-                    </li>
-                </ul>
+                <h2 class="font-semibold text-foreground mb-4 text-base">KONTAKT OSS</h2>
+                <address class="not-italic">
+                    <ul class="space-y-4 text-sm text-muted-foreground">
+                        <li class="flex items-center gap-3">
+                            <img src={phoneIcon.src} class={iconStyle} alt="" aria-hidden="true" />
+                            <a href="tel:+4700000000" class="hover:text-foreground transition-colors">+47 XX XX XX XX</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <img src={mailIcon.src} class={iconStyle} alt="" aria-hidden="true" />
+                            <a href="mailto:post@sagabyggservice.no" class="hover:text-foreground transition-colors">post@sagabyggservice.no</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <img src={mapPinIcon.src} class={iconStyle} alt="" aria-hidden="true" />
+                            <a href="https://share.google/4Ir5mLJgiMnUaTlbd" target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">
+                                Holterteigen 9C, 1444 Drøbak
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <img src={clockIcon.src} class={iconStyle} alt="" aria-hidden="true" />
+                            <span>Man - Fre: 08:00 - 16:00</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <img src={briefcaseIcon.src} class={iconStyle} alt="" aria-hidden="true" />
+                            <span>Org.nr: 914 617 974</span>
+                        </li>
+                        <li class="flex items-center gap-4 pt-2">
+                            <a href="https://facebook.com" aria-label="Facebook" class="opacity-70 hover:opacity-100 transition-opacity">
+                                <img src={facebookIcon.src} class="size-5" alt="" />
+                            </a>
+                            <a href="https://instagram.com" aria-label="Instagram" class="opacity-70 hover:opacity-100 transition-opacity">
+                                <img src={instagramIcon.src} class="size-5" alt="" />
+                            </a>
+                        </li>
+                    </ul>
+                </address>
             </div>
 
-            {/* Column 3: Navigation - Spans 1 column (25%) */}
             <div>
-                <h3 class="font-semibold text-foreground mb-4">NAVIGASJON</h3>
-                <ul class="space-y-3 text-sm text-muted-foreground">
-                    <li>
-                        <a href="/#hjem" class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Hjem</a>
-                    </li>
-                    <li>
-                        <a href="/#tjenester" class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Tjenester</a>
-                    </li>
-                    <li>
-                        <a href="/#prosjekter" class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Tidligere prosjekter</a>
-                    </li>
-                    <li>
-                        <a href="/om-oss" class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Om oss</a>
-                    </li>
-                    <li>
-                        <a href="/#kontakt" class="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">Kontakt oss</a>
-                    </li>
-                </ul>
+                <h2 class="font-semibold text-foreground mb-4 text-base">NAVIGASJON</h2>
+                <nav aria-label="Footer navigasjon">
+                    <ul class="space-y-3 text-sm text-muted-foreground">
+                        {navLinks.map((link) => (
+                            <li><a href={link.href} class={linkClasses}>{link.label}</a></li>
+                        ))}
+                    </ul>
+                </nav>
             </div>
-
         </div>
         
-        {/* Bottom Bar / Copyright */}
         <div class="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
             <p>&copy; {currentYear} Saga Byggservice. Med enerett.</p>
         </div>

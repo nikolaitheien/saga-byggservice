@@ -24,6 +24,30 @@ const {
         <meta name="description" content={description} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <title>{title}</title>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "GeneralContractor",
+                "name": "Saga Byggservice",
+                "url": "https://www.sagabyggservice.no",
+                "logo": "https://www.sagabyggservice.no/logo.svg",
+                "telephone": "+4700000000",
+                "email": "sagabyggservice@gmail.no",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Holterteigen 9C",
+                    "postalCode": "1444",
+                    "addressLocality": "Drøbak", 
+                    "addressCountry": "NO"
+                },
+                "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                    "opens": "08:00",
+                    "closes": "16:00"
+                }
+            }
+        </script>
     </head>
     <body class="bg-background text-foreground antialiased font-inter">
         

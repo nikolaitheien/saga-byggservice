@@ -1,6 +1,6 @@
 ---
-import { Mail, Phone } from "lucide-react";
-import ContactForm from "@/components/contact-form";
+import mailIcon from "@/assets/icons/mail.svg";
+import phoneIcon from "@/assets/icons/phone.svg";
 
 interface Props {
 	title?: string;
@@ -13,55 +13,63 @@ const {
 } = Astro.props;
 ---
 
-<section id="kontakt" class="py-20 bg-slate-50 border-y border-slate-200">
-  <div class="max-w-5xl mx-auto px-6">
+<section id="kontakt" class="py-20 bg-secondary/30 border-y border-border">
+<div class="max-w-5xl mx-auto px-6">
     
     <header class="mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">{title}</h2>
-      <p class="text-slate-600 mt-4 text-lg max-w-2xl">
-        {description}
-      </p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground">{title}</h2>
+        <p class="text-muted-foreground mt-4 text-lg max-w-2xl">
+            {description}
+        </p>
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
-      
-      <div class="lg:col-span-3 bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
-        <ContactForm client:load />
-      </div>
+    
+    {/* Left Side: Placeholder for the form */}
+    <div class="lg:col-span-3 bg-card p-8 rounded-xl border border-border shadow-sm flex flex-col justify-center items-center text-center space-y-4">
+        <div class="p-4 rounded-full bg-secondary">
+             <img src={mailIcon.src} class="size-8 opacity-50" alt="" />
+        </div>
+        <div>
+            <p class="font-medium text-foreground">Kontaktskjema kommer snart</p>
+            <p class="text-sm text-muted-foreground max-w-xs">Vi jobber med å sette opp en lynrask løsning for direkte henvendelser.</p>
+        </div>
+    </div>
 
-      <div class="lg:col-span-2 space-y-6">
+    {/* Right Side: Direct Contact */}
+    <div class="lg:col-span-2 space-y-6">
         <div class="relative py-4">
             <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                <div class="w-full border-t border-slate-200"></div>
+                <div class="w-full border-t border-border"></div>
             </div>
             <div class="relative flex justify-center lg:justify-start">
-                <span class="bg-slate-50 pr-4 text-sm font-medium text-slate-500 uppercase tracking-wider">Eller kontakt oss direkte</span>
+                <span class="bg-secondary/30 pr-4 text-xs font-semibold text-muted-foreground uppercase tracking-widest">Eller kontakt oss direkte</span>
             </div>
         </div>
 
         <div class="space-y-4">
-          <a href="tel:+4712345678" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-white hover:shadow-md transition-all border border-transparent hover:border-slate-200">
-            <div class="p-3 rounded-full bg-slate-100 group-hover:bg-primary/10">
-              <Phone className="size-5 text-slate-700 group-hover:text-primary" />
-            </div>
-            <div>
-              <p class="text-sm font-medium text-slate-500">Ring Jonas</p>
-              <p class="text-lg font-bold text-slate-900">+47 123 45 678</p>
-            </div>
-          </a>
+            <a href="tel:+4712345678" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-card hover:shadow-md transition-all border border-transparent hover:border-border">
+                <div class="p-3 rounded-full bg-secondary group-hover:bg-primary/10 transition-colors">
+                    <img src={phoneIcon.src} class="size-5 shrink-0 opacity-70" alt="" aria-hidden="true" />
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-muted-foreground">Ring Jonas</p>
+                    <p class="text-lg font-bold text-foreground">+47 123 45 678</p>
+                </div>
+            </a>
 
-          <a href="mailto:post@sagabygg.no" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-white hover:shadow-md transition-all border border-transparent hover:border-slate-200">
-            <div class="p-3 rounded-full bg-slate-100 group-hover:bg-primary/10">
-              <Mail className="size-5 text-slate-700 group-hover:text-primary" />
-            </div>
-            <div>
-              <p class="text-sm font-medium text-slate-500">Send e-post</p>
-              <p class="text-lg font-bold text-slate-900">post@sagabygg.no</p>
-            </div>
-          </a>
+            <a href="mailto:post@sagabyggservice.no" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-card hover:shadow-md transition-all border border-transparent hover:border-border">
+                <div class="p-3 rounded-full bg-secondary group-hover:bg-primary/10 transition-colors">
+                    <img src={mailIcon.src} class="size-5 shrink-0 opacity-70" alt="" aria-hidden="true" />
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-muted-foreground">Send e-post</p>
+                    <p class="text-lg font-bold text-foreground">post@sagabyggservice.no</p>
+                </div>
+            </a>
         </div>
-      </div>
+    </div>
 
     </div>
-  </div>
+</div>
 </section>

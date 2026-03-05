@@ -1,6 +1,4 @@
 ---
-import { X } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 ---
 
@@ -10,7 +8,7 @@ import { cn } from "@/lib/utils";
     <div class="flex items-center justify-between mb-8 mt-4">
         <span class="font-bold text-xl tracking-tight">Meny</span>
         <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Lukk meny">
-            <X className="size-6" />
+            X
         </button>
     </div>
 
@@ -27,7 +25,7 @@ import { cn } from "@/lib/utils";
         <a href="/#kundeomtaler" class="mobile-link text-lg font-semibold transition-colors hover:text-primary">Kundeomtaler</a>
         
         <div class="mt-auto pt-8 pb-4">
-            <a href="/#kontakt" class={`mobile-link w-full ${cn(buttonVariants({ variant: "default", size: "lg" }))}`}>
+            <a href="/#kontakt" class="mobile-link w-full">
                 Kontakt oss
             </a>
         </div>

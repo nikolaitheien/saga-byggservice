@@ -1,4 +1,6 @@
 ---
+import quotation_mark from "@/assets/quotation_mark.svg";
+
 interface Props {
 	bgColor?: string;
 }
@@ -52,94 +54,94 @@ const reviews = [
 ---
 
 <section class={`py-16 ${bgColor}`}>
-  <div class="container mx-auto px-4 max-w-7xl">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Hva sier kundene våre?</h2>
-      <p class="text-lg text-muted-foreground max-w-2xl mx-auto">Vi lever av vårt ettermæle. Her er noen ord fra folk vi har jobbet med.</p>
-    </div>
+    <div class="container mx-auto px-4 max-w-7xl">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Hva sier kundene våre?</h2>
+            <p class="text-lg text-muted-foreground max-w-2xl mx-auto">Vi lever av vårt ettermæle. Her er noen ord fra folk vi har jobbet med.</p>
+        </div>
 
-    <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
-      
-      {reviews.map((review) => (
-        <div class="review-card group relative bg-card text-card-foreground p-8 rounded-2xl shadow-sm border border-border/50 flex flex-col shrink-0 w-[85vw] md:w-112.5 min-h-105 snap-center transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-1">
-          
-		  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-8 right-8 w-5 h-5 text-border transition-colors duration-300 group-hover:text-primary/30">
-            <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
-            <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
-          </svg>
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pt-4 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
+        {reviews.map((review) => (
+            <div class="review-card group relative bg-card text-card-foreground p-8 rounded-2xl shadow-sm border border-border/50 flex flex-col shrink-0 w-[85vw] md:w-112.5 min-h-105 snap-center transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-1">
 
-          <div class="flex text-amber-400 text-base mb-3 tracking-widest">
-            ★★★★★
-          </div>
+            <img 
+                src={quotation_mark.src} 
+                alt="" 
+                class="absolute top-8 right-8 w-5 h-5 opacity-20 transition-all duration-300 group-hover:opacity-50 group-hover:scale-110 pointer-events-none" 
+            />
 
-          <h3 class="font-bold text-lg text-foreground mb-4 line-clamp-1">{review.title}</h3>
+            <div class="flex text-amber-400 text-base mb-3 tracking-widest">
+                ★★★★★
+            </div>
 
-          <div class="relative grow mb-4 flex flex-col">
-            <div class="review-content relative overflow-hidden transition-[max-height] duration-500 ease-in-out max-h-37.5">
-              <p class="review-text italic text-muted-foreground leading-relaxed">
-                "{review.text}"
-              </p>
+            <h3 class="font-bold text-lg text-foreground mb-4 line-clamp-1">{review.title}</h3>
+
+            <div class="relative grow mb-4 flex flex-col">
+                <div class="review-content relative overflow-hidden transition-[max-height] duration-500 ease-in-out max-h-37.5">
+                <p class="review-text italic text-muted-foreground leading-relaxed">
+                    "{review.text}"
+                </p>
+                </div>
+                
+                <div class="fade-overlay absolute bottom-0 left-0 w-full h-12 bg-linear-to-t from-card to-transparent pointer-events-none transition-opacity duration-300"></div>
+            </div>
+
+            <button class="expand-btn hidden text-left text-sm font-semibold text-primary hover:underline mb-6 w-fit transition-colors relative z-10">
+                Les mer
+            </button>
+
+            {/* Updated Footer with justify-between and the new date span */}
+            <div class="mt-auto flex items-center justify-between border-t border-border/50 pt-5">
+                <div class="flex items-center gap-4">
+                <div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
+                    {review.name.charAt(0)}
+                </div>
+                <div>
+                    <p class="font-bold text-foreground leading-none mb-1">{review.name}</p>
+                    <p class="text-sm text-muted-foreground">{review.location}</p>
+                </div>
+                </div>
+                <span class="text-sm text-muted-foreground whitespace-nowrap">
+                {review.date}
+                </span>
             </div>
             
-            <div class="fade-overlay absolute bottom-0 left-0 w-full h-12 bg-linear-to-t from-card to-transparent pointer-events-none transition-opacity duration-300"></div>
-          </div>
-
-          <button class="expand-btn hidden text-left text-sm font-semibold text-primary hover:underline mb-6 w-fit transition-colors relative z-10">
-            Les mer
-          </button>
-
-          {/* Updated Footer with justify-between and the new date span */}
-          <div class="mt-auto flex items-center justify-between border-t border-border/50 pt-5">
-            <div class="flex items-center gap-4">
-              <div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
-                {review.name.charAt(0)}
-              </div>
-              <div>
-                <p class="font-bold text-foreground leading-none mb-1">{review.name}</p>
-                <p class="text-sm text-muted-foreground">{review.location}</p>
-              </div>
             </div>
-            <span class="text-sm text-muted-foreground whitespace-nowrap">
-              {review.date}
-            </span>
-          </div>
-          
+        ))}
         </div>
-      ))}
     </div>
-  </div>
 </section>
 
 <script>
-  function setupReviews() {
+function setupReviews() {
     document.querySelectorAll('.review-card').forEach(card => {
-      const content = card.querySelector('.review-content') as HTMLElement;
-      const text = card.querySelector('.review-text') as HTMLElement;
-      const overlay = card.querySelector('.fade-overlay') as HTMLElement;
-      const btn = card.querySelector('.expand-btn') as HTMLButtonElement;
-      
-      if (!content || !text || !overlay || !btn) return;
+    const content = card.querySelector('.review-content') as HTMLElement;
+    const text = card.querySelector('.review-text') as HTMLElement;
+    const overlay = card.querySelector('.fade-overlay') as HTMLElement;
+    const btn = card.querySelector('.expand-btn') as HTMLButtonElement;
+    
+    if (!content || !text || !overlay || !btn) return;
 
-      if (text.offsetHeight > 150) {
+    if (text.offsetHeight > 150) {
         btn.classList.remove('hidden');
         
         btn.onclick = () => {
-          content.classList.toggle('max-h-[150px]');
-          content.classList.toggle('max-h-[2000px]'); 
-          overlay.classList.toggle('opacity-0');
-          
-          btn.textContent = content.classList.contains('max-h-[150px]') ? 'Les mer' : 'Vis mindre';
+        content.classList.toggle('max-h-[150px]');
+        content.classList.toggle('max-h-[2000px]'); 
+        overlay.classList.toggle('opacity-0');
+        
+        btn.textContent = content.classList.contains('max-h-[150px]') ? 'Les mer' : 'Vis mindre';
         };
-      } else {
+    } else {
         overlay.classList.add('hidden');
-      }
+    }
     });
-  }
+}
 
-  document.addEventListener('astro:page-load', setupReviews);
-  if (document.readyState === 'interactive' || document.readyState === 'complete') {
+document.addEventListener('astro:page-load', setupReviews);
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
     setupReviews();
-  } else {
+} else {
     document.addEventListener('DOMContentLoaded', setupReviews);
-  }
+}
 </script>
