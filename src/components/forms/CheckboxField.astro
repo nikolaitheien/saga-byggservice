@@ -1,0 +1,29 @@
+---
+interface Props {
+	id: string;
+	name: string;
+	label: string;
+	description?: string;
+	required?: boolean;
+}
+
+const { id, name, label, description, required } = Astro.props;
+---
+
+<div class="flex items-start mt-2">
+    <div class="flex items-center h-5">
+        <input 
+            id={id} 
+            name={name} 
+            type="checkbox" 
+            class="w-5 h-5 rounded border-border text-primary focus:ring-primary bg-background cursor-pointer"
+        />
+    </div>
+    <div class="ml-3 text-sm">
+        <label for={id} class="font-medium text-foreground cursor-pointer">
+            {label} {required && "*"}
+        </label>
+        {description && <p class="text-muted-foreground">{description}</p>}
+        <span id={`error-${name}`} class="text-destructive text-sm mt-1 hidden"></span>
+    </div>
+</div>

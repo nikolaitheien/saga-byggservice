@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Container from "@/components/ui/Container.astro";
 import projectsData from "@/data/projects.json";
-import Layout from "@/layouts/layout.astro";
+import Layout from "@/layouts/Layout.astro";
 
 const allImages = import.meta.glob<{ default: ImageMetadata }>(
 	"/src/assets/projects/**/*.{jpeg,jpg,png,gif,avif,webp}",
@@ -84,7 +84,7 @@ const allImages = import.meta.glob<{ default: ImageMetadata }>(
         </Container>
     </div>
 
-    <dialog id="lightbox" class="backdrop:bg-black/90 bg-transparent p-0 m-auto w-full max-w-[100vw] h-full max-h-[100vh] outline-none shadow-none text-white transition-opacity duration-300 opacity-0 open:opacity-100">
+    <dialog id="lightbox" class="backdrop:bg-black/90 bg-transparent p-0 m-auto w-full max-w-[100vw] h-full max-h-screen outline-none shadow-none text-white transition-opacity duration-300 opacity-0 open:opacity-100">
         <div class="relative w-full h-full flex items-center justify-center p-4 md:p-12">
             <button id="close-lightbox" class="absolute top-6 right-6 md:top-10 md:right-10 z-50 p-2 bg-black/50 hover:bg-black rounded-full backdrop-blur-md transition-colors">
                 <Icon name="lucide:x" class="w-6 h-6" />

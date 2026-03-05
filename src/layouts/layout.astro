@@ -1,7 +1,8 @@
 ---
 import "@/styles/global.css";
-import Footer from "@/components/footer.astro";
+import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/navigation/navbar.astro";
+import Toast from "@/components/ui/Toast.astro";
 
 interface Props {
 	title?: string;
@@ -50,11 +51,9 @@ const {
         </script>
     </head>
     <body class="bg-background text-foreground antialiased font-inter">
-        
         <Navbar isTransparentHero={isTransparentHero} />
-        
         <slot />
-
         <Footer />
+        <Toast />
     </body>
 </html>

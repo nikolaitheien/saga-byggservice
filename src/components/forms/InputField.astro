@@ -1,0 +1,26 @@
+---
+interface Props {
+	type?: "text" | "email" | "tel";
+	id: string;
+	name: string;
+	label: string;
+	placeholder?: string;
+	required?: boolean;
+}
+
+const { type = "text", id, name, label, placeholder, required } = Astro.props;
+---
+
+<div>
+    <label for={id} class="block text-sm font-medium text-foreground mb-1">
+        {label} {required && "*"}
+    </label>
+    <input 
+        type={type} 
+        id={id} 
+        name={name} 
+        class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none"
+        placeholder={placeholder}
+    />
+    <span id={`error-${name}`} class="text-destructive text-sm mt-1 hidden"></span>
+</div>
