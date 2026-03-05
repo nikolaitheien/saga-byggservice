@@ -9,4 +9,9 @@ export default defineConfig({
 	},
 
 	integrations: [sitemap(), icon()],
+
+	prefetch: {
+		prefetchAll: true,
+		defaultStrategy: "hover",
+	},
 });

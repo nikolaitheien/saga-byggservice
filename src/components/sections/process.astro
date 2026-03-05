@@ -1,0 +1,112 @@
+---
+import { Icon } from "astro-icon/components";
+import Container from "@/components/ui/Container.astro";
+
+interface Step {
+	title: string;
+	description: string;
+	icon: string;
+}
+
+interface Props {
+	title?: string;
+	description?: string;
+	steps?: Step[];
+	bgColor?: string;
+}
+
+const defaultSteps: Step[] = [
+	{
+		title: "Befaring og vurdering",
+		description:
+			"Vi kommer hjem til deg på en uforpliktende befaring, lytter til dine behov og gir deg en ærlig vurdering samt et tydelig pristilbud.",
+		icon: "lucide:search",
+	},
+	{
+		title: "Planlegging",
+		description:
+			"Vi utarbeider en detaljert plan for arbeidet, inkludert materialvalg og tidsramme. Du vet nøyaktig hva du får og hva det koster.",
+		icon: "lucide:ruler",
+	},
+	{
+		title: "Utførelse",
+		description:
+			"Vårt team gjennomfører arbeidet med fokus på kvalitet og minimal forstyrrelse i hverdagen din. Vi koordinerer alle fagfolk.",
+		icon: "lucide:hammer",
+	},
+	{
+		title: "Ferdigstilling og overlevering",
+		description:
+			"Vi rydder opp etter oss, gjør en grundig gjennomgang sammen med deg, og sørger for at du er 100% fornøyd med resultatet.",
+		icon: "lucide:check-circle",
+	},
+];
+
+const {
+	title = "Slik jobber vi",
+	description = "Fra første befaring til nøkkelferdig prosjekt - vi sørger for en trygg, ryddig og profesjonell byggeprosess.",
+	steps = defaultSteps,
+	bgColor = "bg-muted",
+} = Astro.props;
+
+const safeSteps = steps.slice(0, 4);
+const stepCount = Math.max(2, safeSteps.length) as 2 | 3 | 4;
+
+const lgGridColsClass = {
+	2: "lg:grid-cols-2",
+	3: "lg:grid-cols-3",
+	4: "lg:grid-cols-4",
+}[stepCount];
+
+const lgGapClass = {
+	2: "lg:gap-24",
+	3: "lg:gap-16",
+	4: "lg:gap-12",
+}[stepCount];
+
+const lineWidthClass = {
+	2: "w-[calc(100%+6rem)]",
+	3: "w-[calc(100%+4rem)]",
+	4: "w-[calc(100%+3rem)]",
+}[stepCount];
+---
+
+<section id="prosess" class={`py-24 md:py-32 scroll-mt-16 ${bgColor}`}>
+  <Container>
+        <header class="mb-12">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{title}</h2>
+            <p class="text-muted-foreground mt-4 text-lg max-w-prose">{description}</p>
+        </header>
+
+        <div class={`grid grid-cols-1 ${lgGridColsClass} gap-12 ${lgGapClass} relative mt-8`}>
+            {safeSteps.map((step, index) => (
+                <div class="flex flex-row lg:flex-col items-start relative group z-10">
+                
+                {index !== safeSteps.length - 1 && (
+                    <>
+                        <div class={`hidden lg:block absolute top-7 left-14 ${lineWidthClass} h-0.5 bg-border/50 -z-10`} aria-hidden="true"></div>
+                        <div class="block lg:hidden absolute top-12 left-6 -ml-px w-0.5 h-full bg-border/50 -z-10" aria-hidden="true"></div>
+                    </>
+                )}
+
+                <div class="shrink-0 w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-background shadow-sm flex items-center justify-center text-primary mb-0 lg:mb-6 mr-5 lg:mr-0 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 relative z-10">
+                    <Icon name={step.icon} class="w-5 h-5 lg:w-6 lg:h-6" />
+                </div>
+
+                <div class="flex flex-col flex-1">
+                    <span class="text-xs font-bold tracking-widest text-primary uppercase mb-1 leading-none">
+                        Steg 0{index + 1}
+                    </span>
+                    <h3 class="text-xl font-bold text-foreground mb-2">
+                        {step.title}
+                    </h3>
+                    <p class="text-muted-foreground leading-relaxed max-w-sm">
+                        {step.description}
+                    </p>
+                </div>
+
+                </div>
+            ))}
+        </div>
+    </Container>
+</section>

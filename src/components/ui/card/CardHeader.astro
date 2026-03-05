@@ -1,0 +1,6 @@
+---
+const { class: className, as: Tag = "div", ...props } = Astro.props;
+---
+<Tag class:list={["flex flex-col space-y-1.5 p-6", className]} {...props}>
+    <slot />
+</Tag>

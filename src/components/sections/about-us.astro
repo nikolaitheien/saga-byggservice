@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import aboutUsImg from "@/assets/about_us.avif";
+import Button from "@/components/ui/button/Button.astro";
+import Container from "@/components/ui/Container.astro";
 
 interface Props {
 	bgColor?: string;
@@ -9,9 +11,8 @@ interface Props {
 const { bgColor = "bg-secondary/30" } = Astro.props;
 ---
 
-<section class={`py-16 ${bgColor}`}>
-    <div class="container mx-auto px-4 max-w-6xl grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
-    
+<section id="om-oss" class={`py-24 md:py-32 scroll-mt-16 ${bgColor}`}>
+    <Container class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div class="relative order-last md:order-first">
             <Image 
                 src={aboutUsImg} 
@@ -21,16 +22,18 @@ const { bgColor = "bg-secondary/30" } = Astro.props;
         </div>
 
         <div class="order-first md:order-last">
-            <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Om Saga Byggservice</h2>
-            <p class="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
+            <header>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Om Saga Byggservice</h2>
+            </header>
+            <p class="text-muted-foreground mt-8 text-lg max-w-prose">
                 Med over 20 års erfaring i bransjen er vi ditt lokale tømrerfirma. Vi utfører store og små oppdrag i Drøbak, Nesodden, Ås og Vestby.
             </p>
-            <p class="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
+            <p class="text-muted-foreground mt-4 text-lg max-w-prose">
                 Vi har høy yrkesstolthet og for oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den <strong class="text-foreground font-semibold">best mulig</strong> i tett dialog med deg som kunde. Velger du oss, får du fagfolk med solid kompetanse og trygg prosjektstyring.
             </p>
-            <a href="/om-oss" class="inline-flex items-center justify-center bg-primary text-primary-foreground font-medium px-6 py-3 rounded-md hover:opacity-90 transition-opacity">
+            <Button as="a" href="/om-oss" class="w-full md:w-auto mt-8">
                 Les mer om oss
-            </a>
+            </Button>
         </div>
-    </div>
+    </Container>
 </section>

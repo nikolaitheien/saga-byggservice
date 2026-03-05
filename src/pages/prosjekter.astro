@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Container from "@/components/ui/Container.astro";
+import projectsData from "@/data/projects.json";
+import Layout from "@/layouts/layout.astro";
+
+const allImages = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/projects/**/*.{jpeg,jpg,png,gif,avif,webp}",
+);
+---
+
+<Layout title="Prosjekter | Saga Byggservice">
+    <div class="py-24 md:py-32">
+        <Container>
+            <header class="mb-20 max-w-3xl">
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+                    Våre Prosjekter
+                </h1>
+                <p class="text-xl text-muted-foreground leading-relaxed">
+                    Se vårt utførte snekker- og tømrerarbeid. Vi leverer skreddersydde løsninger av høy kvalitet – fra plassbygde møbler og interiør til større rehabiliteringsprosjekter og utemiljø.
+                </p>
+            </header>
+
+            <main class="space-y-24 md:space-y-32">
+                {projectsData.map((project) => {
+                    const projectImagePaths = Object.keys(allImages).filter(path => 
+                        path.includes(`/src/assets/projects/${project.id}/`)
+                    );
+
+                    return (
+                        <section class="flex flex-col lg:grid lg:grid-cols-3 gap-2 lg:gap-12 lg:items-start">
+                            <div class="contents lg:block lg:col-span-1 lg:sticky lg:top-24">
+                                
+                                <div class="order-1 mb-4 lg:mb-0">
+                                    <p class="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                                        {project.category}
+                                    </p>
+                                    <h2 class="text-2xl md:text-3xl font-bold mb-4">
+                                        {project.title}
+                                    </h2>
+                                    <p class="text-muted-foreground leading-relaxed">
+                                        {project.description}
+                                    </p>
+                                </div>
+
+                                <div class="order-3 mt-2 lg:mt-8 lg:pt-8 lg:border-t lg:border-border/40 px-1 lg:px-0">
+                                    <a href={project.cta_url} class="group block">
+                                        <p class="text-muted-foreground font-medium mb-1 lg:mb-3 transition-colors group-hover:text-foreground">
+                                            {project.cta}
+                                        </p>
+                                        <div class="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-all group-hover:text-foreground">
+                                            Les mer om tjenesten 
+                                            <Icon name="lucide:arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="order-2 lg:col-span-2 flex lg:block overflow-x-auto lg:overflow-visible lg:columns-2 gap-4 lg:gap-4 snap-x snap-mandatory lg:snap-none pb-2 lg:pb-0 hide-scrollbar">
+                                {projectImagePaths.map((path, index) => {
+                                    if (!allImages[path]) return null;
+                                    
+                                    return (
+                                        <div 
+                                            class="snap-start shrink-0 w-[85vw] sm:w-[60vw] lg:w-full lg:break-inside-avoid lg:mb-4 rounded-xl overflow-hidden cursor-zoom-in group lightbox-trigger"
+                                            data-image={path}
+                                        >
+                                            <Image 
+                                                src={allImages[path]()} 
+                                                alt={`${project.title} bilde ${index + 1}`}
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                                widths={[400, 800, 1200]}
+                                                loading={index === 0 ? "eager" : "lazy"}
+                                            />
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        </section>
+                    )
+                })}
+            </main>
+        </Container>
+    </div>
+
+    <dialog id="lightbox" class="backdrop:bg-black/90 bg-transparent p-0 m-auto w-full max-w-[100vw] h-full max-h-[100vh] outline-none shadow-none text-white transition-opacity duration-300 opacity-0 open:opacity-100">
+        <div class="relative w-full h-full flex items-center justify-center p-4 md:p-12">
+            <button id="close-lightbox" class="absolute top-6 right-6 md:top-10 md:right-10 z-50 p-2 bg-black/50 hover:bg-black rounded-full backdrop-blur-md transition-colors">
+                <Icon name="lucide:x" class="w-6 h-6" />
+            </button>
+            <img id="lightbox-img" src="" alt="Forstørret bilde" class="max-w-full max-h-full object-contain rounded-md" />
+        </div>
+    </dialog>
+</Layout>
+
+<script>
+    const dialog = document.getElementById('lightbox') as HTMLDialogElement;
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+    const closeBtn = document.getElementById('close-lightbox');
+    const triggers = document.querySelectorAll('.lightbox-trigger');
+
+    triggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const imgElement = trigger.querySelector('img');
+            if (imgElement) {
+                lightboxImg.src = imgElement.src;
+                lightboxImg.srcset = imgElement.srcset; 
+                dialog.showModal();
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    });
+
+    const closeModal = () => {
+        dialog.close();
+        document.body.style.overflow = 'auto';
+        setTimeout(() => { lightboxImg.src = ''; lightboxImg.srcset = ''; }, 300);
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    dialog?.addEventListener('click', (e) => {
+        if (e.target === dialog) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dialog.open) closeModal();
+    });
+</script>
+
+<style>
+    dialog::backdrop {
+        backdrop-filter: blur(4px);
+    }
+    
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>

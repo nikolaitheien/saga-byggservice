@@ -1,42 +1,68 @@
 ---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Container from "@/components/ui/Container.astro";
+import {
+	Card,
+	CardContent,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import servicesData from "@/data/services.json";
+
+interface Props {
+	bgColor?: string;
+}
+
+const { bgColor = "bg-muted" } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/services/*.avif",
+);
 ---
-<section id="tjenester" class="py-24 md:py-32 bg-background scroll-mt-16">
-    <div class="max-w-6xl mx-auto px-6">
+
+<section id="tjenester" class={`py-24 md:py-32 scroll-mt-16 ${bgColor}`}>
+    <Container>
         <header class="mb-12">
             <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Våre tjenester</h2>
-            <p class="text-muted-foreground mt-4 text-lg max-w-2xl">
-                Vi utfører alt av snekker- og tømrertjenester i Drøbak og omegn. Velg et område under for å lese mer om hvordan vi kan hjelpe deg.
+            <p class="text-muted-foreground mt-4 text-lg max-w-prose">
+                Vi tilbyr et bredt spekter av tradisjonelle tømrertjenester som dekker dine behov. Som totalentreprenør 
+                tar vi ansvar for hele prosessen, fra planlegging til ferdigstillelse. Vi koordinerer alle nødvendige 
+                fagfolk og følger opp hver fase tett, slik at du får et forutsigbart prosjekt med tydelig kommunikasjon. 
+                Målet vårt er å gjøre prosessen så trygg og behagelig som mulig, og levere arbeid med høy kvalitet til 
+                avtalt tid.
             </p>
         </header>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="rounded-xl border bg-card text-card-foreground shadow flex flex-col">
-                <div class="flex flex-col space-y-1.5 p-6">
-                    <h3 class="font-semibold leading-none tracking-tight text-2xl">Totalrenovering av bad</h3>
-                </div>
-                <div class="p-6 pt-0 grow text-muted-foreground">
-                    <p>Drømmer du om nytt bad? Vi tar hånd om hele prosessen fra riving til nøkkelferdig våtrom, med full trygghet og dokumentasjon.</p>
-                </div>
-                <div class="p-6 pt-0 mt-auto">
-                    <a href="/tjenester/bad" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 w-full md:w-auto">
-                        Les mer om bad
-                    </a>
-                </div>
-            </div>
-
-            <div class="rounded-xl border bg-card text-card-foreground shadow flex flex-col">
-                <div class="flex flex-col space-y-1.5 p-6">
-                    <h3 class="font-semibold leading-none tracking-tight text-2xl">Tilbygg og påbygg</h3>
-                </div>
-                <div class="p-6 pt-0 grow text-muted-foreground">
-                    <p>Trenger familien mer plass? Vi bygger tilbygg, påbygg og garasjer som glir sømløst inn med boligens eksisterende arkitektur.</p>
-                </div>
-                <div class="p-6 pt-0 mt-auto">
-                    <a href="/tjenester/tilbygg" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 w-full md:w-auto">
-                        Les mer om tilbygg
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {servicesData.map((s) => (
+				<Card as="li" class="overflow-hidden group">
+					<div class="aspect-video w-full overflow-hidden border-b">
+						<Image 
+							src={images[`/src/assets/services/${s.id}.avif`]()} 
+							alt={`Bilde som illustrerer ${s.title}`} 
+							width={600}
+							class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+						/>
+					</div>
+					
+					<CardHeader>
+						<CardTitle as="h3">{s.title}</CardTitle>
+					</CardHeader>
+					
+					<CardContent>
+						<p>{s.description}</p>
+					</CardContent>
+					
+					<CardFooter class="flex justify-center">
+						<a href={`/tjenester/${s.id}`} class="inline-flex items-center text-muted-foreground gap-2 text-base font-medium hover:underline underline-offset-4 transition-all group">
+							Les mer
+							<Icon name="lucide:arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
+						</a>
+					</CardFooter>
+				</Card>
+            ))}
+        </ul>
+    </Container>
 </section>

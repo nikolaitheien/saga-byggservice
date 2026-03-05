@@ -1,0 +1,50 @@
+[
+	{
+		"name": "Trond",
+		"location": "Drøbak",
+		"date": "Okt 2023",
+		"title": "Overgikk forventningene",
+		"featured": true,
+		"text": "Jeg vil på det sterkeste anbefale Saga Byggservice til alle som ser etter dyktige håndverkere... de omgjorde et gammelt kjellerrom til et fantastisk vinrom. De taklet utfordrende adkomstforhold og sørget for at alt materiell og avfall ble ryddet grundig opp."
+	},
+	{
+		"name": "Lillian",
+		"location": "Son",
+		"date": "Jan 2024",
+		"title": "En drøm å jobbe med",
+		"featured": true,
+		"text": "Leverer høy kvalitet på arbeidet og prisen var meget konkurransedyktig. Vi hadde tidligere hatt store problemer med andre entreprenører som ikke dukket opp til avtalt tid. Saga Byggservice var en drøm å jobbe med i forhold."
+	},
+	{
+		"name": "Anne-Gro",
+		"location": "Hvitsten",
+		"date": "Nov 2023",
+		"title": "Pålitelig og ryddig",
+		"featured": true,
+		"text": "Hyggelig og god håndverker i tømrer- og malerfaget. Utfordringer som råte og avtalte tilleggsarbeider ble løst fortløpende. Vi kan kvittere ut både god kvalitet, ryddighet og pålitelighet."
+	},
+	{
+		"name": "Kari",
+		"location": "Vestby",
+		"date": "Feb 2024",
+		"title": "Trygge hender hele veien",
+		"featured": true,
+		"text": "Veldig fornøyd med utskifting av vinduer og kledning. Arbeidet ble gjort raskt og effektivt av flinke fagfolk. Gutta var høflige og ryddet opp etter seg hver eneste dag."
+	},
+	{
+		"name": "Alexander",
+		"location": "Trollåsen",
+		"date": "Mar 2024",
+		"title": "Meget god jobb",
+		"featured": true,
+		"text": "Oppdraget var å rive opp gammelt gulv og legge nytt med varmefolie, nye lister og dører i fire rom. De gjorde en meget god jobb!"
+	},
+	{
+		"name": "Espen",
+		"location": "Ski",
+		"date": "Apr 2024",
+		"title": "Strålende håndverk",
+		"featured": false,
+		"text": "Saga Byggservice hjalp oss med å bygge ny terrasse rundt huset. Strålende håndverk og gode forslag til løsninger vi ikke hadde tenkt på selv."
+	}
+]

@@ -1,74 +1,66 @@
 ---
 import { Icon } from "astro-icon/components";
+import Container from "@/components/ui/Container.astro";
 
 interface Props {
-	title?: string;
-	description?: string;
+	bgColor?: string;
 }
 
-const {
-	title = "Ta kontakt for en uforpliktende prat",
-	description = "Fyll ut skjemaet under, så hører du fra oss innen kort tid. Du kan også ringe eller sende en e-post direkte.",
-} = Astro.props;
+const { bgColor = "bg-muted" } = Astro.props;
 ---
 
-<section id="kontakt" class="py-20 bg-secondary/30 border-y border-border">
-<div class="max-w-5xl mx-auto px-6">
-    
-    <header class="mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground">{title}</h2>
-        <p class="text-muted-foreground mt-4 text-lg max-w-2xl">
-            {description}
-        </p>
-    </header>
-
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
-    
-    {/* Left Side: Placeholder for the form */}
-    <div class="lg:col-span-3 bg-card p-8 rounded-xl border border-border shadow-sm flex flex-col justify-center items-center text-center space-y-4">
-        <div class="p-4 rounded-full bg-secondary">
-             <Icon name="lucide:mail" class="size-5" />
-        </div>
-        <div>
-            <p class="font-medium text-foreground">Kontaktskjema kommer snart</p>
-            <p class="text-sm text-muted-foreground max-w-xs">Vi jobber med å sette opp en lynrask løsning for direkte henvendelser.</p>
-        </div>
-    </div>
-
-    {/* Right Side: Direct Contact */}
-    <div class="lg:col-span-2 space-y-6">
-        <div class="relative py-4">
-            <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                <div class="w-full border-t border-border"></div>
-            </div>
-            <div class="relative flex justify-center lg:justify-start">
-                <span class="bg-secondary/30 pr-4 text-xs font-semibold text-muted-foreground uppercase tracking-widest">Eller kontakt oss direkte</span>
-            </div>
-        </div>
-
-        <div class="space-y-4">
-            <a href="tel:+4712345678" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-card hover:shadow-md transition-all border border-transparent hover:border-border">
-                <div class="p-3 rounded-full bg-secondary group-hover:bg-primary/10 transition-colors">
-                    <Icon name="lucide:phone" class="size-5" />
-                </div>
-                <div>
-                    <p class="text-sm font-medium text-muted-foreground">Ring Jonas</p>
-                    <p class="text-lg font-bold text-foreground">+47 123 45 678</p>
-                </div>
-            </a>
-
-            <a href="mailto:post@sagabyggservice.no" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-card hover:shadow-md transition-all border border-transparent hover:border-border">
-                <div class="p-3 rounded-full bg-secondary group-hover:bg-primary/10 transition-colors">
+<section id="prosjekter" class={`py-24 md:py-32 scroll-mt-16 ${bgColor}`}>
+    <Container>
+        <header class="mb-12">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Kontakt oss</h2>
+            <p class="text-muted-foreground mt-4 text-lg max-w-prose">
+                Gjerne ta kontakt for en gratis befaring!
+            </p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+            {/* Left Side: Placeholder for the form */}
+            <div class="lg:col-span-3 bg-card p-8 rounded-xl border border-border shadow-sm flex flex-col justify-center items-center text-center space-y-4">
+                <div class="p-4 rounded-full bg-secondary">
                     <Icon name="lucide:mail" class="size-5" />
                 </div>
                 <div>
-                    <p class="text-sm font-medium text-muted-foreground">Send e-post</p>
-                    <p class="text-lg font-bold text-foreground">post@sagabyggservice.no</p>
+                    <p class="font-medium text-foreground">Kontaktskjema kommer snart</p>
+                    <p class="text-sm text-muted-foreground max-w-xs">Vi jobber med å sette opp en lynrask løsning for direkte henvendelser.</p>
                 </div>
-            </a>
-        </div>
-    </div>
+            </div>
 
-    </div>
-</div>
+            {/* Right Side: Direct Contact */}
+            <div class="lg:col-span-2 space-y-6">
+                <div class="relative py-4">
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-border"></div>
+                    </div>
+                    <div class="relative flex justify-center lg:justify-start">
+                        <span class="bg-secondary/30 pr-4 text-xs font-semibold text-muted-foreground uppercase tracking-widest">Eller kontakt oss direkte</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <a href="tel:+4712345678" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-card hover:shadow-md transition-all border border-transparent hover:border-border">
+                        <div class="p-3 rounded-full bg-secondary group-hover:bg-primary/10 transition-colors">
+                            <Icon name="lucide:phone" class="size-5" />
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-muted-foreground">Ring Jonas</p>
+                            <p class="text-lg font-bold text-foreground">+47 123 45 678</p>
+                        </div>
+                    </a>
+
+                    <a href="mailto:post@sagabyggservice.no" class="group flex items-center gap-4 p-4 rounded-lg hover:bg-card hover:shadow-md transition-all border border-transparent hover:border-border">
+                        <div class="p-3 rounded-full bg-secondary group-hover:bg-primary/10 transition-colors">
+                            <Icon name="lucide:mail" class="size-5" />
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-muted-foreground">Send e-post</p>
+                            <p class="text-lg font-bold text-foreground">post@sagabyggservice.no</p>
+                        </div>
+                    </a>
+            </div>
+        </div>
+    </Container>
 </section>

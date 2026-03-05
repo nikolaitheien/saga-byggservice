@@ -23,8 +23,8 @@
     --color-popover: oklch(1 0 0);
     --color-popover-foreground: oklch(0.141 0.005 285.823);
     
-    --color-primary: oklch(0.6 0.1 185);
-    --color-primary-foreground: oklch(0.98 0.01 181);
+    --color-primary: oklch(0.3101 0.028 52.18);
+    --color-primary-foreground: oklch(0.95 0.015 52.18);
     
     --color-secondary: oklch(0.967 0.001 286.375);
     --color-secondary-foreground: oklch(0.21 0.006 285.885);
@@ -40,6 +40,9 @@
     --color-border: oklch(0.92 0.004 286.32);
     --color-input: oklch(0.92 0.004 286.32);
     --color-ring: oklch(0.705 0.015 286.067);
+
+    --color-footer: oklch(0.2756 0.028 52.18);
+    --color-footer-foreground: oklch(0.95 0.015 52.18);
 }
 
 @layer base {
