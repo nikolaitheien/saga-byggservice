@@ -1,8 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
-import DesktopNav from "@/components/navigation/desktop.astro";
-import MobileDrawer from "@/components/navigation/mobile.astro";
+import DesktopNav from "@/components/navigation/Desktop.astro";
+import MobileDrawer from "@/components/navigation/Mobile.astro";
 
 interface Props {
 	isTransparentHero?: boolean;
@@ -22,7 +22,7 @@ const { isTransparentHero = false } = Astro.props;
         <a 
             href="/#hjem" 
             aria-label="Saga Byggservice - Hjem" 
-            class="flex items-center transition-opacity hover:opacity-90 rounded-md focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 relative z-60"
+            class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >
             <img 
                 src={logo.src} 
@@ -35,7 +35,7 @@ const { isTransparentHero = false } = Astro.props;
 
         <button 
             id="mobile-menu-btn" 
-            class="md:hidden p-2 -mr-2 relative z-60 text-background group-data-[scrolled=true]:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            class="md:hidden p-2 -mr-2 relative z-60 text-background group-data-[scrolled=true]:text-foreground transition-colors"
             aria-label="Åpne meny"
         >
             <Icon name="lucide:menu" class="size-5" />

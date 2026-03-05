@@ -6,7 +6,6 @@ const currentYear = new Date().getFullYear();
 
 const linkClasses = `
   hover:text-foreground hover:underline transition-colors 
-  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 
   rounded-sm
 `;
 
@@ -24,7 +23,7 @@ const navLinks = [
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
             
             <div class="flex flex-col gap-4 md:col-span-6">
-                <a href="/#hjem" class="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md w-fit">
+                <a href="/#hjem" class="inline-block rounded-md w-fit">
                     <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" />
                 </a>
                 <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">

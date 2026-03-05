@@ -1,61 +1,84 @@
 ---
 import { Icon } from "astro-icon/components";
+import { callToAction, navLinks } from "@/data/navigation";
 ---
 
-<div id="mobile-menu-backdrop" class="fixed inset-0 z-60 bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none md:hidden"></div>
+<mobile-menu>
+    <div id="mobile-menu-backdrop" class="fixed inset-0 z-60 bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none md:hidden"></div>
 
-<div id="mobile-menu-drawer" class="fixed inset-y-0 right-0 z-70 w-75 max-w-[80vw] bg-background border-l border-border p-6 shadow-2xl transition-transform duration-300 translate-x-full md:hidden flex flex-col">
-    <div class="flex items-center justify-between mb-8 mt-4">
-        <span class="font-bold text-xl tracking-tight">Meny</span>
-        <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Lukk meny">
-            <Icon name="lucide:x" class="size-5" />
-        </button>
-    </div>
+    <div id="mobile-menu-drawer" class="fixed inset-y-0 right-0 z-70 w-75 max-w-[80vw] bg-background border-l border-border p-6 shadow-2xl transition-transform duration-300 translate-x-full md:hidden flex flex-col" aria-modal="true" role="dialog" aria-label="Mobilmeny">
+        <div class="flex items-center justify-between mb-8 mt-4">
+            <span class="font-bold text-xl tracking-tight">Meny</span>
+            <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors" aria-label="Lukk meny">
+                <Icon name="lucide:x" class="size-5" />
+            </button>
+        </div>
 
-    <nav aria-label="Hovednavigasjon (Mobil)" class="flex flex-col gap-6 overflow-y-auto">
-        <div class="space-y-3">
-            <p class="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Tjenester</p>
-            <div class="flex flex-col gap-3 pl-4 border-l-2 border-muted">
-                <a href="/tjenester/bad" class="mobile-link text-lg font-medium transition-colors hover:text-primary">Bad</a>
-                <a href="/tjenester/tilbygg" class="mobile-link text-lg font-medium transition-colors hover:text-primary">Tilbygg og påbygg</a>
+        <nav aria-label="Hovednavigasjon (Mobil)" class="flex flex-col gap-6 overflow-y-auto">
+            {navLinks.map((link) => (
+                link.dropdown ? (
+                    <div class="space-y-3">
+                        <a href={link.href} class="mobile-link text-sm font-semibold text-muted-foreground uppercase tracking-wider hover:text-foreground transition-colors">{link.name}</a>
+                        <div class="flex flex-col gap-3 pl-4 border-l-2 border-muted">
+                            {link.dropdown.map((dropLink) => (
+                                <a href={dropLink.href} class="mobile-link text-lg font-medium transition-colors hover:text-primary">{dropLink.name}</a>
+                            ))}
+                        </div>
+                    </div>
+                ) : (
+                    <a href={link.href} class="mobile-link text-lg font-semibold transition-colors hover:text-primary">{link.name}</a>
+                )
+            ))}
+            
+            <div class="mt-auto pt-8 pb-4">
+                <a href={callToAction.href} class="mobile-link w-full text-lg font-semibold transition-colors hover:text-primary">
+                    {callToAction.name}
+                </a>
             </div>
-        </div>
-        
-        <a href="/#prosjekter" class="mobile-link text-lg font-semibold transition-colors hover:text-primary">Prosjekter</a>
-        <a href="/#kundeomtaler" class="mobile-link text-lg font-semibold transition-colors hover:text-primary">Kundeomtaler</a>
-        
-        <div class="mt-auto pt-8 pb-4">
-            <a href="/#kontakt" class="mobile-link w-full">
-                Kontakt oss
-            </a>
-        </div>
-    </nav>
-</div>
+        </nav>
+    </div>
+</mobile-menu>
 
 <script>
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const closeBtn = document.getElementById('mobile-menu-close');
-    const backdrop = document.getElementById('mobile-menu-backdrop');
-    const drawer = document.getElementById('mobile-menu-drawer');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-    
-    const openMenu = () => {
-        drawer?.classList.remove('translate-x-full');
-        backdrop?.classList.remove('opacity-0', 'pointer-events-none');
-        document.body.style.overflow = 'hidden'; 
-    };
+    class MobileMenu extends HTMLElement {
+        constructor() {
+            super();
+            
+            const drawer = this.querySelector('#mobile-menu-drawer');
+            const backdrop = this.querySelector('#mobile-menu-backdrop');
+            const closeBtn = this.querySelector('#mobile-menu-close') as HTMLElement;
+            const mobileLinks = this.querySelectorAll('.mobile-link');
+            
+            // The open button lives in the Header component, so we grab it by ID from the global document
+            const mobileBtn = document.getElementById('mobile-menu-btn');
 
-    const closeMenu = () => {
-        drawer?.classList.add('translate-x-full');
-        backdrop?.classList.add('opacity-0', 'pointer-events-none');
-        document.body.style.overflow = ''; 
-    };
+            const openMenu = () => {
+                drawer?.classList.remove('translate-x-full');
+                backdrop?.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden';
+                
+                // Set focus to the close button after the animation starts
+                setTimeout(() => closeBtn?.focus(), 100);
+            };
 
-    mobileBtn?.addEventListener('click', openMenu);
-    closeBtn?.addEventListener('click', closeMenu);
-    backdrop?.addEventListener('click', closeMenu);
+            const closeMenu = () => {
+                drawer?.classList.add('translate-x-full');
+                backdrop?.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
+                
+                // Return focus to the menu button
+                setTimeout(() => mobileBtn?.focus(), 100);
+            };
 
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
+            mobileBtn?.addEventListener('click', openMenu);
+            closeBtn?.addEventListener('click', closeMenu);
+            backdrop?.addEventListener('click', closeMenu);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        }
+    }
+
+    customElements.define('mobile-menu', MobileMenu);
 </script>
