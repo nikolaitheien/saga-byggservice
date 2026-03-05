@@ -1,5 +1,5 @@
 ---
-import { cn } from "@/lib/utils";
+import { Icon } from "astro-icon/components";
 ---
 
 <div id="mobile-menu-backdrop" class="fixed inset-0 z-60 bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none md:hidden"></div>
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
     <div class="flex items-center justify-between mb-8 mt-4">
         <span class="font-bold text-xl tracking-tight">Meny</span>
         <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Lukk meny">
-            X
+            <Icon name="lucide:x" class="size-5" />
         </button>
     </div>
 

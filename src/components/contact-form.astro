@@ -1,20 +1,19 @@
 ---
-import mailIcon from "@/assets/icons/mail.svg";
-import phoneIcon from "@/assets/icons/phone.svg";
+import { Icon } from "astro-icon/components";
 
 const contactOptions = [
 	{
 		title: "Ring oss gjerne",
 		value: "+47 XX XX XX XX",
 		href: "tel:+4700000000",
-		icon: phoneIcon,
+		icon: "lucide-phone",
 		description: "For en hyggelig og uforpliktende prat.",
 	},
 	{
 		title: "Send oss en e-post",
 		value: "post@sagabyggservice.no",
 		href: "mailto:post@sagabyggservice.no",
-		icon: mailIcon,
+		icon: "lucide-mail",
 		description: "Vi svarer normalt innen 24 timer.",
 	},
 ];
@@ -36,7 +35,7 @@ const contactOptions = [
           class="group flex flex-col items-center p-6 rounded-lg border border-border bg-background hover:border-primary/50 hover:bg-accent/50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <div class="size-12 rounded-full bg-secondary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <img src={option.icon.src} alt="" class="size-6 opacity-70" aria-hidden="true" />
+            <Icon name={option.icon} class="size-5"/>
           </div>
           <h3 class="font-semibold text-foreground">{option.title}</h3>
           <p class="text-primary font-medium mt-1">{option.value}</p>
