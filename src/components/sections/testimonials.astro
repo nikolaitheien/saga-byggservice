@@ -1,7 +1,7 @@
 ---
+import quotation_mark from "@/assets/quotation_mark.svg";
 import Container from "@/components/ui/Container.astro";
 import rawTestimonials from "@/data/testimonials.json";
-import ReviewCard from "../ReviewCard.astro";
 
 interface Props {
 	bgColor?: string;
@@ -26,15 +26,91 @@ const testimonials = allTestimonials.filter((t) => t.featured);
     <Container>
         <header class="text-center mb-8">
             <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Hva sier kundene våre?</h2>
-            <p class="text-muted-foreground mt-4 text-lg ">
+            <p class="text-muted-foreground mt-4 text-lg">
                 Vi lever av vårt ettermæle. Her er noen ord fra folk vi har jobbet med.
             </p>
         </header>
 
-        <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pt-4 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
+        <ul class="flex overflow-x-auto snap-x snap-mandatory gap-6 pt-4 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
             {testimonials.map((t) => (
-                <ReviewCard {...t} />
+                <li class="review-card group relative bg-card text-card-foreground p-8 rounded-2xl shadow-sm border border-border/50 flex flex-col shrink-0 w-[85vw] md:w-112.5 min-h-105 snap-center transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-1">
+                    
+                    <img 
+                        src={quotation_mark.src} 
+                        alt="" 
+                        class="absolute top-8 right-8 w-5 h-5 opacity-20 transition-all duration-300 group-hover:opacity-50 group-hover:scale-110 pointer-events-none" 
+                    />
+
+                    <div class="flex text-amber-400 text-base mb-3 tracking-widest" aria-label="5 av 5 stjerner">
+                        ★★★★★
+                    </div>
+
+                    <h3 class="font-bold text-lg text-foreground mb-4 line-clamp-1">{t.title}</h3>
+
+                    <div class="relative grow mb-4 flex flex-col">
+                        <div class="review-content relative overflow-hidden transition-[max-height] duration-500 ease-in-out max-h-37.5">
+                            <p class="review-text italic text-muted-foreground leading-relaxed">
+                                "{t.text}"
+                            </p>
+                        </div>
+                        
+                        <div class="fade-overlay absolute bottom-0 left-0 w-full h-12 bg-linear-to-t from-card to-transparent pointer-events-none transition-opacity duration-300"></div>
+                    </div>
+
+                    <button class="expand-btn hidden text-left text-sm font-semibold text-primary hover:underline mb-6 w-fit transition-colors relative z-10">
+                        Les mer
+                    </button>
+
+                    <div class="mt-auto flex items-center justify-between border-t border-border/50 pt-5">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
+                                {t.name.charAt(0)}
+                            </div>
+                            <div>
+                                <p class="font-bold text-foreground leading-none mb-1">{t.name}</p>
+                                <p class="text-sm text-muted-foreground">{t.location}</p>
+                            </div>
+                        </div>
+                        <span class="text-sm text-muted-foreground whitespace-nowrap">
+                            {t.date}
+                        </span>
+                    </div>
+                </li>
             ))}
-        </div>
+        </ul>
     </Container>
 </section>
+
+<script>
+    function setupReviews() {
+        document.querySelectorAll('.review-card').forEach(card => {
+            const content = card.querySelector('.review-content') as HTMLElement;
+            const text = card.querySelector('.review-text') as HTMLElement;
+            const overlay = card.querySelector('.fade-overlay') as HTMLElement;
+            const btn = card.querySelector('.expand-btn') as HTMLButtonElement;
+            
+            if (!content || !text || !overlay || !btn) return;
+
+            if (text.offsetHeight > 150) {
+                btn.classList.remove('hidden');
+                
+                btn.onclick = () => {
+                    content.classList.toggle('max-h-[150px]');
+                    content.classList.toggle('max-h-[2000px]'); 
+                    overlay.classList.toggle('opacity-0');
+                    
+                    btn.textContent = content.classList.contains('max-h-[150px]') ? 'Les mer' : 'Vis mindre';
+                };
+            } else {
+                overlay.classList.add('hidden');
+            }
+        });
+    }
+
+    document.addEventListener('astro:page-load', setupReviews);
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+        setupReviews();
+    } else {
+        document.addEventListener('DOMContentLoaded', setupReviews);
+    }
+</script>

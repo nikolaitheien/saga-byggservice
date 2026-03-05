@@ -2,13 +2,6 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Container from "@/components/ui/Container.astro";
-import {
-	Card,
-	CardContent,
-	CardFooter,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
 import servicesData from "@/data/services.json";
 
 interface Props {
@@ -28,40 +21,43 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
             <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Våre tjenester</h2>
             <p class="text-muted-foreground mt-4 text-lg max-w-prose">
                 Vi tilbyr et bredt spekter av tradisjonelle tømrertjenester som dekker dine behov. Som totalentreprenør 
-                tar vi ansvar for hele prosessen, fra planlegging til ferdigstillelse. Vi koordinerer alle nødvendige 
-                fagfolk og følger opp hver fase tett, slik at du får et forutsigbart prosjekt med tydelig kommunikasjon. 
-                Målet vårt er å gjøre prosessen så trygg og behagelig som mulig, og levere arbeid med høy kvalitet til 
-                avtalt tid.
+                tar vi ansvar for hele prosessen...
             </p>
         </header>
         
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-8">
             {servicesData.map((s) => (
-				<Card as="li" class="overflow-hidden group">
-					<div class="aspect-video w-full overflow-hidden border-b">
-						<Image 
-							src={images[`/src/assets/services/${s.id}.avif`]()} 
-							alt={`Bilde som illustrerer ${s.title}`} 
-							width={600}
-							class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-						/>
-					</div>
-					
-					<CardHeader>
-						<CardTitle as="h3">{s.title}</CardTitle>
-					</CardHeader>
-					
-					<CardContent>
-						<p>{s.description}</p>
-					</CardContent>
-					
-					<CardFooter class="flex justify-center">
-						<a href={`/tjenester/${s.id}`} class="inline-flex items-center text-muted-foreground gap-2 text-base font-medium hover:underline underline-offset-4 transition-all group">
-							Les mer
-							<Icon name="lucide:arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
-						</a>
-					</CardFooter>
-				</Card>
+                <li class="group relative flex flex-col rounded-2xl bg-card text-card-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 border border-border/50">
+                    
+                    <div class="relative aspect-4/3 w-full overflow-hidden rounded-t-2xl bg-muted">
+                        <Image 
+                            src={images[`/src/assets/services/${s.id}.avif`]()} 
+                            alt="" 
+                            width={600}
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+						<div class="absolute right-4 top-4 flex size-12 items-center justify-center rounded-full bg-background/95 text-foreground shadow-md backdrop-blur-md transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110">
+							<Icon name="lucide:arrow-up-right" class="size-6" />
+						</div>
+                    </div>
+                    
+                    <div class="flex flex-col p-6 sm:p-8 grow">
+                        <h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3 transition-colors group-hover:text-primary">
+                            {s.title}
+                        </h3>
+                        <p class="text-muted-foreground text-base leading-relaxed">
+                            {s.description}
+                        </p>
+                    </div>
+                    
+                    <a 
+                        href={`/tjenester/${s.id}`} 
+                        class="absolute inset-0 z-10 rounded-2xl focus:outline-none"
+                    >
+                        <span class="sr-only">Les mer om {s.title}</span>
+                    </a>
+                    
+                </li>
             ))}
         </ul>
     </Container>

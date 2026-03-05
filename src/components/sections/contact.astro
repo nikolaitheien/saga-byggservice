@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import ContactForm from "@/components/forms/ContactForm.astro";
 import Container from "@/components/ui/Container.astro";
 
@@ -6,37 +7,80 @@ interface Props {
 	bgColor?: string;
 }
 
-const { bgColor = "bg-muted" } = Astro.props;
+const { bgColor = "bg-muted/30" } = Astro.props;
 ---
 
-<section id="prosjekter" class={`py-24 md:py-32 scroll-mt-16 ${bgColor}`}>
+<section id="kontakt" class={`py-24 md:py-32 scroll-mt-16 ${bgColor}`}>
     <Container>
-        <header class="mb-12">
-            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Kontakt oss</h2>
-            <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-                Gjerne ta kontakt for en gratis befaring!
+        <header class="mb-8 md:mb-16 max-w-2xl">
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-foreground">Klar for neste steg?</h2>
+            <p class="text-muted-foreground mt-4 text-lg leading-relaxed">
+                Enten du vet nøyaktig hva du vil ha, eller bare ønsker å lufte en idé – ta kontakt for en hyggelig og uforpliktende prat.
+            </p>
+            <p class="text-muted-foreground mt-2 text-base leading-relaxed">
+                <em>Merk: Vi opplever for tiden stor pågang og har ca. 6 måneders ventetid, men vi planlegger gjerne ditt fremtidige prosjekt allerede nå.</em>
             </p>
         </header>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+        
+        {/* Added lg:items-center to perfectly center the right column vertically! */}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 lg:items-center">
       
-      {/* Left Column: The Form */}
-      <div>
-        <ContactForm />
-      </div>
+            {/* Left Column: The Form */}
+            <div class="lg:col-span-7">
+                <div class="bg-background p-6 sm:p-8 rounded-2xl border border-border shadow-sm">
+                    <ContactForm />
+                </div>
+            </div>
 
-      {/* Right Column: Contact Info & Divider */}
-      <div class="relative flex flex-col justify-center">
-        {/* Vertical Divider (Hidden on mobile) */}
-        <div class="hidden lg:block absolute -left-12 xl:-left-16 top-0 bottom-0 w-px bg-border"></div>
-        
-        <h3 class="text-2xl font-bold mb-6">...eller kontakt oss direkte</h3>
-        <p class="text-muted-foreground mb-8">
-          Vi har for tiden ca. 6 mnd ventetid for nye prosjekter, men vi tar gjerne en uforpliktende prat om ditt fremtidige prosjekt.
-        </p>
-        
-        {/* Insert your Phone/Email icons and text here */}
-      </div>
+            {/* Right Column: Contact Info */}
+            <div class="lg:col-span-4 lg:col-start-9 relative flex flex-col">
+                
+                {/* Reverted to the bold font style you preferred */}
+                <h3 class="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-6">...eller kontakt oss direkte</h3>
+                
+                <ul class="flex flex-col gap-6">
+                    {/* Phone */}
+                    <li class="group flex items-center gap-4">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-background border border-border group-hover:border-primary/50 transition-colors">
+                            <Icon name="lucide:phone" class="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">Telefon</span>
+                            <a href="tel:+4799999999" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
+                                +47 99 99 99 99
+                            </a>
+                        </div>
+                    </li>
 
-    </div>
+                    {/* Email */}
+                    <li class="group flex items-center gap-4">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-background border border-border group-hover:border-primary/50 transition-colors">
+                            <Icon name="lucide:mail" class="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">E-post</span>
+                            <a href="mailto:post@sagabyggservice.no" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
+                                post@sagabyggservice.no
+                            </a>
+                        </div>
+                    </li>
+
+                    {/* Full-width horizontal divider */}
+                    <li aria-hidden="true" class="h-px w-full bg-border my-2"></li>
+
+                    {/* Hours */}
+                    <li class="flex items-center gap-4 pt-2">
+                        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-background border border-border group-hover:border-primary/50 transition-colors">
+                            <Icon name="lucide:clock" class="size-4 text-muted-foreground" />
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">Åpningstider</span>
+                            <span class="text-lg text-foreground">Man – Fre: 08:00 – 16:00</span>
+                        </div>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
     </Container>
 </section>
