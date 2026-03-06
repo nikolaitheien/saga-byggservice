@@ -1,4 +1,5 @@
 export const navLinks = [
+	{ name: "Hjem", href: "/" },
 	{
 		name: "Tjenester",
 		href: "/#tjenester",
