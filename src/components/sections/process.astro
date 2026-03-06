@@ -1,6 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import Container from "@/components/ui/Container.astro";
 
 interface Step {
 	title: string;
@@ -12,32 +11,42 @@ interface Props {
 	title?: string;
 	description?: string;
 	steps?: Step[];
-	bgColor?: string;
 }
 
 const defaultSteps: Step[] = [
 	{
 		title: "Befaring og vurdering",
+
 		description:
 			"Vi kommer hjem til deg på en uforpliktende befaring, lytter til dine behov og gir deg en ærlig vurdering samt et tydelig pristilbud.",
+
 		icon: "lucide:search",
 	},
+
 	{
 		title: "Planlegging",
+
 		description:
 			"Vi utarbeider en detaljert plan for arbeidet, inkludert materialvalg og tidsramme. Du vet nøyaktig hva du får og hva det koster.",
+
 		icon: "lucide:ruler",
 	},
+
 	{
 		title: "Utførelse",
+
 		description:
 			"Vårt team gjennomfører arbeidet med fokus på kvalitet og minimal forstyrrelse i hverdagen din. Vi koordinerer alle fagfolk.",
+
 		icon: "lucide:hammer",
 	},
+
 	{
 		title: "Ferdigstilling og overlevering",
+
 		description:
 			"Vi rydder opp etter oss, gjør en grundig gjennomgang sammen med deg, og sørger for at du er 100% fornøyd med resultatet.",
+
 		icon: "lucide:check-circle",
 	},
 ];
@@ -46,7 +55,6 @@ const {
 	title = "Slik jobber vi",
 	description = "Fra første befaring til nøkkelferdig prosjekt - vi sørger for en trygg, ryddig og profesjonell byggeprosess.",
 	steps = defaultSteps,
-	bgColor = "bg-muted",
 } = Astro.props;
 
 const safeSteps = steps.slice(0, 4);
@@ -71,16 +79,15 @@ const lineWidthClass = {
 }[stepCount];
 ---
 
-<section id="prosess" class={`py-24 md:py-32 scroll-mt-16 ${bgColor}`}>
-  <Container>
-        <header class="mb-12">
-            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{title}</h2>
-            <p class="text-muted-foreground mt-4 text-lg max-w-prose">{description}</p>
-        </header>
+<div class="w-full">
+    <header class="mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">{title}</h2>
+        {description && <p class="text-muted-foreground mt-4 text-lg max-w-prose">{description}</p>}
+    </header>
 
-        <div class={`grid grid-cols-1 ${lgGridColsClass} gap-12 ${lgGapClass} relative mt-8`}>
-            {safeSteps.map((step, index) => (
-                <div class="flex flex-row lg:flex-col items-start relative group z-10">
+    <div class={`grid grid-cols-1 ${lgGridColsClass} gap-12 ${lgGapClass} relative mt-8`}>
+        {safeSteps.map((step, index) => (
+            <div class="flex flex-row lg:flex-col items-start relative group z-10">
                 
                 {index !== safeSteps.length - 1 && (
                     <>
@@ -104,9 +111,7 @@ const lineWidthClass = {
                         {step.description}
                     </p>
                 </div>
-
-                </div>
-            ))}
-        </div>
-    </Container>
-</section>
+            </div>
+        ))}
+    </div>
+</div>

@@ -29,6 +29,14 @@ TODO:
 6. About Us (Trust: Who are the people I'm letting into my house?)
 7. Contact Us (Action: Let's do this)
 
+### SERVICE PAGE
+1. Hero (big picture with title)
+2. Detailed description (SEO purposes)
+3. Image gallery (2-3 images only)
+4. Process description
+5. FAQ
+6. Contact us reference
+
 ### HEADER
 - The company logo on the left, linking to /
 - The pages on the right, with a drop-down for services (tjenester). Maybe a different color for "contact us".

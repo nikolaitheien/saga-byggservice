@@ -1,0 +1,55 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<details class="faq-item group border border-border rounded-lg bg-card overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+    <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-6 text-card-foreground font-medium">
+        <h3 class="text-lg font-semibold">{title}</h3>
+        <span class="shrink-0 rounded-full bg-primary/10 p-1.5 text-primary sm:p-3">
+            <Icon 
+                name="lucide:chevron-down" 
+                class="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180" 
+            />
+        </span>
+    </summary>
+    
+    <div class="faq-content grid transition-all duration-300 ease-in-out" style="grid-template-rows: 0fr; opacity: 0;">
+        <div class="overflow-hidden">
+            <div class="px-6 pb-6 text-muted-foreground leading-relaxed">
+                <slot />
+            </div>
+        </div>
+    </div>
+</details>
+
+<script>
+    document.querySelectorAll('.faq-item').forEach(faq => {
+        const summary = faq.querySelector('summary');
+        const content = faq.querySelector('.faq-content') as HTMLElement;
+
+        summary?.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            
+            if (faq.hasAttribute('open')) {
+                content.style.gridTemplateRows = '0fr';
+                content.style.opacity = '0';
+                
+                setTimeout(() => {
+                    faq.removeAttribute('open');
+                }, 300);
+            } else {
+                faq.setAttribute('open', '');
+                requestAnimationFrame(() => {
+                    content.style.gridTemplateRows = '1fr';
+                    content.style.opacity = '1';
+                });
+            }
+        });
+    });
+</script>

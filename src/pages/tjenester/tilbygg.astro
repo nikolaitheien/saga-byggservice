@@ -1,6 +1,53 @@
 ---
-import annexImg from "@/assets/annex.avif";
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import annexImg from "@/assets/services/annex.avif";
 import ServiceLayout from "@/layouts/Service.astro";
+
+const tilbyggProcessSteps = [
+	{
+		title: "Befaring og behovsanalyse",
+		description:
+			"Vi møtes på eiendommen, lytter til dine ønsker og vurderer hva som er mulig og mest fornuftig å bygge på tomten.",
+		icon: "lucide:home",
+	},
+	{
+		title: "Tegning og søknad",
+		description:
+			"Vi kan bistå med byggetegninger og koordinere selve byggesøknaden til kommunen, slik at alt papirarbeid er i orden.",
+		icon: "lucide:file-text",
+	},
+	{
+		title: "Grunnarbeid og råbygg",
+		description:
+			"Når godkjenningen er på plass starter vi med graving og fundamentering, før vi setter opp det tette råbygget.",
+		icon: "lucide:hammer",
+	},
+	{
+		title: "Innvendig ferdigstilling",
+		description:
+			"Isolering, montering av gips/panel, gulv og listverk. Vi tar en felles overlevering for å sikre at alt er perfekt.",
+		icon: "lucide:check-circle",
+	},
+];
+
+const tilbyggFaqs = [
+	{
+		question: "Må jeg søke kommunen for å bygge et tilbygg?",
+		answer:
+			"Reglene varierer basert på størrelse og plassering på tomten. Noen tilbygg under 15 kvm kan være unntatt søknadsplikt, mens større prosjekter krever tillatelse. Vi hjelper deg gjerne med å finne ut hva som gjelder for din tomt.",
+	},
+	{
+		question: "Kan dere levere tilbygget som en totalentreprise?",
+		answer:
+			"Ja, det er vår spesialitet! Det betyr at vi tar ansvaret for hele prosjektet og koordinerer alt fra gravearbeid og snekring, til elektriker og rørlegger. Du slipper å være prosjektleder.",
+	},
+	{
+		question: "Er det billigere å bygge tilbygg enn påbygg?",
+		answer:
+			"Som regel er tilbygg (utvidelse av grunnflaten) litt enklere og rimeligere enn påbygg (utvidelse i høyden/ny etasje), fordi man slipper å forsterke eksisterende bærestruktur og løfte taket. Vi gir deg gjerne et prisestimat!",
+	},
+];
 ---
 
 <ServiceLayout 
@@ -11,19 +58,33 @@ import ServiceLayout from "@/layouts/Service.astro";
     heroSubtitle="Utvid boligen med kvalitetshåndverk som glir sømløst inn i eksisterende arkitektur."
     contactTitle="Trenger du mer plass?"
     contactDescription="Vi har lang erfaring med å bygge funksjonelle anneks og tilbygg. Fortell oss litt om prosjektet ditt, så tar vi en prat."
-
+    processSteps={tilbyggProcessSteps}
+    faqs={tilbyggFaqs}
 >
-    <div class="prose prose-lg dark:prose-invert max-w-none">
-        <h2>Sømløs integrering med eksisterende bolig</h2>
-        <p>
-            Når man bygger ut, er det avgjørende at den nye delen smelter naturlig sammen med husets opprinnelige arkitektur. Enten du skal bygge ut stua, legge til et nytt soverom, eller bygge en romslig vinterhage, sørger vi for at overgangene blir usynlige og at husets fasade løftes.
-        </p>
+    <div class="max-w-3xl mx-auto space-y-12">
+        <section class="space-y-6">
+            <h2 class="text-3xl font-bold text-foreground tracking-tight">Sømløs integrering med eksisterende bolig</h2>
+            <p class="text-lg text-muted-foreground leading-relaxed">
+                Når man bygger ut, er det avgjørende at den nye delen smelter naturlig sammen med husets opprinnelige arkitektur. 
+            </p>
+            <p class="text-lg text-muted-foreground leading-relaxed">
+                Enten du skal bygge ut stua, legge til et nytt soverom, eller bygge en romslig vinterhage, sørger vi for at overgangene blir usynlige og at husets fasade løftes.
+            </p>
+        </section>
 
-        <h2>Våre tjenester innen utbygging</h2>
-        <ul>
-            <li><strong>Tilbygg:</strong> Utvidelse av husets grunnflate (f.eks. større stue, nytt inngangsparti, eller integrert garasje).</li>
-            <li><strong>Påbygg:</strong> Utvidelse i høyden, som å bygge en ny etasje eller løfte taket.</li>
-            <li><strong>Garasjer og carporter:</strong> Frittstående eller tilknyttet boligen, tilpasset dine behov og tomtens utforming.</li>
-        </ul>
+        <Image 
+            src={annexImg} 
+            alt="Påbygging av hus" 
+            class="w-full h-100 object-cover rounded-2xl shadow-sm"
+        />
+
+        <section class="space-y-6">
+            <h3 class="text-2xl font-bold text-foreground tracking-tight">Våre tjenester innen utbygging</h3>
+            <ul class="list-disc list-outside ml-5 space-y-4 text-lg text-muted-foreground leading-relaxed">
+                <li><strong class="text-foreground">Tilbygg:</strong> Utvidelse av husets grunnflate. Perfekt for en større stue, nytt inngangsparti, eller integrert garasje.</li>
+                <li><strong class="text-foreground">Påbygg:</strong> Utvidelse i høyden. Et utmerket valg når du ønsker å bygge en ny etasje eller løfte taket.</li>
+                <li><strong class="text-foreground">Garasjer & Carporter:</strong> Frittstående eller tilknyttet boligen, skreddersydd til dine behov og tomtens utforming.</li>
+            </ul>
+        </section>
     </div>
 </ServiceLayout>

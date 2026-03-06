@@ -1,6 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import Contact from "@/components/sections/contact.astro";
+import CTA from "@/components/sections/CTA.astro";
+import FAQ from "@/components/sections/FAQ.astro";
+import Process from "@/components/sections/Process.astro";
+import Container from "@/components/ui/Container.astro";
 import Layout from "@/layouts/Layout.astro";
 
 const {
@@ -11,10 +14,13 @@ const {
 	heroSubtitle,
 	contactTitle,
 	contactDescription,
+	processSteps,
+	faqs,
 } = Astro.props;
 ---
 
 <Layout title={title} description={description}>
+    {/* 1. HERO */}
     <div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
         <Image 
             src={image} 
@@ -23,24 +29,52 @@ const {
             loading="eager"
         />
         <div class="absolute inset-0 bg-black/60"></div> 
-        
+    
         <div class="relative z-10 text-center px-6 mt-16">
             <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
                 {heroTitle}
             </h1>
             {heroSubtitle && (
                 <p class="text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
-                    {heroSubtitle}
+                  {heroSubtitle}
                 </p>
             )}
         </div>
     </div>
 
-    <main class="py-16 md:py-24 bg-background">
-        <article class="max-w-4xl mx-auto px-6">
-            <slot />
-        </article>
-    </main>
+    {/* 2. FORKLARING (SEO INNHOLD) */}
+    <section class="w-full py-16 md:py-24 bg-background">
+        <Container>
+                <slot />
+        </Container>
+    </section>
 
-    <Contact title={contactTitle} description={contactDescription} />
+    {/* 3. SKREDDERSYDD PROSESS */}
+    {processSteps && processSteps.length > 0 && (
+        <section class="w-full py-24 bg-muted">
+            <Container>
+                <Process steps={processSteps} />
+            </Container>
+        </section>
+    )}
+
+    {/* 4. OFTE STILTE SPØRSMÅL */}
+    {faqs && faqs.length > 0 && (
+        <section class="w-full py-24 bg-background">
+            <Container>
+                <FAQ faqs={faqs} />
+            </Container>
+        </section>
+    )}
+
+    {/* 5. CALL TO ACTION BANNER (Med det nye bildekortet!) */}
+    <section class="w-full py-12 pb-24 bg-background">
+        <Container>
+            <CTA 
+                title={contactTitle}
+                description={contactDescription}
+                image={image} 
+            />
+        </Container>
+    </section>
 </Layout>
