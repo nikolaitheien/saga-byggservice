@@ -5,16 +5,21 @@ import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 
 export default defineConfig({
-	vite: {
-		plugins: [tailwindcss()],
-	},
+	// 1. Environment & Deployment
+	output: "static",
+	adapter: cloudflare({
+		imageService: "compile",
+	}),
 
+	// 2. Astro Core Features
 	integrations: [sitemap(), icon()],
-
 	prefetch: {
 		prefetchAll: true,
 		defaultStrategy: "hover",
 	},
 
-	adapter: cloudflare(),
+	// 3. Low-level Tooling
+	vite: {
+		plugins: [tailwindcss()],
+	},
 });
