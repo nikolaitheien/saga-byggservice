@@ -6,7 +6,7 @@ import icon from "astro-icon";
 
 export default defineConfig({
 	// 1. Environment & Deployment
-	site: "http://localhost:4321",
+	site: "https://sagabyggservice.no",
 	output: "static",
 	adapter: cloudflare({
 		imageService: "compile",
