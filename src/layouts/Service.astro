@@ -1,14 +1,33 @@
 ---
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import CTA from "@/components/sections/CTA.astro";
 import FAQ from "@/components/sections/FAQ.astro";
 import Process from "@/components/sections/Process.astro";
 import Container from "@/components/ui/Container.astro";
-import Layout from "@/layouts/Layout.astro";
+
+export interface ProcessStep {
+	title: string;
+	description: string;
+	icon: string;
+}
+
+export interface FAQItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	image: ImageMetadata;
+	heroTitle: string;
+	heroSubtitle?: string;
+	contactTitle?: string;
+	contactDescription?: string;
+	processSteps?: ProcessStep[];
+	faqs?: FAQItem[];
+}
 
 const {
-	title,
-	description,
 	image,
 	heroTitle,
 	heroSubtitle,
@@ -19,62 +38,60 @@ const {
 } = Astro.props;
 ---
 
-<Layout title={title} description={description}>
-    {/* 1. HERO */}
-    <div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
-        <Image 
-            src={image} 
-            alt={heroTitle} 
-            class="absolute inset-0 w-full h-full object-cover"
-            loading="eager"
-        />
-        <div class="absolute inset-0 bg-black/60"></div> 
-    
-        <div class="relative z-10 text-center px-6 mt-16">
-            <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
-                {heroTitle}
-            </h1>
-            {heroSubtitle && (
-                <p class="text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
-                  {heroSubtitle}
-                </p>
-            )}
-        </div>
+{/* 1. HERO */}
+<div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
+    <Image 
+        src={image} 
+        alt={heroTitle} 
+        class="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+    />
+    <div class="absolute inset-0 bg-black/60"></div> 
+
+    <div class="relative z-10 text-center px-6 mt-16">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+            {heroTitle}
+        </h1>
+        {heroSubtitle && (
+            <p class="text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
+                {heroSubtitle}
+            </p>
+        )}
     </div>
+</div>
 
-    {/* 2. FORKLARING (SEO INNHOLD) */}
-    <section class="w-full py-16 md:py-24 bg-background">
+{/* 2. FORKLARING (SEO INNHOLD) */}
+<section class="w-full py-16 md:py-24 bg-background">
+    <Container>
+        <slot />
+    </Container>
+</section>
+
+{/* 3. SKREDDERSYDD PROSESS */}
+{processSteps && processSteps.length > 0 && (
+    <section class="w-full py-24 bg-muted">
         <Container>
-                <slot />
+            <Process steps={processSteps} />
         </Container>
     </section>
+)}
 
-    {/* 3. SKREDDERSYDD PROSESS */}
-    {processSteps && processSteps.length > 0 && (
-        <section class="w-full py-24 bg-muted">
-            <Container>
-                <Process steps={processSteps} />
-            </Container>
-        </section>
-    )}
-
-    {/* 4. OFTE STILTE SPØRSMÅL */}
-    {faqs && faqs.length > 0 && (
-        <section class="w-full py-24 bg-background">
-            <Container>
-                <FAQ faqs={faqs} />
-            </Container>
-        </section>
-    )}
-
-    {/* 5. CALL TO ACTION BANNER (Med det nye bildekortet!) */}
-    <section class="w-full py-12 pb-24 bg-background">
+{/* 4. OFTE STILTE SPØRSMÅL */}
+{faqs && faqs.length > 0 && (
+    <section class="w-full py-24 bg-background">
         <Container>
-            <CTA 
-                title={contactTitle}
-                description={contactDescription}
-                image={image} 
-            />
+            <FAQ faqs={faqs} />
         </Container>
     </section>
-</Layout>
+)}
+
+{/* 5. CALL TO ACTION BANNER */}
+<section class="w-full py-12 pb-24 bg-background">
+    <Container>
+        <CTA 
+            title={contactTitle}
+            description={contactDescription}
+            image={image} 
+        />
+    </Container>
+</section>

@@ -7,14 +7,19 @@ import Toast from "@/components/ui/Toast.astro";
 interface Props {
 	title?: string;
 	description?: string;
+	image?: string;
 	isTransparentHero?: boolean;
 }
 
 const {
-	title = "Saga Byggservice | Din tømrer i Drøbak",
-	description = "Saga Byggservice - Over 20 års erfaring med totalrenovering av bolig i Drøbak, Nesodden, Ås og Vestby.",
+	title = "Saga Byggservice",
+	description = "Over 20 års erfaring med totalrenovering av bolig i Drøbak, Nesodden, Ås og Vestby.",
+	image = "/images/og-default.jpg",
 	isTransparentHero = false,
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImageURL = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -22,16 +27,33 @@ const {
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content={description} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        
         <title>{title}</title>
+        <meta name="title" content={title} />
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonicalURL} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={socialImageURL} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={canonicalURL} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImageURL} />
+
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
                 "@type": "GeneralContractor",
                 "name": "Saga Byggservice",
                 "url": "https://www.sagabyggservice.no",
-                "logo": "https://www.sagabyggservice.no/logo.svg",
+                "logo": "https://www.sagabyggservice.no/favicon.svg",
                 "telephone": "+4700000000",
                 "email": "sagabyggservice@gmail.no",
                 "address": {

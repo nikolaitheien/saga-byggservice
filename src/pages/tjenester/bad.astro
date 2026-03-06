@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
 import bathImg from "@/assets/services/bad.avif";
+import Layout from "@/layouts/Layout.astro";
 import ServiceLayout from "@/layouts/Service.astro";
 
 const bathProcessSteps = [
@@ -45,47 +45,50 @@ const bathFaqs = [
 	{
 		question: "Hjelper dere med design og materialvalg?",
 		answer:
-			"Vi bistår gjerne med rådgivning. Enten du ønsker store moderne fliser, mikrosement eller en klassisk look, hjelper vi deg med å finne løsninger som passer budsjettet og boligen.",
+			"Vi bistår gjerne med rådgivning. Enten du ønsker store moderne fliser, mikrosement eller en klassisk look, vi hjelper deg med å finne løsninger som passer budsjettet og boligen.",
 	},
 ];
 ---
 
-<ServiceLayout 
+<Layout 
     title="Totalrenovering av bad i Drøbak | Saga Byggservice" 
     description="Vi utfører totalrenovering av bad og våtrom i Drøbak, Nesodden og Vestby. Få et trygt, moderne og dokumentert bad."
-    image={bathImg}
-    heroTitle="Totalrenovering av bad"
-    heroSubtitle="Et trygt, moderne og dokumentert bad, levert til avtalt tid og pris."
-    contactTitle="Klar for nytt bad?"
-    contactDescription="Vi hjelper deg med alt fra rørleggerarbeid til flislegging. Send oss en melding for en gratis og uforpliktende befaring."
-    processSteps={bathProcessSteps}
-    faqs={bathFaqs}
+    image={bathImg.src}
 >
-	<article class="space-y-12">
-        <section class="space-y-6">
-            <h2 class="text-3xl font-bold text-foreground tracking-tight">Fra drøm til nøkkelferdig bad</h2>
-            <p class="text-lg text-muted-foreground leading-relaxed max-w-prose">
-                Å pusse opp badet krever høy fagkompetanse. Vann og strøm er en krevende kombinasjon, og feil kan føre til store konsekvenser. 
-            </p>
-            <p class="text-lg text-muted-foreground leading-relaxed max-w-prose">
-                Vi tar på oss ansvaret for hele prosessen – fra planlegging og riving, til rørlegger, elektriker og flislegger har gjort sitt. Du forholder deg kun til én dedikert prosjektleder.
-            </p>
-        </section>
+    <ServiceLayout 
+        image={bathImg}
+        heroTitle="Totalrenovering av bad"
+        heroSubtitle="Et trygt, moderne og dokumentert bad, levert til avtalt tid og pris."
+        contactTitle="Klar for nytt bad?"
+        contactDescription="Vi hjelper deg med alt fra rørleggerarbeid til flislegging. Send oss en melding for en gratis og uforpliktende befaring."
+        processSteps={bathProcessSteps}
+        faqs={bathFaqs}
+    >
+        <article class="space-y-12">
+            <section class="space-y-6">
+                <h2 class="text-3xl font-bold text-foreground tracking-tight">Fra drøm til nøkkelferdig bad</h2>
+                <p class="text-lg text-muted-foreground leading-relaxed max-w-prose">
+                    Å pusse opp badet krever høy fagkompetanse. Vann og strøm er en krevende kombinasjon, og feil kan føre til store konsekvenser. 
+                </p>
+                <p class="text-lg text-muted-foreground leading-relaxed max-w-prose">
+                    Vi tar på oss ansvaret for hele prosessen – fra planlegging og riving, til rørlegger, elektriker og flislegger har gjort sitt. Du forholder deg kun til én dedikert prosjektleder.
+                </p>
+            </section>
 
-        <Image 
-            src={bathImg} 
-            alt="Detaljer av et moderne baderom" 
-            class="w-full h-100 object-cover rounded-2xl shadow-sm"
-        />
+            <Image 
+                src={bathImg} 
+                alt="Detaljer av et moderne baderom" 
+                class="w-full h-100 object-cover rounded-2xl shadow-sm"
+            />
 
-        <section class="space-y-6">
-            <h3 class="text-2xl font-bold text-foreground tracking-tight">Hvorfor velge oss for ditt våtrom?</h3>
-            <ul class="list-disc list-outside ml-5 space-y-4 text-lg text-muted-foreground leading-relaxed">
-                <li><strong class="text-foreground">Full dokumentasjon:</strong> Du får alle nødvendige papirer og garantier lastet opp i Boligmappa når prosjektet er ferdig.</li>
-                <li><strong class="text-foreground">Lokale håndverkere:</strong> Vi bruker kun faste, lokale samarbeidspartnere i Follo-regionen som vi stoler 100% på.</li>
-                <li><strong class="text-foreground">Skreddersydde løsninger:</strong> Enten du ønsker store fliser, mikrosement, eller et klassisk baderom, hjelper vi deg med alt.</li>
-            </ul>
-        </section>
-
-	</article>
-</ServiceLayout>
+            <section class="space-y-6">
+                <h3 class="text-2xl font-bold text-foreground tracking-tight">Hvorfor velge oss for ditt våtrom?</h3>
+                <ul class="list-disc list-outside ml-5 space-y-4 text-lg text-muted-foreground leading-relaxed">
+                    <li><strong class="text-foreground">Full dokumentasjon:</strong> Du får alle nødvendige papirer og garantier lastet opp i Boligmappa når prosjektet er ferdig.</li>
+                    <li><strong class="text-foreground">Lokale håndverkere:</strong> Vi bruker kun faste, lokale samarbeidspartnere i Follo-regionen som vi stoler 100% på.</li>
+                    <li><strong class="text-foreground">Skreddersydde løsninger:</strong> Enten du ønsker store fliser, mikrosement, eller et klassisk baderom, hjelper vi deg med alt.</li>
+                </ul>
+            </section>
+        </article>
+    </ServiceLayout>
+</Layout>
