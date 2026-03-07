@@ -10,9 +10,14 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^12.6.12",
+		"@astrojs/react": "^4.4.2",
 		"@astrojs/sitemap": "^3.7.0",
+		"@keystatic/astro": "^5.0.6",
+		"@keystatic/core": "^0.5.48",
 		"astro": "^5.17.1",
 		"astro-icon": "^1.1.5",
+		"react": "^19.2.4",
+		"react-dom": "^19.2.4",
 		"resend": "^6.9.3",
 		"sharp": "^0.34.5"
 	},

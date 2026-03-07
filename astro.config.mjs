@@ -1,5 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
+import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import keystatic from "@keystatic/astro";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
@@ -11,9 +13,12 @@ export default defineConfig({
 	adapter: cloudflare({
 		imageService: "compile",
 	}),
+	redirects: {
+		"/admin": "/keystatic",
+	},
 
 	// 2. Astro Core Features
-	integrations: [sitemap(), icon()],
+	integrations: [sitemap(), icon(), react(), keystatic()],
 	prefetch: {
 		prefetchAll: true,
 		defaultStrategy: "hover",

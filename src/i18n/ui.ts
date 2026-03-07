@@ -38,6 +38,13 @@ export const ui = {
 		"404.body":
 			"Akkurat som på en byggeplass, kan ting noen ganger havne på feil sted. Siden du leter etter er enten revet, under ombygging, eller så har vi rett og slett tegnet feil på arbeidstegningene.",
 		"404.back": "Bli med tilbake til trygg grunn",
+
+		// Component: Testimonials
+		"testimonials.heading": "Hva sier kundene våre?",
+		"testimonials.subheading":
+			"Vi lever av vårt ettermæle. Her er noen ord fra folk vi har jobbet med.",
+		"testimonials.readMore": "Les mer",
+		"testimonials.readLess": "Vis mindre",
 	},
 	en: {
 		// Navigation
@@ -71,5 +78,12 @@ export const ui = {
 		"404.body":
 			"Just like on a construction site, things can sometimes end up in the wrong place. The page you're looking for has either been torn down, is under reconstruction, or we simply drew the blueprints wrong.",
 		"404.back": "Return to safe ground",
+
+		// Component: Testimonials
+		"testimonials.heading": "What do our customers say?",
+		"testimonials.subheading":
+			"We live by our reputation. Here are a few words from people we've worked with.",
+		"testimonials.readMore": "Read more",
+		"testimonials.readLess": "Show less",
 	},
 } as const;
