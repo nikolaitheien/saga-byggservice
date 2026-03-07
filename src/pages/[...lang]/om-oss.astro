@@ -5,6 +5,13 @@ import jonasImg from "@/assets/jonas.avif";
 import mariusImg from "@/assets/marius.avif";
 import Testimonials from "@/components/sections/Testimonials.astro";
 import Layout from "@/layouts/Layout.astro";
+
+export function getStaticPaths() {
+	return [
+		{ params: { lang: undefined }, props: { locale: "no" } },
+		{ params: { lang: "en" }, props: { locale: "en" } },
+	];
+}
 ---
 
 <Layout title="Om oss | Saga Byggservice">

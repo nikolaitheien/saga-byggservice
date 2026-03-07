@@ -5,6 +5,13 @@ import Container from "@/components/ui/Container.astro";
 import projectsData from "@/data/projects.json";
 import Layout from "@/layouts/Layout.astro";
 
+export function getStaticPaths() {
+	return [
+		{ params: { lang: undefined }, props: { locale: "no" } },
+		{ params: { lang: "en" }, props: { locale: "en" } },
+	];
+}
+
 const allImages = import.meta.glob<{ default: ImageMetadata }>(
 	"/src/assets/projects/**/*.{jpeg,jpg,png,gif,avif,webp}",
 );

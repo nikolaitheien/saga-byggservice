@@ -4,6 +4,13 @@ import annexImg from "@/assets/services/tilbygg.avif";
 import Layout from "@/layouts/Layout.astro";
 import ServiceLayout from "@/layouts/Service.astro";
 
+export function getStaticPaths() {
+	return [
+		{ params: { lang: undefined }, props: { locale: "no" } },
+		{ params: { lang: "en" }, props: { locale: "en" } },
+	];
+}
+
 const tilbyggProcessSteps = [
 	{
 		title: "Befaring og behovsanalyse",
