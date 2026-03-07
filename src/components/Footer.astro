@@ -1,6 +1,19 @@
 ---
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const basePath = lang === "en" ? "/en" : "";
+
+const navLinks = [
+	{ href: `${basePath}/#hjem`, label: t("nav.home") },
+	{ href: `${basePath}/#tjenester`, label: t("nav.services") },
+	{ href: `${basePath}/prosjekter`, label: t("nav.projects") },
+	{ href: `${basePath}/om-oss`, label: t("nav.about") },
+	{ href: `${basePath}/kontakt`, label: t("nav.contact") },
+];
 
 const currentYear = new Date().getFullYear();
 
@@ -8,14 +21,6 @@ const linkClasses = `
   hover:text-foreground hover:underline transition-colors 
   rounded-sm
 `;
-
-const navLinks = [
-	{ href: "/#hjem", label: "Hjem" },
-	{ href: "/#tjenester", label: "Tjenester" },
-	{ href: "/prosjekter", label: "Tidligere prosjekter" },
-	{ href: "/om-oss", label: "Om oss" },
-	{ href: "/kontakt", label: "Kontakt oss" },
-];
 ---
 
 <footer class="bg-footer text-footer-foreground">
@@ -23,36 +28,26 @@ const navLinks = [
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
             
             <div class="flex flex-col gap-4 md:col-span-6">
-                <a href="/#hjem" class="inline-block rounded-md w-fit">
+                <a href={`${basePath}/#hjem`} class="inline-block rounded-md w-fit">
                     <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" />
                 </a>
                 <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
-                    Saga Byggservice leverer håndverk av høy kvalitet i Follo-regionen. Med over 20 års erfaring hjelper vi deg med alt fra oppussing til totalrenovering. Ta gjerne kontakt for en gratis befaring.
+                    {t("footer.description")}
                 </p>
                 <div class="flex flex-col gap-3 mt-2">
                     <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
-                    Følg oss i hverdagen på:
+                    {t("footer.followUs")}
                     </p>
                     
                     <div class="flex items-center gap-4 text-sm">
-                        <a 
-                            href="https://facebook.com/sagabyggservice" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            class="flex items-center gap-2 hover:text-foreground transition-colors group"
-                        >
+                        <a href="https://facebook.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-foreground transition-colors group">
                             <Icon name="simple-icons:facebook" class="size-4 opacity-70 group-hover:opacity-100" />
                             <span>Facebook</span>
                         </a>
 
                         <div class="w-px h-4 bg-border" aria-hidden="true"></div>
 
-                        <a 
-                            href="https://instagram.com/sagabyggservice" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            class="flex items-center gap-2 hover:text-foreground transition-colors group"
-                        >
+                        <a href="https://instagram.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-foreground transition-colors group">
                             <Icon name="simple-icons:instagram" class="size-4 opacity-70 group-hover:opacity-100" />
                             <span>Instagram</span>
                         </a>
@@ -61,16 +56,16 @@ const navLinks = [
             </div>
 
             <div class="md:col-span-4">
-                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">Kontakt oss</h2>
+                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">{t("footer.contactTitle")}</h2>
                 <address class="not-italic text-footer-foreground/75">
                     <ul class="space-y-4 text-sm">
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:phone" class="size-5" />
-                            <a href="tel:+4700000000" class="hover:text-foreground transition-colors">+47 XX XX XX XX</a>
+                            <a href="tel:+4700000000" class="hover:text-foreground transition-colors">+47 93 86 15 58</a>
                         </li>
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:mail" class="size-5" />
-                            <a href="mailto:sagabyggservice@gmail.no" class="hover:text-foreground transition-colors">sagabyggservice@gmail.no</a>
+                            <a href="mailto:sagabyggservice@gmail.no" class="hover:text-foreground transition-colors">sagabyggservice@gmail.com</a>
                         </li>
                         <li class="flex items-start gap-3">
                             <Icon name="lucide:map-pin" class="size-5" />
@@ -80,14 +75,14 @@ const navLinks = [
                         </li>
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:clock" class="size-5" />
-                            <span>Man - Fre: 08:00 - 16:00</span>
+                            <span>{t("footer.hours")}</span>
                         </li>
                     </ul>
                 </address>
             </div>
 
             <div class="md:col-span-2">
-                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">Navigasjon</h2>
+                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">{t("footer.navTitle")}</h2>
                 <nav aria-label="Footer navigasjon">
                     <ul class="space-y-3 text-sm text-footer-foreground/75">
                         {navLinks.map((link) => (
@@ -99,8 +94,8 @@ const navLinks = [
         </div>
         
         <div class="mt-12 pt-8 border-t border-footer-foreground/50 text-footer-foreground/50 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium uppercase tracking-tight">
-            <p>&copy; {currentYear} Saga Byggservice. Alle rettigheter forbeholdt.</p>
-            <span>Org.nr: 914 617 974</span>
+            <p>&copy; {currentYear} Saga Byggservice. {t("footer.rights")}</p>
+            <span>{t("footer.orgnr")} 914 617 974</span>
         </div>
     </div>
 </footer>

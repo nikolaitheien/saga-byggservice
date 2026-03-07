@@ -1,0 +1,17 @@
+---
+import Hero from "@/components/sections/hero.astro";
+import Layout from "@/layouts/Layout.astro";
+
+export function getStaticPaths() {
+	return [
+		{ params: { lang: undefined }, props: { locale: "no" } },
+		{ params: { lang: "en" }, props: { locale: "en" } },
+	];
+}
+---
+
+<Layout title="Saga Byggservice" isTransparentHero={true}>
+    <main>
+		<Hero />
+    </main>
+</Layout>

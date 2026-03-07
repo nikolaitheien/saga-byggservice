@@ -3,12 +3,35 @@ import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import DesktopNav from "@/components/navigation/Desktop.astro";
 import MobileDrawer from "@/components/navigation/Mobile.astro";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
 
 interface Props {
 	isTransparentHero?: boolean;
 }
 
 const { isTransparentHero = false } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const basePath = lang === "en" ? "/en" : "";
+
+const navLinks = [
+	{ name: t("nav.home"), href: `${basePath}/` },
+	{
+		name: t("nav.services"),
+		href: `${basePath}/#tjenester`,
+		dropdown: [
+			{ name: t("nav.services.bath"), href: `${basePath}/tjenester/bad` },
+			{
+				name: t("nav.services.addition"),
+				href: `${basePath}/tjenester/tilbygg`,
+			},
+		],
+	},
+	{ name: t("nav.projects"), href: `${basePath}/prosjekter` },
+	{ name: t("nav.about"), href: `${basePath}/om-oss` },
+	{ name: t("nav.contact"), href: `${basePath}/#kontakt` },
+];
 ---
 
 <header 
@@ -20,8 +43,8 @@ const { isTransparentHero = false } = Astro.props;
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
         
         <a 
-            href="/" 
-            aria-label="Saga Byggservice - Hjem" 
+            href={`${basePath}/`} 
+            aria-label={t("nav.logoAlt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >
             <img 
@@ -31,19 +54,26 @@ const { isTransparentHero = false } = Astro.props;
             />
         </a>
         
-        <DesktopNav />
+        <DesktopNav 
+            lang={lang} 
+            navLinks={navLinks} 
+        />
 
         <button 
             id="mobile-menu-btn" 
             class="md:hidden p-2 -mr-2 relative z-60 text-background group-data-[scrolled=true]:text-foreground transition-colors"
-            aria-label="Åpne meny"
+            aria-label={t("nav.ariaOpen")}
         >
             <Icon name="lucide:menu" class="size-5" />
         </button>
     </div>
 </header>
 
-<MobileDrawer />
+<MobileDrawer 
+    lang={lang} 
+    t={t} 
+    navLinks={navLinks} 
+/>
 
 <script>
     const header = document.getElementById('site-header');

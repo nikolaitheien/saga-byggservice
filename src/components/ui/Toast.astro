@@ -1,43 +1,51 @@
 ---
 import { Icon } from "astro-icon/components";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <div 
-  id="global-toast" 
-  class="fixed bottom-6 right-6 translate-y-24 opacity-0 transition-all duration-500 bg-background border border-border shadow-2xl px-6 py-4 rounded-xl z-50 flex items-center gap-4 pointer-events-none"
-  aria-hidden="true"
+    id="global-toast"
+    data-default-title={t("toast.success")}
+    class="fixed bottom-6 right-6 translate-y-24 opacity-0 transition-all duration-500 bg-background border border-border shadow-2xl px-6 py-4 rounded-xl z-50 flex items-center gap-4 pointer-events-none"
+    aria-hidden="true"
 >
-  <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-600 shrink-0">
-    <Icon name="lucide:check" class="w-6 h-6" />
-  </div>
-  <div>
-    <h4 id="toast-title" class="font-bold text-foreground">Vellykket!</h4>
-    <p id="toast-message" class="text-sm text-muted-foreground"></p>
-  </div>
+    <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-600 shrink-0">
+        <Icon name="lucide:check" class="w-6 h-6" />
+    </div>
+    <div>
+        <h4 id="toast-title" class="font-bold text-foreground">{t("toast.success")}</h4>
+        <p id="toast-message" class="text-sm text-muted-foreground"></p>
+    </div>
 </div>
 
 <script>
-  const toast = document.getElementById("global-toast");
-  const titleEl = document.getElementById("toast-title");
-  const messageEl = document.getElementById("toast-message");
-  let toastTimeout: number;
+    const toast = document.getElementById("global-toast");
+    const titleEl = document.getElementById("toast-title");
+    const messageEl = document.getElementById("toast-message");
+    let toastTimeout: number;
 
-  window.addEventListener("show-toast", ((e: CustomEvent) => {
-    if (!toast || !titleEl || !messageEl) return;
+    window.addEventListener("show-toast", ((e: CustomEvent) => {
+        if (!toast || !titleEl || !messageEl) return;
 
-    // Update text
-    titleEl.textContent = e.detail.title || "Vellykket!";
-    messageEl.textContent = e.detail.message || "";
+        // Grab the translated default title from our data attribute
+        const defaultTitle = toast.dataset.defaultTitle || "Vellykket!";
 
-    // Show toast
-    toast.classList.remove("translate-y-24", "opacity-0");
+        // Update text
+        titleEl.textContent = e.detail.title || defaultTitle;
+        messageEl.textContent = e.detail.message || "";
 
-    // Reset the timer if a new toast comes in before the old one hides
-    clearTimeout(toastTimeout);
-    
-    // Hide after 5 seconds
-    toastTimeout = window.setTimeout(() => {
-      toast.classList.add("translate-y-24", "opacity-0");
-    }, 5000);
-  }) as EventListener);
+        // Show toast
+        toast.classList.remove("translate-y-24", "opacity-0");
+
+        // Reset the timer if a new toast comes in before the old one hides
+        clearTimeout(toastTimeout);
+        
+        // Hide after 5 seconds
+        toastTimeout = window.setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0");
+        }, 5000);
+    }) as EventListener);
 </script>

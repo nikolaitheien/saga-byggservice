@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-icon/components";
+import { getLangFromUrl, getLanguageOptions } from "@/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const options = getLanguageOptions(Astro.url);
+const currentLangObj = options.find((o) => o.code === lang);
+---
+
+<div class="relative group/lang">
+    <button 
+        class="flex items-center gap-1.5 px-2 py-1 text-sm font-medium rounded-md transition-colors text-background/80 hover:text-background group-data-[scrolled=true]:text-foreground/70 group-data-[scrolled=true]:hover:text-foreground"
+        aria-haspopup="true"
+        aria-expanded="false"
+    >
+        <span class="text-base">{currentLangObj?.flag}</span>
+        <span class="uppercase tracking-wide">{lang}</span>
+        <Icon name="lucide:chevron-down" class="size-4 opacity-70" />
+    </button>
+    
+    <div class="absolute right-0 top-full pt-2 opacity-0 translate-y-2 invisible group-hover/lang:opacity-100 group-hover/lang:translate-y-0 group-hover/lang:visible group-focus-within/lang:opacity-100 group-focus-within/lang:translate-y-0 group-focus-within/lang:visible transition-all duration-200">
+        <ul class="w-40 rounded-md border border-border bg-popover p-1.5 text-popover-foreground shadow-md outline-none flex flex-col gap-1">
+            {options.map((option) => (
+                <li>
+                    <a 
+                        href={option.href} 
+                        class={`flex items-center gap-3 rounded-sm px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground ${option.code === lang ? 'bg-accent/50 font-semibold' : ''}`}
+                    >
+                        <span class="text-base">{option.flag}</span>
+                        <span>{option.name}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</div>

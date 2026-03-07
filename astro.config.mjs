@@ -23,4 +23,11 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 	},
+	i18n: {
+		defaultLocale: "no",
+		locales: ["no", "en"],
+		routing: {
+			prefixDefaultLocale: false,
+		},
+	},
 });

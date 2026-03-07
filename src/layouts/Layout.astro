@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/navigation/Navbar.astro";
 import Toast from "@/components/ui/Toast.astro";
+import { getLangFromUrl } from "@/i18n/utils";
 
 interface Props {
 	title?: string;
@@ -20,10 +21,11 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.url.origin);
 const socialImageURL = new URL(image, Astro.url.origin);
+const lang = getLangFromUrl(Astro.url);
 ---
 
 <!doctype html>
-<html lang="no" class="scroll-smooth scroll-pt-16">
+<html lang={lang} class="scroll-smooth scroll-pt-16">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,14 +49,14 @@ const socialImageURL = new URL(image, Astro.url.origin);
 
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         
-        <script type="application/ld+json">
+        <script type="application/ld+json" is:inline>
             {
                 "@context": "https://schema.org",
                 "@type": "GeneralContractor",
                 "name": "Saga Byggservice",
-                "url": "https://www.sagabyggservice.no",
-                "logo": "https://www.sagabyggservice.no/favicon.svg",
-                "telephone": "+4700000000",
+                "url": "https://sagabyggservice.no",
+                "logo": "https://sagabyggservice.no/favicon.svg",
+                "telephone": "+4793861558",
                 "email": "sagabyggservice@gmail.no",
                 "address": {
                     "@type": "PostalAddress",
@@ -72,14 +74,14 @@ const socialImageURL = new URL(image, Astro.url.origin);
             }
         </script>
     </head>
-        <body class="bg-background text-foreground antialiased font-inter flex flex-col min-h-screen">
-            <Navbar isTransparentHero={isTransparentHero} />
-            
-            <div class="flex-1 flex flex-col">
-                <slot />
-            </div>
-            
-            <Footer />
-            <Toast />
-        </body>
+    <body class="bg-background text-foreground antialiased font-inter flex flex-col min-h-screen">
+        <Navbar isTransparentHero={isTransparentHero} />
+        
+        <div class="flex-1 flex flex-col">
+            <slot />
+        </div>
+        
+        <Footer />
+        <Toast />
+    </body>
 </html>
