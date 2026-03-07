@@ -31,6 +31,13 @@ export const ui = {
 
 		// Toast
 		"toast.success": "Vellykket!",
+
+		// Page: 404
+		"404.description": "Beklager, vi kunne ikke finne siden du lette etter.",
+		"404.heading": "Oops! Her mangler det visst noen planker...",
+		"404.body":
+			"Akkurat som på en byggeplass, kan ting noen ganger havne på feil sted. Siden du leter etter er enten revet, under ombygging, eller så har vi rett og slett tegnet feil på arbeidstegningene.",
+		"404.back": "Bli med tilbake til trygg grunn",
 	},
 	en: {
 		// Navigation
@@ -57,5 +64,12 @@ export const ui = {
 
 		// Toast
 		"toast.success": "Success!",
+
+		// Page: 404
+		"404.description": "Sorry, we couldn't find the page you were looking for.",
+		"404.heading": "Oops! Looks like we're missing some planks here...",
+		"404.body":
+			"Just like on a construction site, things can sometimes end up in the wrong place. The page you're looking for has either been torn down, is under reconstruction, or we simply drew the blueprints wrong.",
+		"404.back": "Return to safe ground",
 	},
 } as const;

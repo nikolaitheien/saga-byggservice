@@ -1,0 +1,44 @@
+---
+import { Icon } from "astro-icon/components";
+import { ui } from "@/i18n/ui";
+import Layout from "@/layouts/Layout.astro";
+
+const no = ui.no;
+const en = ui.en;
+---
+
+<Layout 
+    title="404 | Saga Byggservice" 
+    description={no["404.description"]}
+>
+    <main class="flex flex-col items-center justify-center min-h-[70vh] py-24 px-4 sm:px-6 lg:px-8 text-center">
+        <div class="space-y-8 max-w-2xl mx-auto flex flex-col items-center">
+            
+            <div class="mb-4">
+                <Icon name="lucide:hammer" class="w-32 h-32 sm:w-40 sm:h-40 transform -rotate-12" />
+            </div>
+            
+            <div class="space-y-4">
+                <h1 id="error-heading" class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+                    {no["404.heading"]}
+                </h1>
+                <p id="error-body" class="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
+                    {no["404.body"]}
+                </p>
+            </div>
+
+            <a id="error-back-btn" href="/" class="text-lg text-muted-foreground hover:text-primary/80 underline underline-offset-4 transition-colors">
+                {no["404.back"]}
+            </a>
+        </div>
+    </main>
+</Layout>
+
+<script is:inline define:vars={{ no, en }}>
+    if (window.location.pathname.startsWith('/en/')) {        
+        document.getElementById('error-heading').textContent = en["404.heading"];
+        document.getElementById('error-body') = en["404.body"];
+        document.getElementById('error-back-btn').textContent = en["404.back"];
+        document.getElementById('error-back-btn').href = "/en/";
+    }
+</script>
