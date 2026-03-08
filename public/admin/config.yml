@@ -207,3 +207,53 @@ collections:
         default: 10
         hint: "Lavere tall kommer først (f.eks. Daglig leder = 1). Gjør at du kan styre hvem som vises øverst."
         i18n: duplicate
+
+
+  - name: "testimonials"
+    label: "Kundeomtaler"
+    folder: "src/content/testimonials"
+    create: true
+    format: json
+    extension: json
+    slug: "{{name}}-{{date}}"
+    path: "{{slug}}/index"
+    i18n: true
+    fields:
+      - label: "Navn på person"
+        name: "name"
+        widget: "string"
+        hint: "Navnet brukes automatisk som filnavn sammen med datoen."
+        i18n: duplicate
+
+      - label: "Tittel på omtalen"
+        name: "title"
+        widget: "string"
+        hint: "En kort overskrift (påvirker ikke filnavnet)."
+        i18n: true
+
+      - label: "Selve omtalen"
+        name: "body"
+        widget: "text"
+        i18n: true
+
+      - label: "Dato"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        i18n: duplicate
+
+      - label: "Stjerner"
+        name: "stars"
+        widget: "number"
+        min: 1
+        max: 5
+        default: 5
+        i18n: duplicate
+
+      - label: "På hjemsiden"
+        name: "featured"
+        widget: "boolean"
+        hint: "Skal denne kundeomtalen vises på hjemsiden?"
+        i18n: duplicate

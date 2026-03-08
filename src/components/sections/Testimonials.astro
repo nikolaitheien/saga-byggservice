@@ -1,26 +1,29 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import quotation_mark from "@/assets/quotation_mark.svg";
 import { getTranslations } from "@/i18n/utils";
 
-const lang = Astro.currentLocale || "no";
-const t = getTranslations(lang);
+interface Props {
+	onlyFeatured?: boolean;
+}
 
-const rawTestimonials = await getCollection("testimonials", (e) => {
-	return e.id.startsWith(`${lang}/`) && e.data.featured === true;
+const { onlyFeatured = false } = Astro.props;
+const locale = Astro.currentLocale || "no";
+const t = getTranslations(locale);
+
+const testimonials = await getCollection("testimonials", (entry) => {
+	const isLocaleMatch =
+		locale === "en" ? entry.id.endsWith(".en") : !entry.id.endsWith(".en");
+	const isFeaturedMatch = onlyFeatured ? entry.data.featured === true : true;
+	return isLocaleMatch && isFeaturedMatch;
 });
-
-console.log(rawTestimonials);
-
-const testimonials = rawTestimonials.map(
-	(entry: CollectionEntry<"testimonials">) => entry.data,
-);
 ---
 
 <div class="w-full overflow-hidden" data-read-more={t("testimonials.readMore")} data-read-less={t("testimonials.readLess")} id="testimonials-container">
     <header class="text-center mb-8">
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{t("testimonials.heading")}</h2>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
+            {t("testimonials.heading")}
+        </h2>
         <p class="text-muted-foreground mt-4 text-lg">
             {t("testimonials.subheading")}
         </p>
@@ -35,16 +38,19 @@ const testimonials = rawTestimonials.map(
                     class="absolute top-8 right-8 w-5 h-5 opacity-20 transition-all duration-300 group-hover:opacity-50 group-hover:scale-110 pointer-events-none" 
                 />
 
-                <div class="flex text-amber-400 text-base mb-3 tracking-widest" aria-label="5 av 5 stjerner">
-                    ★★★★★
+                <div 
+                    class="flex text-amber-400 text-base mb-3 tracking-widest" 
+                    aria-label={`${testimonial.data.stars} av 5 stjerner`}
+                >
+                    {"★".repeat(testimonial.data.stars)}{"☆".repeat(5 - testimonial.data.stars)}
                 </div>
 
-                <h3 class="font-bold text-lg text-foreground mb-4 line-clamp-1">{testimonial.title}</h3>
+                <h3 class="font-bold text-lg text-foreground mb-4 line-clamp-1">{testimonial.data.title}</h3>
 
                 <div class="relative grow mb-4 flex flex-col">
                     <div class="review-content relative overflow-hidden transition-[max-height] duration-500 ease-in-out max-h-37.5">
                         <p class="review-text italic text-muted-foreground leading-relaxed">
-                            "{testimonial.text}"
+                            "{testimonial.data.body}"
                         </p>
                     </div>
                     
@@ -58,15 +64,14 @@ const testimonials = rawTestimonials.map(
                 <div class="mt-auto flex items-center justify-between border-t border-border/50 pt-5">
                     <div class="flex items-center gap-4">
                         <div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg">
-                            {testimonial.name.charAt(0)}
+                            {testimonial.data.name.charAt(0)}
                         </div>
                         <div>
-                            <p class="font-bold text-foreground leading-none mb-1">{testimonial.name}</p>
-                            <p class="text-sm text-muted-foreground">{testimonial.location}</p>
+                            <p class="font-bold text-foreground leading-none mb-1">{testimonial.data.name}</p>
                         </div>
                     </div>
                     <span class="text-sm text-muted-foreground whitespace-nowrap">
-                        {testimonial.date}
+                        {testimonial.data.date}
                     </span>
                 </div>
             </li>

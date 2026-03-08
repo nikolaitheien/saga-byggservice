@@ -47,12 +47,11 @@ export const collections = {
 		type: "data",
 		schema: z.object({
 			name: z.string(),
-			location: z.string(),
-			date: z.string(),
 			title: z.string(),
+			body: z.string(),
+			date: z.string(),
 			stars: z.number().min(1).max(5).default(5),
-			featured: z.boolean().default(false),
-			text: z.string(),
+			featured: z.boolean(),
 		}),
 	}),
 	team: defineCollection({
