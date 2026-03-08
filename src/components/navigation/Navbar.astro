@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import DesktopNav from "@/components/navigation/Desktop.astro";
@@ -15,7 +16,12 @@ const { isTransparentHero = false } = Astro.props;
 const t = getTranslations(Astro.currentLocale);
 const prefix = Astro.currentLocale === "en" ? "/en" : "";
 
-const serviceLinks = await getServiceNavLinks(Astro.currentLocale);
+const serviceLinks = (
+	await getCollection("services", ({ id }) => !id.includes(".en"))
+).map((entry) => ({
+	label: entry.data.title,
+	href: `${prefix}/tjenester/${entry.slug}`,
+}));
 
 const navLinks = [
 	{ name: t("nav.home"), href: `${prefix}/` },

@@ -159,3 +159,51 @@ collections:
         value_field: "{{slug}}"
         display_fields: ["title"]
         i18n: duplicate
+
+
+  - name: "team"
+    label: "Ansatte"
+    folder: "src/content/team"
+    create: true
+    format: json
+    extension: json
+    slug: "{{slug}}"
+    path: "{{slug}}/index"
+    i18n: true
+    fields:
+      - label: "Navn"
+        name: "name"
+        widget: "string"
+        i18n: duplicate
+        
+      - label: "Rolle / Tittel"
+        name: "role"
+        widget: "string"
+        hint: "F.eks: Daglig leder, Prosjektleder, Tømrer"
+        i18n: true
+        
+      - label: "Profilbilde"
+        name: "image"
+        widget: "image"
+        required: false
+        i18n: duplicate
+        
+      - label: "Telefonnummer"
+        name: "phone"
+        widget: "string"
+        required: false
+        i18n: duplicate
+        
+      - label: "E-postadresse"
+        name: "email"
+        widget: "string"
+        required: false
+        i18n: duplicate
+        
+      - label: "Sorteringsrekkefølge"
+        name: "order"
+        widget: "number"
+        value_type: "int"
+        default: 10
+        hint: "Lavere tall kommer først (f.eks. Daglig leder = 1). Gjør at du kan styre hvem som vises øverst."
+        i18n: duplicate

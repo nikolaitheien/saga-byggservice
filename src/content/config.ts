@@ -55,4 +55,16 @@ export const collections = {
 			text: z.string(),
 		}),
 	}),
+	team: defineCollection({
+		type: "data",
+		schema: ({ image }) =>
+			z.object({
+				name: z.string(),
+				role: z.string(),
+				image: image().optional(),
+				phone: z.string().optional(),
+				email: z.string().optional(),
+				order: z.number().default(10),
+			}),
+	}),
 };

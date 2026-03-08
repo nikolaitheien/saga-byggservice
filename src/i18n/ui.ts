@@ -51,6 +51,29 @@ export const ui = {
 			"Se vårt utførte snekker- og tømrerarbeid. Vi leverer skreddersydde løsninger av høy kvalitet - fra plassbygde møbler og interiør til større rehabiliteringsprosjekter og utemiljø.",
 		"projects.ctaUrl": "Les mer om tjenesten",
 
+		// Page: About us
+		"about.hero.title": "Håndverk av ypperste kvalitet",
+		"about.hero.subtitle": "Saga Byggservice",
+		"about.intro":
+			"Vi er ditt lokale tømrerfirma og utfører både store og små oppdrag. For oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den best mulig – faglig solid og i tett samarbeid med deg som kunde. Vi har høy yrkesstolthet og lever av vårt rykte og ettermæle i lokalmiljøet. Derfor har vi et kompromissløst fokus på åpen dialog og tett oppfølging fra første spikerslag til ferdig prosjekt. Hos oss får du ingen ubehagelige overraskelser, og du har alltid friheten til å velge mellom timepris eller et forutsigbart fastpristilbud.",
+		"about.history.title": "Vår historie",
+		"about.history.text":
+			"Saga Byggservice ble grunnlagt i 2004 med en enkel, men urokkelig visjon: å levere håndverk av ypperste kvalitet i Follo-regionen. Det som startet som et lite tømrerfirma i Drøbak, har gjennom to tiår med hardt arbeid vokst til et anerkjent byggefirma. I dag består vi av et dedikert team med fagfolk og har hundrevis av fornøyde kunder å vise til. Vi har kontinuerlig tilpasset oss kundenes behov, noe som blant annet har resultert i vår egen spesialiserte lakkavdeling. Her kan vi tilby skreddersydde fargeløsninger for alt fra innerdører og takrenner til håndkletørkere og brytere – i nøyaktig den fargen du ønsker. I tillegg har vi etablert et tett og stolt samarbeid med Haver Interiør for å sikre at estetikk og teknisk utførelse går hånd i hånd.",
+		"about.values.title": "Hvorfor velge akkurat oss?",
+		"about.values.1.title": "Kvalitet fremfor hastighet",
+		"about.values.1.text":
+			"Når du velger oss, velger du fagfolk med solid utdanning og høy kompetanse. Flere i teamet har omfattende faglig bakgrunn og videreutdanning innen bygg og rehabilitering. Vi gjør ikke alltid jobben raskest mulig, men vi gjør den best mulig. Hvert prosjekt får den tiden og oppmerksomheten det fortjener, med kun godkjente materialer og høyt detaljfokus. Resultatet er varige løsninger og arbeid du kan være trygg på i mange år.",
+		"about.values.2.title": "Åpen dialog og trygghet",
+		"about.values.2.text":
+			"Tett kommunikasjon er selve grunnlaget for et godt resultat. Du har alltid en fast kontaktperson gjennom hele prosjektet, og vet til enhver tid hva som skjer. Vi har stort fokus på oppfølging slik at du føler deg trygg og ivaretatt fra første befaring til nøkkelen overleveres.",
+		"about.values.3.title": "Ingen overraskelser",
+		"about.values.3.text":
+			"Vi tror på full åpenhet. Du velger selv om du foretrekker timepris eller fastpris. Vi gir deg et tydelig, gjennomarbeidet tilbud helt uten skjulte kostnader. Avtalene våre er ryddige, og vi arbeider systematisk med strukturert prosjektstyring for å sikre at budsjett og tidsrammer overholdes.",
+		"about.values.4.title": "Ansvar og garanti",
+		"about.values.4.text":
+			"Vi arbeider utelukkende etter gjeldende lover, forskrifter og bransjestandarder, og vi sørger for all nødvendig dokumentasjon der det kreves. Vi gir garanti på alt utført arbeid i henhold til norsk lovverk og våre leveransevilkår. Skulle det mot formodning oppstå noe i etterkant, er vi en lokal aktør som alltid tar ansvar og rydder opp.",
+		"about.team.title": "Fagfolkene bak navnet",
+
 		// Component: Testimonials
 		"testimonials.heading": "Hva sier kundene våre?",
 		"testimonials.subheading":
@@ -183,6 +206,29 @@ export const ui = {
 		"projects.description":
 			"View our completed carpentry and woodworking projects. We deliver high-quality custom solutions - from built-in furniture and interiors to major renovation projects and outdoor spaces.",
 		"projects.ctaUrl": "Read more about the service",
+
+		// Page: About
+		"about.hero.title": "Craftsmanship of the highest quality",
+		"about.hero.subtitle": "Saga Byggservice",
+		"about.intro":
+			"We are your local carpentry company, handling both large and small projects. For us, it is not about finishing the job as quickly as possible, but doing it as well as possible – professionally sound and in close collaboration with you. We take immense pride in our trade and live by our reputation in the local community. That is why we maintain an uncompromising focus on open dialogue and close follow-up from the first nail to the finished project. With us, there are no unpleasant surprises, and you always have the freedom to choose between an hourly rate or a predictable fixed-price quote.",
+		"about.history.title": "Our History",
+		"about.history.text":
+			"Saga Byggservice was founded in 2004 with a simple but unwavering vision: to deliver premium craftsmanship in the Follo region. What started as a small carpentry business in Drøbak has, over two decades of hard work, grown into a recognized construction company. Today, we consist of a dedicated team of professionals with hundreds of satisfied customers. We have continuously adapted to our customers' needs, which has led to the creation of our own specialized paint department. Here, we can offer custom color solutions for everything from interior doors and gutters to towel heaters and switches – in exactly the color you desire. In addition, we have established a close and proud partnership with Haver Interiør to ensure that aesthetics and technical execution go hand in hand.",
+		"about.values.title": "Why choose us?",
+		"about.values.1.title": "Quality over speed",
+		"about.values.1.text":
+			"When you choose us, you are choosing professionals with solid education and high expertise. Several members of our team have an extensive professional background and further education in construction and rehabilitation. We do not always do the job the fastest, but we do it the best. Every project gets the time and attention it deserves, using only approved materials and a high focus on details. The result is durable solutions and work you can trust for many years.",
+		"about.values.2.title": "Open dialogue and security",
+		"about.values.2.text":
+			"Close communication is the very foundation of a good result. You always have a dedicated contact person throughout the project and know exactly what is happening at all times. We focus heavily on follow-up so that you feel secure and taken care of from the first inspection until the key is handed over.",
+		"about.values.3.title": "No surprises",
+		"about.values.3.text":
+			"We believe in full transparency. You choose whether you prefer an hourly rate or a fixed price. We provide a clear, well-thought-out quote with absolutely no hidden costs. Our agreements are tidy, and we work systematically with structured project management to ensure budgets and timelines are met.",
+		"about.values.4.title": "Responsibility and warranty",
+		"about.values.4.text":
+			"We work exclusively according to current laws, regulations, and industry standards, and we provide all necessary documentation where required. We offer a warranty on all completed work in accordance with Norwegian legislation and our terms of delivery. Should anything unexpectedly occur afterwards, we are a local company that always takes responsibility and sorts it out.",
+		"about.team.title": "The professionals behind the name",
 
 		// Component: Testimonials
 		"testimonials.heading": "What do our customers say?",
