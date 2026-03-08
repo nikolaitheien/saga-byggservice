@@ -1,7 +1,8 @@
 {
-  "name": "Reidar Otto Johnsen",
-  "title": "Norway's best carpenters",
-  "body": "These must be Norway's best carpenters! We've had the undivided pleasure of having them in our house for a couple of weeks for a major renovation — replaced flooring on the entire main level, all door frames, paneled two walls, built a new kitchen counter, built a bench in the conservatory and made room for a HUGE bookshelf. They are fast, friendly, arrive on time, deliver service far beyond expectations and have a keen eye for detail. These are true craftsmen. 10 out of 6 possible on the dice!",
-  "date": "2021-03-10",
-  "stars": 5
+	"name": "Reidar Otto Johnsen",
+	"title": "Norway's best carpenters",
+	"body": "These must be Norway's best carpenters! We've had the undivided pleasure of having them in our house for a couple of weeks for a major renovation — replaced flooring on the entire main level, all door frames, paneled two walls, built a new kitchen counter, built a bench in the conservatory and made room for a HUGE bookshelf. They are fast, friendly, arrive on time, deliver service far beyond expectations and have a keen eye for detail. These are true craftsmen. 10 out of 6 possible on the dice!",
+	"date": "2021-03-10",
+	"stars": 5,
+	"featured": false
 }

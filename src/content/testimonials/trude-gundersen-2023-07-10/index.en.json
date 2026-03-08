@@ -1,7 +1,8 @@
 {
-  "name": "Trude Gundersen",
-  "title": "Norway's best and kindest carpenters",
-  "body": "They must be Norway's best and kindest carpenters! The work they've done is impeccable and on time. I highly recommend them, we will definitely use them again for our next project.",
-  "date": "2023-07-10",
-  "stars": 5
+	"name": "Trude Gundersen",
+	"title": "Norway's best and kindest carpenters",
+	"body": "They must be Norway's best and kindest carpenters! The work they've done is impeccable and on time. I highly recommend them, we will definitely use them again for our next project.",
+	"date": "2023-07-10",
+	"stars": 5,
+	"featured": false
 }

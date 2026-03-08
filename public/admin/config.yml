@@ -256,4 +256,5 @@ collections:
         name: "featured"
         widget: "boolean"
         hint: "Skal denne kundeomtalen vises på hjemsiden?"
+        default: false
         i18n: duplicate
