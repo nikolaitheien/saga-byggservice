@@ -58,6 +58,23 @@ collections:
         widget: "markdown"
         i18n: true
 
+      - label: "Arbeidsprosess"
+        name: "process"
+        widget: "list"
+        min: 2
+        max: 4
+        required: false
+        i18n: true
+        fields:
+          - label: "Steg-tittel"
+            name: "title"
+            widget: "string"
+            i18n: true
+          - label: "Beskrivelse"
+            name: "description"
+            widget: "text"
+            i18n: true
+
 
   - name: "projects"
     label: "Prosjekter"

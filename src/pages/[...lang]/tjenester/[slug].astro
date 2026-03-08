@@ -119,11 +119,13 @@ const bathFaqs = [
         </Container>
     </section>
 
-    <section class="w-full py-24 bg-muted">
-        <Container>
-            <Process steps={bathProcessSteps} />
-        </Container>
-    </section>
+    {service.data.process && service.data.process.length >= 2 && (
+        <section class="w-full py-24 bg-muted">
+            <Container>
+                <Process steps={service.data.process} />
+            </Container>
+        </section>
+    )}  
 
     <section class="w-full py-24 bg-background">
         <Container>

@@ -9,6 +9,16 @@ export const collections = {
 				description: z.string(),
 				coverImage: image().optional(),
 				gallery: z.array(image().optional()).optional(),
+				process: z
+					.array(
+						z.object({
+							title: z.string(),
+							description: z.string(),
+						}),
+					)
+					.min(2)
+					.max(4)
+					.optional(),
 			}),
 	}),
 	projects: defineCollection({

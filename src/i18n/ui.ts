@@ -83,6 +83,23 @@ export const ui = {
 		"section.services.subtitle":
 			"Vi tilbyr et bredt spekter av tradisjonelle tømrertjenester som dekker dine behov. Som totalentreprenør tar vi ansvar for hele prosessen.",
 
+		// Section: Process
+		"section.process.title": "Slik jobber vi",
+		"section.process.description":
+			"Fra første befaring til ferdig prosjekt – vi sørger for en trygg, ryddig og profesjonell byggeprosess.",
+		"section.process.step1.title": "Befaring og vurdering",
+		"section.process.step1.desc":
+			"Vi kommer hjem til deg på en uforpliktende befaring, lytter til dine behov og gir deg en ærlig vurdering samt et tydelig pristilbud.",
+		"section.process.step2.title": "Planlegging",
+		"section.process.step2.desc":
+			"Vi utarbeider en detaljert plan for arbeidet, inkludert materialvalg og tidsramme. Du vet nøyaktig hva du får og hva det koster.",
+		"section.process.step3.title": "Utførelse",
+		"section.process.step3.desc":
+			"Vårt team gjennomfører arbeidet med fokus på kvalitet og minimal forstyrrelse i hverdagen din. Vi koordinerer alle fagfolk.",
+		"section.process.step4.title": "Ferdigstilling og overlevering",
+		"section.process.step4.desc":
+			"Vi rydder opp etter oss, gjør en grundig gjennomgang sammen med deg, og sørger for at du er 100% fornøyd med resultatet.",
+
 		// Section: Projects
 		"section.projects.title": "Prosjekter",
 		"section.projects.description":
@@ -189,6 +206,23 @@ export const ui = {
 		"section.services.title": "Our Services",
 		"section.services.subtitle":
 			"We offer a wide range of traditional carpentry services to meet your needs. As a general contractor, we take responsibility for the entire process.",
+
+		// Section: Process
+		"section.process.title": "How we work",
+		"section.process.description":
+			"From the initial inspection to the completed project – we ensure a safe, tidy, and professional building process.",
+		"section.process.step1.title": "Inspection and assessment",
+		"section.process.step1.desc":
+			"We visit your home for a no-obligation inspection, listen to your needs, and provide an honest assessment along with a clear quote.",
+		"section.process.step2.title": "Planning",
+		"section.process.step2.desc":
+			"We develop a detailed plan for the work, including material choices and a timeframe. You know exactly what you are getting and what it costs.",
+		"section.process.step3.title": "Execution",
+		"section.process.step3.desc":
+			"Our team carries out the work with a focus on quality and minimal disruption to your daily life. We coordinate all tradespeople.",
+		"section.process.step4.title": "Completion and handover",
+		"section.process.step4.desc":
+			"We clean up after ourselves, conduct a thorough review with you, and ensure you are 100% satisfied with the result.",
 
 		// Section: Projects
 		"section.projects.title": "Projects",
