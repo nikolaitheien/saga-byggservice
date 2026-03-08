@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
 import quotation_mark from "@/assets/quotation_mark.svg";
 import { getTranslations } from "@/i18n/utils";
 
@@ -23,10 +24,9 @@ const testimonials = await getCollection("testimonials", (entry) => {
     <ul class="flex overflow-x-auto snap-x snap-mandatory gap-6 pt-4 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
         {testimonials.map((testimonial) => (
             <li class="review-card group relative bg-card text-card-foreground p-8 rounded-2xl shadow-sm border border-border/50 flex flex-col shrink-0 w-[85vw] md:w-112.5 min-h-105 snap-center transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-1">
-                <img 
-                    src={quotation_mark.src} 
-                    alt="" 
-                    class="absolute top-8 right-8 w-5 h-5 opacity-20 transition-all duration-300 group-hover:opacity-50 group-hover:scale-110 pointer-events-none" 
+                <Icon 
+                    name="lucide:quote" 
+                    class="absolute top-8 right-8 w-5 h-5 opacity-20 transition-all duration-300 group-hover:opacity-50 group-hover:scale-110 pointer-events-none text-foreground" 
                 />
 
                 <div 
