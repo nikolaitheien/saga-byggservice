@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import { getTranslations } from "@/i18n/utils";
-import { getServiceImages } from "@/lib/cms";
 
 const lang = Astro.currentLocale || "no";
 const t = getTranslations(lang);

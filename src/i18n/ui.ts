@@ -73,6 +73,9 @@ export const ui = {
 		"about.values.4.text":
 			"Vi arbeider utelukkende etter gjeldende lover, forskrifter og bransjestandarder, og vi sørger for all nødvendig dokumentasjon der det kreves. Vi gir garanti på alt utført arbeid i henhold til norsk lovverk og våre leveransevilkår. Skulle det mot formodning oppstå noe i etterkant, er vi en lokal aktør som alltid tar ansvar og rydder opp.",
 		"about.team.title": "Fagfolkene bak navnet",
+		"about.socials.title": "Bli med oss på byggeplassen",
+		"about.socials.text":
+			"Vi elsker å vise frem hverdagen vår. Følg oss for oppdateringer, før-og-etter bilder, og et innblikk i våre prosjekter.",
 
 		// Component: Testimonials
 		"testimonials.heading": "Hva sier kundene våre?",
@@ -229,6 +232,9 @@ export const ui = {
 		"about.values.4.text":
 			"We work exclusively according to current laws, regulations, and industry standards, and we provide all necessary documentation where required. We offer a warranty on all completed work in accordance with Norwegian legislation and our terms of delivery. Should anything unexpectedly occur afterwards, we are a local company that always takes responsibility and sorts it out.",
 		"about.team.title": "The professionals behind the name",
+		"about.socials.title": "Join us on-site",
+		"about.socials.text":
+			"We love sharing what goes on behind the scenes. Follow us for project updates, before-and-after transformations, and a glimpse into our daily work.",
 
 		// Component: Testimonials
 		"testimonials.heading": "What do our customers say?",

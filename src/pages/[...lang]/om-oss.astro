@@ -52,144 +52,154 @@ const values = [
 <Layout title={`${t("about.hero.subtitle")} | Saga Byggservice`}>
   <main>
     
-    {/* 1. HERO */}
-    <section class="relative h-[75vh] min-h-150 w-full flex items-start justify-center overflow-hidden">
+    {/* 1. HERO - Improved Readability */}
+    <section class="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden">
       <Image 
         src={heroImg} 
         alt="Saga Byggservice" 
         class="absolute inset-0 w-full h-full object-cover"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-linear-to-b from-black/80 via-black/40 to-transparent"></div>
+      {/* Darker, more structural gradient for text contrast */}
+      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20"></div>
 
-      <div class="relative z-10 mx-auto max-w-7xl px-6 w-full pt-32 md:pt-48">
-        <div class="max-w-4xl">
-          <span class="text-primary font-black tracking-[0.3em] uppercase text-xs md:text-sm mb-6 block border-l-4 border-primary pl-4">
+      <div class="relative z-10 mx-auto max-w-7xl px-6 w-full mt-16">
+        <div class="max-w-3xl">
+          <span class="text-primary font-bold tracking-[0.2em] uppercase text-sm mb-4 block border-l-4 border-primary pl-4">
             {t("about.hero.subtitle")}
           </span>
-          <h1 class="text-5xl md:text-8xl font-black tracking-tighter text-white mb-8 leading-[0.85] drop-shadow-sm">
+          <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white mb-6 leading-[1.1]">
             {t("about.hero.title")}
           </h1>
         </div>
       </div>
     </section>
 
-    {/* 2. INTRO */}
-    <section class="w-full py-24 md:py-32 scroll-mt-16 bg-background">
+    {/* 2. INTRO - Clean & Minimal */}
+    <section class="w-full py-24 md:py-32 bg-background">
         <Container>
-            <header class="mb-12 text-center">
-                <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-8">
                     {t("about.hero.subtitle")}
                 </h2>
-            </header>
-            <p class="text-xl md:text-2xl text-muted-foreground max-w-prose mx-auto text-center leading-relaxed">
-                {t("about.intro")}
-            </p>
+                <p class="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    {t("about.intro")}
+                </p>
+            </div>
         </Container>
     </section>
 
     {/* 3. TEAM */}
-    <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted">
+    <section class="w-full py-24 md:py-32 bg-muted/50">
         <Container>
-            <header class="mb-12 text-center">
+            <header class="mb-16 md:mb-24 text-center">
                 <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
                     {t("about.team.title")}
                 </h2>
             </header>
-            <div class="flex flex-wrap justify-center gap-16 md:gap-24">
+            <div class="flex flex-wrap justify-center gap-12 lg:gap-16">
                 {teamMembers.map((member) => (
-                    <div class="flex flex-col items-center text-center w-full sm:w-[calc(50%-2rem)] lg:w-[calc(33.333%-4rem)] max-w-xs">
-                    <div class="relative mb-8 w-56 h-56 shrink-0 overflow-hidden rounded-full shadow-xl">
-                        {member.data.image ? (
-                        <Image 
-                            src={member.data.image} 
-                            alt={member.data.name} 
-                            class="w-full h-full object-cover" 
-                        />
-                        ) : (
-                        <div class="w-full h-full bg-background flex items-center justify-center">
-                            <span class="text-6xl font-black text-muted">{member.data.name.charAt(0)}</span>
+                    <div class="flex flex-col items-center text-center group w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-2.66rem)] max-w-[320px]">
+                        <div class="relative mb-6 w-48 h-48 shrink-0 overflow-hidden rounded-full shadow-lg ring-4 ring-background transition-transform duration-300 group-hover:scale-105">
+                            {member.data.image ? (
+                                <Image 
+                                    src={member.data.image} 
+                                    alt={member.data.name} 
+                                    class="w-full h-full object-cover" 
+                                />
+                            ) : (
+                                <div class="w-full h-full bg-muted flex items-center justify-center">
+                                    <span class="text-5xl font-black text-muted-foreground/30">{member.data.name.charAt(0)}</span>
+                                </div>
+                            )}
                         </div>
-                        )}
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
-                        {member.data.name}
-                    </h3>
-                    <p class="text-primary text-base uppercase my-2 font-semibold">
-                        {member.data.role}
-                    </p>
-                    <div class="flex flex-col items-center gap-1 text-muted-foreground text-sm font-semibold tracking-wide">
-                        {member.data.phone && <a href={`tel:${member.data.phone.replace(/\s+/g, '')}`} class="hover:text-foreground transition-colors">{member.data.phone}</a>}
-                        {member.data.email && <a href={`mailto:${member.data.email}`} class="hover:text-foreground transition-colors">{member.data.email}</a>}
-                    </div>
+                        <h3 class="text-xl md:text-2xl font-bold tracking-tight text-foreground">
+                            {member.data.name}
+                        </h3>
+                        <p class="text-primary text-sm uppercase mt-1 mb-3 font-semibold tracking-wider">
+                            {member.data.role}
+                        </p>
+                        <div class="flex flex-col items-center gap-1 text-muted-foreground text-sm">
+                            {member.data.phone && <a href={`tel:${member.data.phone.replace(/\s+/g, '')}`} class="hover:text-primary transition-colors">{member.data.phone}</a>}
+                            {member.data.email && <a href={`mailto:${member.data.email}`} class="hover:text-primary transition-colors">{member.data.email}</a>}
+                        </div>
                     </div>
                 ))}
             </div>
         </Container>
     </section>
 
-
-    {/* 4. SOSIALE MEDIER */}
-    <section class="w-full py-24 md:py-32 scroll-mt-16 bg-background">
+    {/* 4. HISTORIE */}
+    <section class="w-full py-24 md:py-32 bg-background">
         <Container>
-            <header class="mb-12 text-center">
-                <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                    Bli med oss på byggeplassen
-                </h2>
-            </header>
-            <p class="text-xl md:text-2xl text-muted-foreground max-w-prose mx-auto text-center leading-relaxed">
-                Vi elsker å vise frem hverdagen vår. Følg oss på sosiale medier for oppdateringer, før-og-etter bilder, og et innblikk i våre prosjekter i Follo.
-            </p>
-            <div class="flex items-center justify-center gap-8 mt-8">
-                <a href="https://facebook.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-semibold uppercase text-base text-muted-foreground tracking-widest hover:text-primary transition-colors">
-                    <Icon name="simple-icons:facebook" class="size-5" />
-                    Facebook
-                </a>
-                <div class="w-px h-4 bg-border" aria-hidden="true"></div>
-                <a href="https://instagram.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-semibold uppercase text-base text-muted-foreground tracking-widest hover:text-primary transition-colors">
-                    <Icon name="simple-icons:instagram" class="size-5" />
-                    Instagram
-                 </a>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="order-1">
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-8">
+                        {t("about.history.title")}
+                    </h2>
+                    <p class="text-lg text-muted-foreground leading-relaxed">
+                        {t("about.history.text")}
+                    </p>
+                </div>
+                <div class="order-2 relative mt-4 lg:mt-0">
+                    <div class="absolute inset-0 bg-primary/10 rounded-3xl translate-x-4 translate-y-4 lg:translate-x-8 lg:translate-y-8 -z-10"></div>
+                    <Image 
+                        src={historyImg} 
+                        alt="Håndverker i arbeid" 
+                        class="rounded-3xl shadow-xl object-cover w-full h-auto aspect-4/3 border border-border" 
+                    />
+                </div>
             </div>
         </Container>
     </section>
 
-    {/* 5. HISTORIE */}
-    <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted">
+    {/* 5. SOSIALE MEDIER */}
+    <section class="w-full py-16 md:py-20 bg-primary text-primary-foreground">
         <Container>
-            <header class="mb-12 text-center">
-                <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                    {t("about.history.title")}
-                </h2>
-            </header>
-            <p class="text-xl md:text-2xl text-muted-foreground max-w-prose mx-auto text-center leading-relaxed">
-                {t("about.history.text")}
-            </p>
-            <Image 
-              src={historyImg} 
-              alt="Håndverker i arbeid" 
-              class="rounded-[2rem] shadow-2xl object-cover w-full h-auto aspect-square border border-border" 
-            />
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-16">
+                <div class="max-w-xl text-center md:text-left">
+                    <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-white">
+                        {t("about.socials.title")}
+                    </h2>
+                    <p class="text-primary-foreground/80 text-lg">
+                        {t("about.socials.text")}
+                    </p>
+                </div>
+                <div class="flex items-center gap-6 shrink-0">
+                    <a href="https://facebook.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-14 h-14 rounded-full bg-white/10 hover:bg-white text-white hover:text-primary transition-colors">
+                        <Icon name="simple-icons:facebook" class="size-6" />
+                        <span class="sr-only">Facebook</span>
+                    </a>
+                    <a href="https://instagram.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-14 h-14 rounded-full bg-white/10 hover:bg-white text-white hover:text-primary transition-colors">
+                        <Icon name="simple-icons:instagram" class="size-6" />
+                        <span class="sr-only">Instagram</span>
+                     </a>
+                </div>
+            </div>
         </Container>
     </section>
 
-    {/* 6. VERDIER */}
-    <section class="w-full py-24 md:py-32 scroll-mt-16 bg-background">
+    {/* 6. VERDIER (Hybrid Mobile Card / Desktop Row) */}
+    <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted/30 md:bg-background">
         <Container>
-            <header class="mb-12 text-center">
+            <header class="mb-12 md:mb-24 text-center">
                 <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
                     {t("about.values.title")}
                 </h2>
             </header>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-16 md:gap-y-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-x-16 md:gap-y-24">
                 {values.map((v) => (
-                    <div class="flex flex-col sm:flex-row gap-8 items-start group">
-                    <div class="shrink-0 w-16 h-16 bg-muted text-primary rounded-2xl flex items-center justify-center border border-border shadow-sm group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                        <Icon name={v.icon} class="size-8" />
-                    </div>
+                    <div class="flex flex-col md:flex-row gap-5 md:gap-8 items-start group bg-background md:bg-transparent p-6 sm:p-8 md:p-0 rounded-[2rem] md:rounded-none border border-border md:border-none shadow-sm md:shadow-none transition-all">
+                        <div class="flex items-center gap-5 md:block shrink-0">
+                            <div class="shrink-0 w-14 h-14 md:w-16 md:h-16 bg-muted text-primary rounded-xl md:rounded-2xl flex items-center justify-center md:border md:border-border md:shadow-sm group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                <Icon name={v.icon} class="size-7 md:size-8" />
+                            </div>
+                            <h3 class="text-xl font-bold tracking-tight md:hidden">{v.title}</h3>
+                        </div>
+                        
                         <div>
-                            <h3 class="text-2xl font-black tracking-tight mb-3 uppercase">{v.title}</h3>
-                            <p class="text-lg text-muted-foreground leading-relaxed font-medium">{v.text}</p>
+                            <h3 class="hidden md:block text-2xl font-black tracking-tight mb-3 uppercase">{v.title}</h3>
+                            <p class="text-base md:text-lg text-muted-foreground leading-relaxed md:font-medium">{v.text}</p>
                         </div>
                     </div>
                 ))}
@@ -198,8 +208,9 @@ const values = [
     </section>
 
 
+
     {/* 7. TESTIMONIALS */}
-    <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted">
+    <section class="w-full py-24 md:py-32 bg-muted/50">
         <Container>
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <Testimonials />
