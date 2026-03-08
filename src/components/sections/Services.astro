@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import { getTranslations } from "@/i18n/utils";
+import { getServiceImages } from "@/lib/cms";
 
 const lang = Astro.currentLocale || "no";
 const t = getTranslations(lang);
@@ -11,6 +12,17 @@ const prefix = lang === "en" ? "/en" : "";
 const services = await getCollection("services", ({ id }) => {
 	return id.startsWith(`${lang}/`);
 });
+
+const servicesWithData = await Promise.all(
+	services.map(async (s) => {
+		const { coverImage } = await getServiceImages(s);
+		return {
+			...s,
+			resolvedImage: coverImage,
+			serviceSlug: s.id.replace(`${lang}/`, ""),
+		};
+	}),
+);
 ---
 
 <div class="w-full">
@@ -24,44 +36,39 @@ const services = await getCollection("services", ({ id }) => {
     </header>
     
     <ul class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {services.map((s) => {
-            const serviceSlug = s.id.replace(`${lang}/`, '');
-
-            return (
-                <li class="group relative flex flex-col rounded-2xl bg-card text-card-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 border border-border/50">
-                    
-                    <div class="relative aspect-4/3 w-full overflow-hidden rounded-t-2xl bg-muted">
-                        {s.data.coverImage && (
-                            <Image 
-                                src={s.data.coverImage} 
-                                alt={s.data.title} 
-                                width={600}
-                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                        )}
-                        <div class="absolute right-4 top-4 flex size-12 items-center justify-center rounded-full bg-background/95 text-foreground shadow-md backdrop-blur-md transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110">
-                            <Icon name="lucide:arrow-up-right" class="size-6" />
-                        </div>
+        {servicesWithData.map((s) => (
+            <li class="group relative flex flex-col rounded-2xl bg-card text-card-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 border border-border/50">
+                
+                <div class="relative aspect-4/3 w-full overflow-hidden rounded-t-2xl bg-muted">
+                    {s.resolvedImage && (
+                        <Image 
+                            src={s.resolvedImage} 
+                            alt={s.data.title} 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                    )}
+                    <div class="absolute right-4 top-4 flex size-12 items-center justify-center rounded-full bg-background/95 text-foreground shadow-md backdrop-blur-md transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110">
+                        <Icon name="lucide:arrow-up-right" class="size-6" />
                     </div>
-                    
-                    <div class="flex flex-col p-6 sm:p-8 grow">
-                        <h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3 transition-colors group-hover:text-primary">
-                            {s.data.title}
-                        </h3>
-                        <p class="text-muted-foreground text-base leading-relaxed">
-                            {s.data.description}
-                        </p>
-                    </div>
-                    
-                    <a 
-                        href={`${prefix}/tjenester/${serviceSlug}`} 
-                        class="absolute inset-0 z-10 rounded-2xl focus:outline-none"
-                    >
-                        <span class="sr-only">Les mer om {s.data.title}</span>
-                    </a>
-                    
-                </li>
-            )
-        })}
+                </div>
+                
+                <div class="flex flex-col p-6 sm:p-8 grow">
+                    <h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3 transition-colors group-hover:text-primary">
+                        {s.data.title}
+                    </h3>
+                    <p class="text-muted-foreground text-base leading-relaxed">
+                        {s.data.description}
+                    </p>
+                </div>
+                
+                <a 
+                    href={`${prefix}/tjenester/${s.data.translationOf}`} 
+                    class="absolute inset-0 z-10 rounded-2xl focus:outline-none"
+                >
+                    <span class="sr-only">Les mer om {s.data.title}</span>
+                </a>
+                
+            </li>
+        ))}
     </ul>
 </div>

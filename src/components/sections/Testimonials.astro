@@ -7,12 +7,11 @@ import { getTranslations } from "@/i18n/utils";
 const lang = Astro.currentLocale || "no";
 const t = getTranslations(lang);
 
-const rawTestimonials = await getCollection(
-	"testimonials",
-	(entry: CollectionEntry<"testimonials">) => {
-		return entry.id.startsWith(`${lang}/`) && entry.data.featured === true;
-	},
-);
+const rawTestimonials = await getCollection("testimonials", (e) => {
+	return e.id.startsWith(`${lang}/`) && e.data.featured === true;
+});
+
+console.log(rawTestimonials);
 
 const testimonials = rawTestimonials.map(
 	(entry: CollectionEntry<"testimonials">) => entry.data,

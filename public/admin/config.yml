@@ -1,0 +1,129 @@
+backend:
+  name: github
+  repo: nikolaitheien/saga-byggservice
+  branch: main
+  base_url: https://sveltia-cms-auth.nikolaitheien.workers.dev
+
+media_folder: "src/assets/cms/images"
+public_folder: "@/assets/cms/images"
+
+i18n:
+  structure: multiple_files
+  locales: [no, en]
+  default_locale: no
+  omit_default_locale_from_file_path: true
+
+collections:
+  - name: "services"
+    label: "Tjenester"
+    folder: "src/content/services"
+    create: true
+    format: frontmatter
+    extension: md
+    slug: "{{slug}}"
+    path: "{{slug}}/index"
+    i18n: true
+    fields:
+      - label: "Tjenestenavn"
+        name: "title"
+        widget: "string"
+        i18n: true
+
+      - label: "Ingress"
+        name: "description"
+        widget: "text"
+        i18n: true
+
+      - label: "Hovedbilde"
+        name: "coverImage"
+        widget: "image"
+        required: false
+        i18n: duplicate
+
+      - label: "Bildegalleri"
+        label_singular: "Bilde"
+        name: "gallery"
+        widget: "list"
+        required: false
+        i18n: duplicate
+        fields:
+          - label: "Bilde"
+            name: "image"
+            widget: "image"
+            required: false
+            i18n: duplicate
+
+      - label: "Hovedinnhold"
+        name: "body"
+        widget: "markdown"
+        i18n: true
+
+
+  - name: "projects"
+    label: "Prosjekter"
+    folder: "src/content/projects"
+    create: true
+    format: json
+    extension: json
+    slug: "{{slug}}"
+    path: "{{slug}}/index"
+    i18n: true
+    fields:
+      - label: "Prosjektnavn"
+        name: "title"
+        widget: "string"
+        i18n: true
+
+      - label: "Kategori"
+        name: "category"
+        widget: "string"
+        hint: "F.eks: Tilbygg, Renovering, Bad"
+        i18n: true
+
+      - label: "Fremhevet på forsiden?"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        required: false
+        i18n: duplicate
+
+      - label: "Hovedbilde for forsiden"
+        name: "coverImage"
+        widget: "image"
+        required: false
+        hint: "Skal kun fylles ut hvis prosjektet er markert som 'Fremhevet' over. Blir det store bildet i karusellen."
+        i18n: duplicate
+
+      - label: "Prosjektgalleri"
+        label_singular: "Bilde"
+        name: "gallery"
+        widget: "list"
+        required: false
+        i18n: duplicate
+        field:
+          label: "Bilde"
+          name: "image"
+          widget: "image"
+          required: false
+          i18n: duplicate
+
+      - label: "Kort beskrivelse"
+        name: "description"
+        widget: "text"
+        i18n: true
+
+      - label: "CTA / Knapp-tekst"
+        name: "ctaText"
+        widget: "string"
+        hint: "F.eks: 'Interessert i nytt bad?'"
+        i18n: true
+
+      - label: "Lenke til Tjeneste"
+        name: "relatedService"
+        widget: "relation"
+        required: false
+        collection: "services"
+        search_fields: ["title"]
+        value_field: "{{slug}}"
+        display_fields: ["title"]
+        i18n: duplicate

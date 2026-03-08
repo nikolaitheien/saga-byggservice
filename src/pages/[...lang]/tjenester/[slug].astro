@@ -13,13 +13,17 @@ export async function getStaticPaths() {
 	const services = await getCollection("services");
 
 	return services.map((service) => {
-		const [langCode, ...slugParts] = service.slug.split("/");
-		const slug = slugParts.join("/");
-		const lang = langCode === "no" ? undefined : langCode;
+		const folderSlug = service.id.split("/")[0];
+		const isEnglish = service.id.endsWith(".en.md");
 
 		return {
-			params: { lang, slug },
-			props: { service },
+			params: {
+				lang: isEnglish ? "en" : undefined,
+				slug: folderSlug,
+			},
+			props: {
+				service,
+			},
 		};
 	});
 }

@@ -6,21 +6,21 @@ import Container from "@/components/ui/Container.astro";
 import Lightbox from "@/components/ui/Lightbox.astro";
 import { getTranslations } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
-import { getProjectImages } from "@/lib/cms";
 
-export function getI18nPaths() {
+export function getStaticPaths() {
 	return [
 		{ params: { lang: undefined }, props: { lang: "no" } },
 		{ params: { lang: "en" }, props: { lang: "en" } },
 	];
 }
 
-const lang = Astro.currentLocale || "no";
-const t = getTranslations(lang);
-const prefix = lang === "en" ? "/en" : "";
+const locale = Astro.currentLocale || "no";
+const t = getTranslations(locale);
+const prefix = locale === "en" ? "/en" : "";
 
-const projects = await getCollection("projects", ({ id }) => {
-	return id.startsWith(`${lang}/`);
+const projects = await getCollection("projects", (entry) => {
+	if (locale === "en") return entry.id.endsWith(".en");
+	return !entry.id.endsWith(".en");
 });
 ---
 
@@ -38,13 +38,6 @@ const projects = await getCollection("projects", ({ id }) => {
 
             <main class="space-y-24 md:space-y-32">
                 {projects.map(async (project) => {
-                    const { coverImage, gallery } = await getProjectImages(project);
-                    const images = coverImage ? [coverImage, ...gallery] : gallery;
-                    
-                    const serviceSlug = typeof project.data.relatedService === 'string' 
-                        ? project.data.relatedService 
-                        : project.data.relatedService.id;
-
                     return (
                         <section class="flex flex-col lg:grid lg:grid-cols-3 gap-2 lg:gap-12 lg:items-start">
                             <div class="contents lg:block lg:col-span-1 lg:sticky lg:top-24">
@@ -61,7 +54,7 @@ const projects = await getCollection("projects", ({ id }) => {
                                 </div>
 
                                 <div class="order-3 mt-2 lg:mt-8 lg:pt-8 lg:border-t lg:border-border/40 px-1 lg:px-0">
-                                    <a href={`${prefix}/tjenester/${serviceSlug}`} class="group block">
+                                    <a href={`${prefix}/tjenester/${project.data.relatedService?.id}`} class="group block">
                                         <p class="text-muted-foreground font-medium mb-1 lg:mb-3 transition-colors group-hover:text-foreground">
                                             {project.data.ctaText}
                                         </p>
@@ -74,17 +67,21 @@ const projects = await getCollection("projects", ({ id }) => {
                             </div>
 
                             <div class="order-2 lg:col-span-2 flex lg:block overflow-x-auto lg:overflow-visible lg:columns-2 gap-4 lg:gap-4 snap-x snap-mandatory lg:snap-none pb-2 lg:pb-0 hide-scrollbar">
-                                {images.map((img, index) => (
+                                {project.data.gallery?.map((img, index) => {
+                                if (!img) return null;
+
+                                return (
                                     <div class="snap-start shrink-0 w-[85vw] sm:w-[60vw] lg:w-full lg:break-inside-avoid lg:mb-4 rounded-xl overflow-hidden cursor-zoom-in group lightbox-trigger">
                                         <Image 
-                                            src={img} 
-                                            alt={`${project.data.title} - ${index + 1}`}
+                                            src={img}
+                                            alt={`${project.data.title} - galleribilde ${index + 1}`}
                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                             widths={[400, 800, 1200]}
                                             loading={index === 0 ? "eager" : "lazy"}
                                         />
                                     </div>
-                                ))}
+                                );
+                            })}
                             </div>
                         </section>
                     );

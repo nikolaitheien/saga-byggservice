@@ -1,0 +1,18 @@
+{
+  "title": "Modernisering av hytte",
+  "category": "Modernisering",
+  "featured": true,
+  "coverImage": "main.webp",
+  "gallery": [
+    "main.webp",
+    "IMG_8025.jpg",
+    "IMG_5515__msi___jpeg.webp",
+    "IMG_7903__msi___jpg.webp",
+    "IMG_7902__msi___jpg.webp",
+    "IMG_7949__msi___jpg.webp",
+    "IMG_7947__msi___jpg.webp"
+  ],
+  "description": "Vi har modernisert en hytte i Drøbak, inkludert vinkjeller og spesiallagde tremøbler!",
+  "ctaText": "Vil du freshe opp hytta?",
+  "relatedService": "baderom"
+}
