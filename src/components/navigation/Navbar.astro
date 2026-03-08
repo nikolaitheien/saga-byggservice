@@ -3,7 +3,8 @@ import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import DesktopNav from "@/components/navigation/Desktop.astro";
 import MobileDrawer from "@/components/navigation/Mobile.astro";
-import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+import { getTranslations } from "@/i18n/utils";
+import { getServiceNavLinks } from "@/lib/cms";
 
 interface Props {
 	isTransparentHero?: boolean;
@@ -11,26 +12,24 @@ interface Props {
 
 const { isTransparentHero = false } = Astro.props;
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const basePath = lang === "en" ? "/en" : "";
+const t = getTranslations(Astro.currentLocale);
+const prefix = Astro.currentLocale === "en" ? "/en" : "";
+
+const serviceLinks = await getServiceNavLinks(Astro.currentLocale);
 
 const navLinks = [
-	{ name: t("nav.home"), href: `${basePath}/` },
+	{ name: t("nav.home"), href: `${prefix}/` },
 	{
 		name: t("nav.services"),
-		href: `${basePath}/#tjenester`,
-		dropdown: [
-			{ name: t("nav.services.bath"), href: `${basePath}/tjenester/bad` },
-			{
-				name: t("nav.services.addition"),
-				href: `${basePath}/tjenester/tilbygg`,
-			},
-		],
+		href: `${prefix}/#tjenester`,
+		dropdown: serviceLinks.map((link) => ({
+			name: link.label,
+			href: link.href,
+		})),
 	},
-	{ name: t("nav.projects"), href: `${basePath}/prosjekter` },
-	{ name: t("nav.about"), href: `${basePath}/om-oss` },
-	{ name: t("nav.contact"), href: `${basePath}/#kontakt` },
+	{ name: t("nav.projects"), href: `${prefix}/prosjekter` },
+	{ name: t("nav.about"), href: `${prefix}/om-oss` },
+	{ name: t("nav.contact"), href: `${prefix}/kontakt` },
 ];
 ---
 
@@ -43,7 +42,7 @@ const navLinks = [
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
         
         <a 
-            href={`${basePath}/`} 
+            href={navLinks[0].href} 
             aria-label={t("nav.logoAlt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >
@@ -54,10 +53,7 @@ const navLinks = [
             />
         </a>
         
-        <DesktopNav 
-            lang={lang} 
-            navLinks={navLinks} 
-        />
+        <DesktopNav navLinks={navLinks} />
 
         <button 
             id="mobile-menu-btn" 
@@ -70,7 +66,6 @@ const navLinks = [
 </header>
 
 <MobileDrawer 
-    lang={lang} 
     t={t} 
     navLinks={navLinks} 
 />

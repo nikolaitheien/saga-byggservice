@@ -1,0 +1,141 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import CTA from "@/components/sections/CTA.astro";
+import FAQ from "@/components/sections/FAQ.astro";
+import Process from "@/components/sections/Process.astro";
+import Container from "@/components/ui/Container.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getServiceImages } from "@/lib/cms";
+
+export async function getStaticPaths() {
+	const services = await getCollection("services");
+
+	return services.map((service) => {
+		const [langCode, ...slugParts] = service.slug.split("/");
+		const slug = slugParts.join("/");
+		const lang = langCode === "no" ? undefined : langCode;
+
+		return {
+			params: { lang, slug },
+			props: { service },
+		};
+	});
+}
+
+interface Props {
+	service: CollectionEntry<"services">;
+}
+
+const { service } = Astro.props;
+
+// Hent innhold og bilder via CMS-hjelperen
+const { Content } = await service.render();
+const { coverImage } = await getServiceImages(service);
+
+// Hardkodet data (midlertidig)
+const bathProcessSteps = [
+	{
+		title: "Befaring og tilbud",
+		description:
+			"Vi tar en grundig befaring av ditt nåværende bad, diskuterer løsninger og gir deg et tydelig, uforpliktende pristilbud.",
+		icon: "lucide:search",
+	},
+	{
+		title: "Riving og klargjøring",
+		description:
+			"Vi sørger for sikker riving av det gamle badet. Vi fjerner alt avfall og gjør rommet klart for gjenoppbygging.",
+		icon: "lucide:hammer",
+	},
+	{
+		title: "Rør, el og membran",
+		description:
+			"Våre fagfolk legger opp nye rør og skjult elektrisk anlegg. Deretter påføres bransjegodkjent membran.",
+		icon: "lucide:droplet",
+	},
+	{
+		title: "Flislegging og ferdigstilling",
+		description:
+			"Flisene legges med presisjon, baderomsmøbler monteres, og vi gjør en sluttkontroll før overlevering av nøkkelferdig bad.",
+		icon: "lucide:check-circle",
+	},
+];
+
+const bathFaqs = [
+	{
+		question: "Hvor lang tid tar det å totalrenovere et bad?",
+		answer:
+			"En standard totalrenovering av et bad tar normalt mellom 3 til 5 uker, avhengig av badets størrelse, tørketid og valg av materialer.",
+	},
+	{
+		question: "Får jeg nødvendig dokumentasjon?",
+		answer:
+			"Ja, absolutt! Vi laster opp all nødvendig dokumentasjon direkte i Boligmappa di når prosjektet er ferdigstilt.",
+	},
+	{
+		question: "Hjelper dere med design og materialvalg?",
+		answer:
+			"Vi bistår gjerne med rådgivning for å finne løsninger som passer budsjettet og boligen.",
+	},
+];
+---
+
+<Layout 
+    title={`${service.data.title} | Saga Byggservice`} 
+    description={service.data.description}
+    image={coverImage?.src}
+>
+    <div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
+        {coverImage && (
+            <Image 
+                src={coverImage} 
+                alt={service.data.title} 
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="eager"
+            />
+        )}
+        <div class="absolute inset-0 bg-black/60"></div> 
+
+        <div class="relative z-10 text-center px-6 mt-16 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+                {service.data.title}
+            </h1>
+            <p class="text-xl text-gray-200 mx-auto leading-relaxed">
+                {service.data.description}
+            </p>
+        </div>
+    </div>
+
+    <section class="w-full py-16 md:py-24 bg-background">
+        <Container>
+            <article class="prose prose-lg dark:prose-invert max-w-prose mx-auto">
+                <Content />
+            </article>
+        </Container>
+    </section>
+
+    <section class="w-full py-24 bg-muted">
+        <Container>
+            <Process steps={bathProcessSteps} />
+        </Container>
+    </section>
+
+    <section class="w-full py-24 bg-background">
+        <Container>
+            <FAQ faqs={bathFaqs} />
+        </Container>
+    </section>
+
+    <section class="w-full py-12 pb-24 bg-background">
+        <Container>
+            <CTA 
+                title="Klar for å starte ditt prosjekt?"
+                description="Ta kontakt for en uforpliktende prat og en gratis befaring."
+                image={coverImage!} 
+                buttonText="Kontakt oss i dag"
+                buttonLink="/#kontakt"
+            />
+        </Container>
+    </section>
+</Layout>

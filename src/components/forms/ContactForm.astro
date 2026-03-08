@@ -2,30 +2,64 @@
 import CheckboxField from "@/components/forms/CheckboxField.astro";
 import InputField from "@/components/forms/InputField.astro";
 import TextareaField from "@/components/forms/TextareaField.astro";
+import { getTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "no";
+const t = getTranslations(lang);
 ---
 
-<form id="contact-form" class="space-y-6" novalidate>
+<form 
+    id="contact-form" 
+    class="space-y-6" 
+    novalidate
+    data-i18n-btn-default={t("contact.form.btn.default")}
+    data-i18n-btn-sending={t("contact.form.btn.sending")}
+    data-i18n-btn-sent={t("contact.form.btn.sent")}
+    data-i18n-error-generic={t("contact.form.error.generic")}
+    data-i18n-toast-title={t("contact.form.toast.title")}
+    data-i18n-toast-message={t("contact.form.toast.message")}
+>
     <div class="space-y-4">
-        <InputField id="name" name="name" label="Navn" placeholder="Ola Nordmann" required />
+        <InputField 
+            id="name" 
+            name="name" 
+            label={t("contact.form.name.label")} 
+            placeholder={t("contact.form.name.placeholder")} 
+            required 
+        />
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <InputField type="tel" id="phone" name="phone" label="Telefon" placeholder="+47 99 99 99 99" required />
-            <InputField type="email" id="email" name="email" label="E-post" placeholder="ola@eksempel.no" required />
+            <InputField 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                label={t("contact.form.phone.label")} 
+                placeholder={t("contact.form.phone.placeholder")} 
+                required 
+            />
+            <InputField 
+                type="email" 
+                id="email" 
+                name="email" 
+                label={t("contact.form.email.label")} 
+                placeholder={t("contact.form.email.placeholder")} 
+                required 
+            />
         </div>
 
         <TextareaField 
             id="message" 
             name="message" 
-            label="Kort beskrivelse av prosjektet" 
-            placeholder="Fortell oss litt om hva du ønsker hjelp til..." 
+            label={t("contact.form.message.label")} 
+            placeholder={t("contact.form.message.placeholder")} 
             required 
         />
 
         <CheckboxField 
             id="consent" 
             name="consent" 
-            label="Jeg samtykker" 
-            description="Jeg godtar at Saga Byggservice lagrer mine detaljer for å kunne svare på min henvendelse." 
+            label={t("contact.form.consent.label")} 
+            description={t("contact.form.consent.description")} 
             required 
         />
     </div>
@@ -35,7 +69,7 @@ import TextareaField from "@/components/forms/TextareaField.astro";
         id="submit-btn"
         class="w-full md:w-auto px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors"
     >
-        Send henvendelse
+        {t("contact.form.btn.default")}
     </button>
 </form>
 
@@ -46,69 +80,78 @@ import TextareaField from "@/components/forms/TextareaField.astro";
     const form = document.getElementById("contact-form") as HTMLFormElement;
     const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
 
+    // Extract i18n strings from the form's data attributes
+    const i18n = {
+        btnDefault: form.dataset.i18nBtnDefault || "Send",
+        btnSending: form.dataset.i18nBtnSending || "Sending...",
+        btnSent: form.dataset.i18nBtnSent || "Sent!",
+        errorGeneric: form.dataset.i18nErrorGeneric || "Error: ",
+        toastTitle: form.dataset.i18nToastTitle || "Message sent!",
+        toastMessage: form.dataset.i18nToastMessage || "We'll be in touch."
+    };
+
     const clearDraft = initFormDraft(form, "saga_contact_draft");
 
     form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+        e.preventDefault();
 
-    document.querySelectorAll('[id^="error-"]').forEach(el => {
-        el.classList.add("hidden");
-        el.textContent = "";
-    });
+        document.querySelectorAll('[id^="error-"]').forEach(el => {
+            el.classList.add("hidden");
+            el.textContent = "";
+        });
 
-    const originalBtnText = submitBtn.textContent || "Send henvendelse";
-    submitBtn.textContent = "Sender...";
-    submitBtn.disabled = true;
+        submitBtn.textContent = i18n.btnSending;
+        submitBtn.disabled = true;
 
-    const formData = new FormData(form);
-    const data = {
-        name: formData.get("name") as string,
-        phone: formData.get("phone") as string,
-        email: formData.get("email") as string,
-        message: formData.get("message") as string,
-        consent: formData.get("consent") === "on", 
-    };
+        const formData = new FormData(form);
+        const data = {
+            name: formData.get("name") as string,
+            phone: formData.get("phone") as string,
+            email: formData.get("email") as string,
+            message: formData.get("message") as string,
+            consent: formData.get("consent") === "on", 
+        };
 
-    const { error } = await actions.sendContactEmail(data);
+        const { error } = await actions.sendContactEmail(data);
 
-    if (error) {
-        submitBtn.textContent = originalBtnText;
-        submitBtn.disabled = false;
+        if (error) {
+            submitBtn.textContent = i18n.btnDefault;
+            submitBtn.disabled = false;
 
-        if (isInputError(error)) {
-            for (const [field, messages] of Object.entries(error.fields)) {
-                const errorEl = document.getElementById(`error-${field}`);
-                if (errorEl && messages && messages.length > 0) {
-                    errorEl.textContent = messages[0];
-                    errorEl.classList.remove("hidden");
+            if (isInputError(error)) {
+                for (const [field, messages] of Object.entries(error.fields)) {
+                    const errorEl = document.getElementById(`error-${field}`);
+                    if (errorEl && messages && messages.length > 0) {
+                        errorEl.textContent = messages[0];
+                        errorEl.classList.remove("hidden");
+                    }
                 }
+                return;
             }
+            alert(i18n.errorGeneric + error.message);
             return;
         }
-        alert("Noe gikk galt under sending: " + error.message);
-        return;
-    }
 
-    // --- SUCCESS STATE ---
-    form.reset();
-    clearDraft();
+        // --- SUCCESS STATE ---
+        form.reset();
+        clearDraft();
 
-    // Dispatch the custom event to trigger the universal Toast
-    window.dispatchEvent(new CustomEvent("show-toast", {
-        detail: {
-            title: "Melding sendt!",
-            message: "Vi tar kontakt med deg så snart som mulig."
-        }
-    }));
+        // Dispatch the custom event to trigger the universal Toast
+        window.dispatchEvent(new CustomEvent("show-toast", {
+            detail: {
+                title: i18n.toastTitle,
+                message: i18n.toastMessage
+            }
+        }));
 
-    // Button UI feedback
-    submitBtn.textContent = "Sendt!";
-    submitBtn.classList.replace("bg-primary", "bg-green-600");
+        // Button UI feedback
+        submitBtn.textContent = i18n.btnSent;
+        submitBtn.classList.replace("bg-primary", "bg-green-600");
 
-    setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-        submitBtn.classList.replace("bg-green-600", "bg-primary");
-    }, 3000);
+        setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = i18n.btnDefault;
+            submitBtn.classList.replace("bg-green-600", "bg-primary");
+        }, 3000);
     });
 </script>

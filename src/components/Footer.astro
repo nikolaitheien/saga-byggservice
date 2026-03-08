@@ -1,18 +1,17 @@
 ---
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
-import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+import { getTranslations } from "@/i18n/utils";
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const basePath = lang === "en" ? "/en" : "";
+const t = getTranslations(Astro.currentLocale);
+const prefix = Astro.currentLocale === "en" ? "/en" : "";
 
 const navLinks = [
-	{ href: `${basePath}/#hjem`, label: t("nav.home") },
-	{ href: `${basePath}/#tjenester`, label: t("nav.services") },
-	{ href: `${basePath}/prosjekter`, label: t("nav.projects") },
-	{ href: `${basePath}/om-oss`, label: t("nav.about") },
-	{ href: `${basePath}/kontakt`, label: t("nav.contact") },
+	{ name: t("nav.home"), href: `${prefix}/` },
+	{ name: t("nav.services"), href: `${prefix}/#tjenester` },
+	{ name: t("nav.projects"), href: `${prefix}/prosjekter` },
+	{ name: t("nav.about"), href: `${prefix}/om-oss` },
+	{ name: t("nav.contact"), href: `${prefix}/kontakt` },
 ];
 
 const currentYear = new Date().getFullYear();
@@ -28,7 +27,7 @@ const linkClasses = `
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
             
             <div class="flex flex-col gap-4 md:col-span-6">
-                <a href={`${basePath}/#hjem`} class="inline-block rounded-md w-fit">
+                <a href={`${prefix}/`} class="inline-block rounded-md w-fit">
                     <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" />
                 </a>
                 <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
@@ -86,7 +85,7 @@ const linkClasses = `
                 <nav aria-label="Footer navigasjon">
                     <ul class="space-y-3 text-sm text-footer-foreground/75">
                         {navLinks.map((link) => (
-                            <li><a href={link.href} class={linkClasses}>{link.label}</a></li>
+                            <li><a href={link.href} class={linkClasses}>{link.name}</a></li>
                         ))}
                     </ul>
                 </nav>

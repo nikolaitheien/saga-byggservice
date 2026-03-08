@@ -3,7 +3,6 @@ import "@/styles/global.css";
 import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/navigation/Navbar.astro";
 import Toast from "@/components/ui/Toast.astro";
-import { getLangFromUrl } from "@/i18n/utils";
 
 interface Props {
 	title?: string;
@@ -21,7 +20,7 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.url.origin);
 const socialImageURL = new URL(image, Astro.url.origin);
-const lang = getLangFromUrl(Astro.url);
+const lang = Astro.currentLocale || "no";
 ---
 
 <!doctype html>

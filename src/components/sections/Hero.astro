@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import hero1 from "@/assets/hero_1.avif";
+import hero2 from "@/assets/hero_2.avif";
+import hero3 from "@/assets/hero_3.avif";
+import { getTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "no";
+const t = getTranslations(lang);
+const prefix = lang === "en" ? "/en" : "";
+---
+
+<section 
+    id="hjem" 
+    class="relative flex flex-col justify-center min-h-dvh overflow-hidden"
+>
+    <Image 
+        src={hero1} 
+        alt="" 
+        class="hero-img absolute inset-0 w-full h-full object-cover object-center -z-20"
+        loading="eager"
+        fetchpriority="high"
+        style="animation-delay: 0s;"
+    />
+    <Image 
+        src={hero2} 
+        alt="" 
+        class="hero-img absolute inset-0 w-full h-full object-cover object-center -z-20"
+        style="animation-delay: -20s;"
+    />
+    <Image 
+        src={hero3} 
+        alt="" 
+        class="hero-img absolute inset-0 w-full h-full object-cover object-center -z-20"
+        style="animation-delay: -10s;"
+    />
+
+    <div class="absolute inset-0 bg-taupe-800/75 -z-10"></div>
+
+    <div class="max-w-6xl mx-auto px-6 w-full z-10 text-white">
+        <div class="space-y-8 max-w-3xl">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight">
+                {t("section.hero.title.line1")} <br /> 
+                <span class="text-primary">{t("section.hero.title.highlight")}</span>
+            </h1>
+            
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                <a 
+                    href={`${prefix}/kontakt`} 
+                    class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                >
+                    {t("section.hero.cta.primary")}
+                </a>
+                <a 
+                    href={`${prefix}/#tjenester`} 
+                    class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg bg-transparent border-2 border-white/80 text-white hover:bg-white/10 hover:border-white transition-colors"
+                >
+                    {t("section.hero.cta.secondary")}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

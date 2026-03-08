@@ -2,29 +2,36 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import aboutUsImg from "@/assets/about_us.avif";
+import { getTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "no";
+const t = getTranslations(lang);
+const prefix = lang === "en" ? "/en" : "";
 ---
 
 <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center w-full">
     <div class="relative order-last md:order-first">
         <Image 
             src={aboutUsImg} 
-            alt="Marius og Jonas fra Saga Byggservice" 
+            alt={t("section.about.imageAlt")} 
             class="rounded-lg shadow-lg w-full object-cover border border-border" 
         />
     </div>
 
     <div class="order-first md:order-last">
         <header>
-            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Om Saga Byggservice</h2>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{t("section.about.title")}</h2>
         </header>
         <p class="text-muted-foreground mt-8 text-lg max-w-prose">
-            Med over 20 års erfaring i bransjen er vi ditt lokale tømrerfirma. Vi utfører store og små oppdrag i Drøbak, Nesodden, Ås og Vestby.
+            {t("section.about.p1")}
         </p>
         <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-            Vi har høy yrkesstolthet og for oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den <strong class="text-foreground font-semibold">best mulig</strong> i tett dialog med deg som kunde. Velger du oss, får du fagfolk med solid kompetanse og trygg prosjektstyring.
+            {t("section.about.p2_start")}
+            <strong class="text-foreground font-semibold">{t("section.about.p2_bold")}</strong>
+            {t("section.about.p2_end")}
         </p>
-        <a href="/prosjekter" class="inline-flex items-center text-muted-foreground gap-2 text-lg font-medium hover:underline underline-offset-4 transition-all group mt-8">
-            Les mer om oss
+        <a href={`${prefix}/prosjekter`} class="inline-flex items-center text-muted-foreground gap-2 text-lg font-medium hover:underline underline-offset-4 transition-all group mt-8">
+            {t("section.about.link")}
             <Icon name="lucide:arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </a>
     </div>

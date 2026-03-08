@@ -2,14 +2,26 @@
 import { Icon } from "astro-icon/components";
 import LanguagePicker from "@/components/ui/LanguagePicker.astro";
 
+interface NavLink {
+	name: string;
+	href: string;
+	dropdown?: {
+		name: string;
+		href: string;
+	}[];
+}
+
+interface Props {
+	navLinks: NavLink[];
+}
+
 const { navLinks } = Astro.props;
 ---
 
 <nav class="hidden md:flex flex-1 items-center justify-end">
-    
     <ul class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-6">
-        {navLinks.map((link: any) => (
-            link.dropdown ? (
+        {navLinks.map((link) => (
+            link.dropdown && link.dropdown.length > 0 ? (
                 <li class="relative group/dropdown">
                     <a 
                         href={link.href} 
@@ -22,7 +34,7 @@ const { navLinks } = Astro.props;
                     </a>
                     <div class="absolute left-0 top-full pt-2 opacity-0 translate-y-2 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-hover/dropdown:visible group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:translate-y-0 group-focus-within/dropdown:visible transition-all duration-200">
                         <ul class="w-56 rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md outline-none">
-                            {link.dropdown.map((dropLink: any) => (
+                            {link.dropdown.map((dropLink) => (
                                 <li>
                                     <a 
                                         href={dropLink.href} 

@@ -1,9 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
-import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+import { getTranslations } from "@/i18n/utils";
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const lang = Astro.currentLocale || "no";
+const t = getTranslations(lang);
 ---
 
 <div 

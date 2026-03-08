@@ -1,32 +1,29 @@
 import { defaultLang, languages, ui } from "@/i18n/ui";
 
-export function getLangFromUrl(url: URL) {
-	const [, lang] = url.pathname.split("/");
-	if (lang in ui) return lang as keyof typeof ui;
-	return defaultLang;
-}
+export function getTranslations(lang: string | undefined) {
+	const safeLang = lang && lang in ui ? (lang as keyof typeof ui) : defaultLang;
 
-export function useTranslations(lang: keyof typeof ui) {
 	return function t(key: keyof (typeof ui)[typeof defaultLang]) {
-		return ui[lang][key] || ui[defaultLang][key];
+		return ui[safeLang][key] || ui[defaultLang][key];
 	};
 }
 
-export function getLanguageOptions(currentUrl: URL) {
-	const currentPath = currentUrl.pathname;
-	const baseRoute = currentPath.replace(/^\/en/, "") || "/";
-
+export function getLanguageOptions(currentPath: string) {
 	return Object.entries(languages).map(([code, { name, flag }]) => {
-		const targetPath =
-			code === defaultLang
-				? baseRoute
-				: `/${code}${baseRoute === "/" ? "" : baseRoute}`;
-
 		return {
 			code,
 			name,
 			flag,
-			href: targetPath,
+			href: getRelativeLocaleUrl(code, currentPath),
 		};
 	});
+}
+
+export function getRelativeLocaleUrl(
+	lang: string | undefined,
+	currentPath: string,
+): string {
+	const prefix = lang === "en" ? "/en" : "";
+	const basePath = currentPath.replace(/^\/en(?=\/|$)/, "").replace(/\/$/, "");
+	return prefix + basePath || "/";
 }

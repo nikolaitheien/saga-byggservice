@@ -1,8 +1,9 @@
 {
-	"name": "Espen",
-	"location": "Ski",
-	"date": "Apr 2024",
-	"title": "Strålende håndverk",
-	"featured": true,
-	"text": "Saga Byggservice hjalp oss med å bygge ny terrasse rundt huset. Strålende håndverk og gode forslag til løsninger vi ikke hadde tenkt på selv."
+  "name": "Espen",
+  "location": "Ski",
+  "date": "Apr 2024",
+  "title": "Strålende håndverk",
+  "stars": 5,
+  "featured": true,
+  "text": "Saga Byggservice hjalp oss med å bygge ny terrasse rundt huset. Strålende håndverk og gode forslag til løsninger vi ikke hadde tenkt på selv."
 }

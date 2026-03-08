@@ -1,15 +1,13 @@
 ---
 import Accordion from "@/components/ui/Accordion.astro";
 
-export interface FAQItem {
-	question: string;
-	answer: string;
-}
-
 interface Props {
 	title?: string;
 	description?: string;
-	faqs: FAQItem[];
+	faqs: {
+		question: string;
+		answer: string;
+	}[];
 }
 
 const { title = "Ofte stilte spørsmål", description, faqs = [] } = Astro.props;

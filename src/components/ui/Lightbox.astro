@@ -1,0 +1,71 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<dialog id="lightbox" class="backdrop:bg-black/90 bg-transparent p-0 m-auto w-full max-w-[100vw] h-full max-h-screen outline-none shadow-none text-white transition-opacity duration-300 opacity-0 open:opacity-100">
+    <div class="relative w-full h-full flex items-center justify-center p-4 md:p-12">
+        <button id="close-lightbox" class="absolute top-6 right-6 md:top-10 md:right-10 z-50 p-2 bg-black/50 hover:bg-black rounded-full backdrop-blur-md transition-colors">
+            <Icon name="lucide:x" class="w-6 h-6" />
+        </button>
+        <img id="lightbox-img" src="" alt="Forstørret bilde" class="max-w-full max-h-full object-contain rounded-md" />
+    </div>
+</dialog>
+
+<script>
+    function initLightbox() {
+        const dialog = document.getElementById('lightbox') as HTMLDialogElement;
+        const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+        const closeBtn = document.getElementById('close-lightbox');
+        const triggers = document.querySelectorAll('.lightbox-trigger');
+
+        if (!dialog || !lightboxImg) return;
+
+        triggers.forEach(trigger => {
+            const newTrigger = trigger.cloneNode(true) as HTMLElement;
+            trigger.parentNode?.replaceChild(newTrigger, trigger);
+            
+            newTrigger.addEventListener('click', () => {
+                const imgElement = newTrigger.querySelector('img');
+                if (imgElement) {
+                    lightboxImg.src = imgElement.src;
+                    lightboxImg.srcset = imgElement.srcset; 
+                    dialog.showModal();
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        const closeModal = () => {
+            dialog.close();
+            document.body.style.overflow = 'auto';
+            setTimeout(() => { lightboxImg.src = ''; lightboxImg.srcset = ''; }, 300);
+        };
+
+        closeBtn?.addEventListener('click', closeModal);
+        
+        dialog?.addEventListener('click', (e) => {
+            if (e.target !== lightboxImg) closeModal();
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dialog.open) closeModal();
+        });
+    }
+
+    initLightbox();
+    document.addEventListener('astro:after-swap', initLightbox);
+</script>
+
+<style>
+    dialog::backdrop {
+        backdrop-filter: blur(4px);
+    }
+    
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>

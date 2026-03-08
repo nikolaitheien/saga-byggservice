@@ -2,12 +2,9 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import quotation_mark from "@/assets/quotation_mark.svg";
-import {
-	getLangFromUrl,
-	useTranslations as getTranslations,
-} from "@/i18n/utils";
+import { getTranslations } from "@/i18n/utils";
 
-const lang = getLangFromUrl(Astro.url);
+const lang = Astro.currentLocale || "no";
 const t = getTranslations(lang);
 
 const rawTestimonials = await getCollection(

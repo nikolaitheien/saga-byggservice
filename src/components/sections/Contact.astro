@@ -1,16 +1,20 @@
 ---
 import { Icon } from "astro-icon/components";
 import ContactForm from "@/components/forms/ContactForm.astro";
+import { getTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "no";
+const t = getTranslations(lang);
 ---
 
 <div class="w-full">
     <header class="mb-12">
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Klar for neste steg?</h2>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{t("section.contact.title")}</h2>
         <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-            Enten du vet nøyaktig hva du vil ha, eller bare ønsker å lufte en idé – ta kontakt for en hyggelig og uforpliktende prat.
+            {t("section.contact.subtitle")}
         </p>
         <p class="text-muted-foreground mt-2 text-base leading-relaxed max-w-prose">
-            <em>Merk: Vi opplever for tiden stor pågang og har ca. 6 måneders ventetid, men vi planlegger gjerne ditt fremtidige prosjekt allerede nå.</em>
+            <em>{t("section.contact.notice")}</em>
         </p>
     </header>
     
@@ -22,7 +26,7 @@ import ContactForm from "@/components/forms/ContactForm.astro";
         </div>
 
         <div class="lg:col-span-4 lg:col-start-9 relative flex flex-col">
-            <h3 class="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-6">...eller kontakt oss direkte</h3>
+            <h3 class="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-6">{t("section.contact.orDirect")}</h3>
             
             <ul class="flex flex-col gap-6">
                 <li class="group flex items-center gap-4">
@@ -30,9 +34,9 @@ import ContactForm from "@/components/forms/ContactForm.astro";
                         <Icon name="lucide:phone" class="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">Telefon</span>
+                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.phone")}</span>
                         <a href="tel:+4799999999" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
-                            +47 99 99 99 99
+                            +47 93 86 15 58
                         </a>
                     </div>
                 </li>
@@ -42,9 +46,9 @@ import ContactForm from "@/components/forms/ContactForm.astro";
                         <Icon name="lucide:mail" class="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">E-post</span>
+                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.email")}</span>
                         <a href="mailto:post@sagabyggservice.no" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
-                            post@sagabyggservice.no
+                            sagabyggservice@gmail.com
                         </a>
                     </div>
                 </li>
@@ -56,8 +60,8 @@ import ContactForm from "@/components/forms/ContactForm.astro";
                         <Icon name="lucide:clock" class="size-4 text-muted-foreground" />
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">Åpningstider</span>
-                        <span class="text-lg text-foreground">Man – Fre: 08:00 – 16:00</span>
+                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.hoursLabel")}</span>
+                        <span class="text-lg text-foreground">{t("section.contact.hoursValue")}</span>
                     </div>
                 </li>
             </ul>
