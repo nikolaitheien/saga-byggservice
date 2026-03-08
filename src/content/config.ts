@@ -7,7 +7,7 @@ export const collections = {
 			z.object({
 				title: z.string(),
 				description: z.string(),
-				coverImage: image().optional(),
+				coverImage: image(),
 				gallery: z.array(image().optional()).optional(),
 				process: z
 					.array(
@@ -18,6 +18,14 @@ export const collections = {
 					)
 					.min(2)
 					.max(4)
+					.optional(),
+				faqs: z
+					.array(
+						z.object({
+							question: z.string(),
+							answer: z.string(),
+						}),
+					)
 					.optional(),
 			}),
 	}),

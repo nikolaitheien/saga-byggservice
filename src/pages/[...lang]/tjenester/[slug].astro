@@ -2,12 +2,12 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
-import CTA from "@/components/sections/CTA.astro";
+import { Icon } from "astro-icon/components";
 import FAQ from "@/components/sections/FAQ.astro";
 import Process from "@/components/sections/Process.astro";
 import Container from "@/components/ui/Container.astro";
+import { getTranslations } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
-import { getServiceImages } from "@/lib/cms";
 
 export async function getStaticPaths() {
 	const services = await getCollection("services");
@@ -34,71 +34,24 @@ interface Props {
 
 const { service } = Astro.props;
 
-// Hent innhold og bilder via CMS-hjelperen
+const locale = Astro.currentLocale || "no";
+const t = getTranslations(locale);
+
 const { Content } = await service.render();
-const { coverImage } = await getServiceImages(service);
-
-// Hardkodet data (midlertidig)
-const bathProcessSteps = [
-	{
-		title: "Befaring og tilbud",
-		description:
-			"Vi tar en grundig befaring av ditt nåværende bad, diskuterer løsninger og gir deg et tydelig, uforpliktende pristilbud.",
-		icon: "lucide:search",
-	},
-	{
-		title: "Riving og klargjøring",
-		description:
-			"Vi sørger for sikker riving av det gamle badet. Vi fjerner alt avfall og gjør rommet klart for gjenoppbygging.",
-		icon: "lucide:hammer",
-	},
-	{
-		title: "Rør, el og membran",
-		description:
-			"Våre fagfolk legger opp nye rør og skjult elektrisk anlegg. Deretter påføres bransjegodkjent membran.",
-		icon: "lucide:droplet",
-	},
-	{
-		title: "Flislegging og ferdigstilling",
-		description:
-			"Flisene legges med presisjon, baderomsmøbler monteres, og vi gjør en sluttkontroll før overlevering av nøkkelferdig bad.",
-		icon: "lucide:check-circle",
-	},
-];
-
-const bathFaqs = [
-	{
-		question: "Hvor lang tid tar det å totalrenovere et bad?",
-		answer:
-			"En standard totalrenovering av et bad tar normalt mellom 3 til 5 uker, avhengig av badets størrelse, tørketid og valg av materialer.",
-	},
-	{
-		question: "Får jeg nødvendig dokumentasjon?",
-		answer:
-			"Ja, absolutt! Vi laster opp all nødvendig dokumentasjon direkte i Boligmappa di når prosjektet er ferdigstilt.",
-	},
-	{
-		question: "Hjelper dere med design og materialvalg?",
-		answer:
-			"Vi bistår gjerne med rådgivning for å finne løsninger som passer budsjettet og boligen.",
-	},
-];
 ---
 
 <Layout 
     title={`${service.data.title} | Saga Byggservice`} 
     description={service.data.description}
-    image={coverImage?.src}
+    image={service.data.coverImage.src}
 >
     <div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
-        {coverImage && (
-            <Image 
-                src={coverImage} 
-                alt={service.data.title} 
-                class="absolute inset-0 w-full h-full object-cover"
-                loading="eager"
-            />
-        )}
+        <Image 
+            src={service.data.coverImage} 
+            alt={service.data.title} 
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+        />
         <div class="absolute inset-0 bg-black/60"></div> 
 
         <div class="relative z-10 text-center px-6 mt-16 max-w-4xl mx-auto">
@@ -127,21 +80,37 @@ const bathFaqs = [
         </section>
     )}  
 
+    {service.data.faqs && service.data.faqs.length > 0 && (
     <section class="w-full py-24 bg-background">
         <Container>
-            <FAQ faqs={bathFaqs} />
+            <FAQ faqs={service.data.faqs} />
         </Container>
     </section>
+    )}
 
     <section class="w-full py-12 pb-24 bg-background">
         <Container>
-            <CTA 
-                title="Klar for å starte ditt prosjekt?"
-                description="Ta kontakt for en uforpliktende prat og en gratis befaring."
-                image={coverImage!} 
-                buttonText="Kontakt oss i dag"
-                buttonLink="/#kontakt"
-            />
+            <div class="relative w-full overflow-hidden rounded-3xl bg-muted border border-border px-6 py-16 md:py-20 text-center flex flex-col items-center">
+                <div class="inline-flex items-center justify-center p-4 bg-primary/10 rounded-2xl mb-6 text-primary">
+                    <Icon name="lucide:hammer" class="w-8 h-8" />
+                </div>
+
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
+                    {t("services.cta.title")}
+                </h2>
+                
+                <p class="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
+                    {t("services.cta.description")}
+                </p>
+                
+                <a 
+                    href={locale === "en" ? "/en/#kontakt" : "/#kontakt"} 
+                    class="group inline-flex h-14 items-center justify-center rounded-full bg-primary px-8 text-base font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                    {t("services.cta.button")}
+                    <Icon name="lucide:arrow-right" class="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </a>
+            </div>
         </Container>
     </section>
 </Layout>

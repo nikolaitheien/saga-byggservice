@@ -37,7 +37,7 @@ collections:
       - label: "Hovedbilde"
         name: "coverImage"
         widget: "image"
-        required: false
+        required: true
         i18n: duplicate
 
       - label: "Bildegalleri"
@@ -72,6 +72,21 @@ collections:
             i18n: true
           - label: "Beskrivelse"
             name: "description"
+            widget: "text"
+            i18n: true
+
+      - label: "Ofte stilte spørsmål (FAQ)"
+        name: "faqs"
+        widget: "list"
+        required: false
+        i18n: true
+        fields:
+          - label: "Spørsmål"
+            name: "question"
+            widget: "string"
+            i18n: true
+          - label: "Svar"
+            name: "answer"
             widget: "text"
             i18n: true
 

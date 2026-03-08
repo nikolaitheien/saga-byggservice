@@ -39,6 +39,12 @@ export const ui = {
 			"Akkurat som på en byggeplass, kan ting noen ganger havne på feil sted. Siden du leter etter er enten revet, under ombygging, eller så har vi rett og slett tegnet feil på arbeidstegningene.",
 		"404.back": "Bli med tilbake til trygg grunn",
 
+		// Page: Services
+		"services.cta.title": "Klar for å starte ditt prosjekt?",
+		"services.cta.description":
+			"Ta kontakt for en uforpliktende prat og en gratis befaring.",
+		"services.cta.button": "Kontakt oss i dag",
+
 		// Page: Projects
 		"projects.title": "Våre Prosjekter",
 		"projects.description":
@@ -129,6 +135,9 @@ export const ui = {
 		"section.contact.email": "E-post",
 		"section.contact.hoursLabel": "Åpningstider",
 		"section.contact.hoursValue": "Man – Fre: 08:00 – 16:00",
+
+		// Section: FAQ
+		"section.faq.title": "Ofte stilte spørsmål",
 	},
 	en: {
 		// Navigation
@@ -162,6 +171,12 @@ export const ui = {
 		"404.body":
 			"Just like on a construction site, things can sometimes end up in the wrong place. The page you're looking for has either been torn down, is under reconstruction, or we simply drew the blueprints wrong.",
 		"404.back": "Return to safe ground",
+
+		// Page: Services
+		"services.cta.title": "Ready to start your project?",
+		"services.cta.description":
+			"Get in touch for a no-obligation chat and a free inspection.",
+		"services.cta.button": "Contact us today",
 
 		// Page: Projects
 		"projects.title": "Our Projects",
@@ -253,5 +268,8 @@ export const ui = {
 		"section.contact.email": "Email",
 		"section.contact.hoursLabel": "Opening Hours",
 		"section.contact.hoursValue": "Mon – Fri: 08:00 – 16:00",
+
+		// Section: FAQ
+		"section.faq.title": "Frequently Asked Questions",
 	},
 } as const;
