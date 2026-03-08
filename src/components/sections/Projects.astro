@@ -4,12 +4,13 @@ import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import { getTranslations } from "@/i18n/utils";
 
-const lang = Astro.currentLocale || "no";
-const t = getTranslations(lang);
-const prefix = lang === "en" ? "/en" : "";
+const locale = Astro.currentLocale || "no";
+const t = getTranslations(locale);
+const prefix = locale === "en" ? "/en" : "";
 
-const localizedProjects = await getCollection("projects", ({ id }) => {
-	return id.startsWith(`${lang}/`);
+const localizedProjects = await getCollection("projects", (entry) => {
+	if (locale === "en") return entry.id.endsWith(".en");
+	return !entry.id.endsWith(".en");
 });
 
 const featuredProjects = localizedProjects
@@ -18,23 +19,13 @@ const featuredProjects = localizedProjects
 ---
 
 <div class="w-full">
-    <header class="mb-12">
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-            {t("section.projects.title")}
-        </h2>
-        <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-            {t("section.projects.description")}
-        </p>
-    </header>
-
     <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-2 auto-rows-[250px] md:auto-rows-[300px] rounded-2xl md:rounded-3xl overflow-hidden">
         {featuredProjects.map((project, index) => {
             const isFeatured = index === 0;
-            const projectSlug = project.id.replace(`${lang}/`, '');
             
             return (
                 <a 
-                    href={`${prefix}/prosjekter/${projectSlug}`} 
+                    href={`${prefix}/prosjekter`} 
                     class={`group relative overflow-hidden block ${isFeatured ? 'row-span-2 md:col-span-2' : 'col-span-1 row-span-1'}`}
                 >
                     {project.data.coverImage && (
@@ -63,7 +54,7 @@ const featuredProjects = localizedProjects
     </div>
 
     <div class="mt-12 flex justify-center">
-        <a href={`${prefix}/prosjekter`} class="inline-flex items-center text-muted-foreground gap-2 text-base font-medium hover:underline underline-offset-4 transition-all group">
+        <a href={`${prefix}/prosjekter`} class="inline-flex items-center text-muted-foreground gap-2 text-lg font-medium hover:underline underline-offset-4 transition-all group">
             {t("section.projects.seeAll")} 
             <Icon name="lucide:arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </a>

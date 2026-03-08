@@ -57,13 +57,7 @@ const lineWidthClass = {
 }[stepCount];
 ---
 
-<div class="w-full">
-    <header class="mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">{t("section.process.title")}</h2>
-        <p class="text-muted-foreground mt-4 text-lg max-w-prose">{t("section.process.description")}</p>
-    </header>
-
-    <div class={`grid grid-cols-1 ${lgGridColsClass} gap-12 ${lgGapClass} relative mt-8`}>
+<div class={`grid grid-cols-1 ${lgGridColsClass} gap-12 ${lgGapClass} relative mt-8`}>
         {safeSteps.map((step, index) => (
             <div class="flex flex-row lg:flex-col items-start relative group z-10">
                 
@@ -89,4 +83,3 @@ const lineWidthClass = {
             </div>
         ))}
     </div>
-</div>

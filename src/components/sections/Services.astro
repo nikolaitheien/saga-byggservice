@@ -4,70 +4,56 @@ import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import { getTranslations } from "@/i18n/utils";
 
-const lang = Astro.currentLocale || "no";
-const t = getTranslations(lang);
-const prefix = lang === "en" ? "/en" : "";
+const locale = Astro.currentLocale || "no";
+const t = getTranslations(locale);
+const prefix = locale === "en" ? "/en" : "";
 
-const services = await getCollection("services", ({ id }) => {
-	return id.startsWith(`${lang}/`);
+const services = await getCollection("services", (entry) => {
+	const isEnglish = entry.id.endsWith(".en.md") || entry.id.endsWith(".en.mdx");
+	return locale === "en" ? isEnglish : !isEnglish;
 });
-
-const servicesWithData = await Promise.all(
-	services.map(async (s) => {
-		const { coverImage } = await getServiceImages(s);
-		return {
-			...s,
-			resolvedImage: coverImage,
-			serviceSlug: s.id.replace(`${lang}/`, ""),
-		};
-	}),
-);
 ---
 
-<div class="w-full">
-    <header class="mb-12">
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-            {t("section.services.title")}
-        </h2>
-        <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-            {t("section.services.subtitle")}
-        </p>
-    </header>
-    
-    <ul class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {servicesWithData.map((s) => (
-            <li class="group relative flex flex-col rounded-2xl bg-card text-card-foreground shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 border border-border/50">
-                
-                <div class="relative aspect-4/3 w-full overflow-hidden rounded-t-2xl bg-muted">
-                    {s.resolvedImage && (
+<ul class="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 pb-8 md:pb-0 pr-6 md:pr-0 hide-scrollbar">
+    {services.map((s) => {
+        
+        const folderSlug = s.id.split("/")[0].replace(/\.en\.mdx?$/, "").replace(/\.mdx?$/, "");
+
+        return (
+            <li class="shrink-0 w-[88%] max-w-87.5 md:w-auto md:max-w-none h-auto snap-start group relative flex flex-col rounded-[2rem] bg-card text-card-foreground shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-border">
+                <div class="relative aspect-4/3 w-full overflow-hidden rounded-t-[2rem] bg-muted shrink-0">
+                    {s.data.coverImage && (
                         <Image 
-                            src={s.resolvedImage} 
+                            src={s.data.coverImage} 
                             alt={s.data.title} 
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            widths={[400, 800]}
                         />
                     )}
-                    <div class="absolute right-4 top-4 flex size-12 items-center justify-center rounded-full bg-background/95 text-foreground shadow-md backdrop-blur-md transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110">
-                        <Icon name="lucide:arrow-up-right" class="size-6" />
-                    </div>
                 </div>
                 
                 <div class="flex flex-col p-6 sm:p-8 grow">
-                    <h3 class="text-2xl font-semibold leading-tight tracking-tight mb-3 transition-colors group-hover:text-primary">
+                    <h3 class="text-2xl font-bold leading-tight tracking-tight mb-3 transition-colors group-hover:text-primary">
                         {s.data.title}
                     </h3>
-                    <p class="text-muted-foreground text-base leading-relaxed">
+                    <p class="text-muted-foreground text-base leading-relaxed line-clamp-4 md:line-clamp-none mb-8">
                         {s.data.description}
                     </p>
+                    
+                    <div class="mt-auto flex items-center text-muted-foreground font-medium group-hover:text-foreground transition-colors">
+                        Les mer 
+                        <Icon name="lucide:arrow-right" class="ml-2 size-4 transition-transform group-hover:translate-x-1" />
+                    </div>
                 </div>
                 
                 <a 
-                    href={`${prefix}/tjenester/${s.data.translationOf}`} 
-                    class="absolute inset-0 z-10 rounded-2xl focus:outline-none"
+                    href={`${prefix}/tjenester/${folderSlug}`} 
+                    class="absolute inset-0 z-10 rounded-[2rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                     <span class="sr-only">Les mer om {s.data.title}</span>
                 </a>
                 
             </li>
-        ))}
-    </ul>
-</div>
+        )
+    })}
+</ul>

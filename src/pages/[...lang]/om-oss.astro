@@ -52,16 +52,15 @@ const values = [
 <Layout title={`${t("about.hero.subtitle")} | Saga Byggservice`}>
   <main>
     
-    {/* 1. HERO - Improved Readability */}
-    <section class="relative h-[80vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden">
+    {/* 1. HERO */}
+    <section class="relative h-[80vh] min-h-150 w-full flex items-center justify-center overflow-hidden">
       <Image 
         src={heroImg} 
         alt="Saga Byggservice" 
         class="absolute inset-0 w-full h-full object-cover"
         loading="eager"
       />
-      {/* Darker, more structural gradient for text contrast */}
-      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20"></div>
+      <div class="absolute inset-0 bg-linear-to-r from-black/90 via-black/60 to-black/20"></div>
 
       <div class="relative z-10 mx-auto max-w-7xl px-6 w-full mt-16">
         <div class="max-w-3xl">
@@ -75,7 +74,7 @@ const values = [
       </div>
     </section>
 
-    {/* 2. INTRO - Clean & Minimal */}
+    {/* 2. INTRO */}
     <section class="w-full py-24 md:py-32 bg-background">
         <Container>
             <div class="max-w-4xl mx-auto text-center">
@@ -179,7 +178,7 @@ const values = [
         </Container>
     </section>
 
-    {/* 6. VERDIER (Hybrid Mobile Card / Desktop Row) */}
+    {/* 6. VERDIER */}
     <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted/30 md:bg-background">
         <Container>
             <header class="mb-12 md:mb-24 text-center">

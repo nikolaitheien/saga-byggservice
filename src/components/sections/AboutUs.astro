@@ -9,30 +9,39 @@ const t = getTranslations(lang);
 const prefix = lang === "en" ? "/en" : "";
 ---
 
-<div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center w-full">
-    <div class="relative order-last md:order-first">
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center w-full">
+    <div class="order-1 lg:col-span-3 flex flex-col items-start">
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-8">
+            {t("section.about.title")}
+        </h2>
+        
+        <div class="space-y-6 text-muted-foreground text-lg leading-relaxed max-w-prose">
+            <p>
+                {t("section.about.p1")}
+            </p>
+            <p>
+                {t("section.about.p2_start")}
+                <strong class="text-foreground font-semibold">{t("section.about.p2_bold")}</strong>
+                {t("section.about.p2_end")}
+            </p>
+        </div>
+        
+        <a 
+            href={`${prefix}/om-oss`} 
+            class="group inline-flex items-center justify-center gap-2 mt-10 rounded-full bg-muted px-6 py-3 text-sm font-bold uppercase tracking-widest text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm hover:shadow-md"
+        >
+            {t("section.about.link")}
+            <Icon name="lucide:arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+    </div>
+
+    <div class="order-2 lg:col-span-2 relative mt-8 lg:mt-0 w-full max-w-xl mx-auto lg:max-w-none">
         <Image 
             src={aboutUsImg} 
             alt={t("section.about.imageAlt")} 
-            class="rounded-lg shadow-lg w-full object-cover border border-border" 
+            class="rounded-[2rem] shadow-lg w-full object-cover object-bottom-right aspect-4/3 xl:aspect-square border border-border" 
+            widths={[400, 800]}
         />
     </div>
 
-    <div class="order-first md:order-last">
-        <header>
-            <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{t("section.about.title")}</h2>
-        </header>
-        <p class="text-muted-foreground mt-8 text-lg max-w-prose">
-            {t("section.about.p1")}
-        </p>
-        <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-            {t("section.about.p2_start")}
-            <strong class="text-foreground font-semibold">{t("section.about.p2_bold")}</strong>
-            {t("section.about.p2_end")}
-        </p>
-        <a href={`${prefix}/om-oss`} class="inline-flex items-center text-muted-foreground gap-2 text-lg font-medium hover:underline underline-offset-4 transition-all group mt-8">
-            {t("section.about.link")}
-            <Icon name="lucide:arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
-        </a>
-    </div>
 </div>

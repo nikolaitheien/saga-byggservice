@@ -20,15 +20,6 @@ const testimonials = await getCollection("testimonials", (entry) => {
 ---
 
 <div class="w-full overflow-hidden" data-read-more={t("testimonials.readMore")} data-read-less={t("testimonials.readLess")} id="testimonials-container">
-    <header class="text-center mb-8">
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-            {t("testimonials.heading")}
-        </h2>
-        <p class="text-muted-foreground mt-4 text-lg">
-            {t("testimonials.subheading")}
-        </p>
-    </header>
-
     <ul class="flex overflow-x-auto snap-x snap-mandatory gap-6 pt-4 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
         {testimonials.map((testimonial) => (
             <li class="review-card group relative bg-card text-card-foreground p-8 rounded-2xl shadow-sm border border-border/50 flex flex-col shrink-0 w-[85vw] md:w-112.5 min-h-105 snap-center transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-1">
