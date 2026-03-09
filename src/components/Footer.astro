@@ -20,9 +20,6 @@ const linkClasses = `
   hover:text-foreground hover:underline transition-colors 
   rounded-sm
 `;
-
-// Definerer områdene her for ryddighetens skyld
-const areas = ["Drøbak", "Nesodden", "Ås", "Vestby", "Follo"];
 ---
 
 <footer class="bg-footer text-footer-foreground">
@@ -37,13 +34,12 @@ const areas = ["Drøbak", "Nesodden", "Ås", "Vestby", "Follo"];
                     {t("footer.description")}
                 </p>
                 
-                {/* Ny seksjon for lokasjoner */}
-                <div class="mt-4 flex flex-col gap-3">
+                <div class="flex flex-col gap-3">
                     <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
                         {t("footer.areas")}:
                     </p>
                     <div class="flex flex-wrap gap-2">
-                        {areas.map((area) => (
+                        {["Drøbak", "Nesodden", "Ås", "Vestby", "Follo"].map((area) => (
                             <span class="px-3 py-1 bg-footer-foreground/10 border border-footer-foreground/20 rounded-full text-xs font-medium text-footer-foreground/90">
                                 {area}
                             </span>
