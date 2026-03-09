@@ -1,5 +1,9 @@
-- i18n: det er bedre å ha subdomener som sagabyggservice.no/en/om-oss (for engelsk). Det gjør det mye lettere for google å rangere nettsiden deres høyt for folk som f.eks. søker på "carpenter in drøbak". 
-- Alle bildene er optimalisert og størrelsen er redusert uten å kompromittere kvalitet
-- Det er lurt å ha egne fysiske sider (som for eksempel sagabyggservice.no/om-oss), for det gir google "mer kjøtt på benet" når de skal bestemme seg for hvor relevant nettstedet deres er.
-- Det er viktig å repitere nøkkelord litt. Hvis google ser at det står nevnt kun én gang at dere gjør tømrerarbeid i Drøbak, så er det mindre relevant enn en nettside som nevner det 5 ganger.
-- Nettstedet er velidg optimalisert, og alt unødvendig kode fjernet. Rammeverket er laget for akkurat slike nettsider.
+# Saga Byggservice
+
+
+## Fordeler med denne nettsiden
+- Det er bedre å ha subdomener som sagabyggservice.no/en/om-oss (for engelsk). Det gjør det mye lettere for Google å rangere nettsiden deres høyt for folk som har Engelsk som språk i Google, og som søker f.eks. "carpenter in Drøbak".
+- Alle bildene på nettstedet er optimalisert, så de er raske og lettvekta. Om dere laster opp noen bilder selv, blir de også optimalisert.
+- Fysiske sider for "Om oss", Kontakt oss", og "Prosjekter". Det gjør at vi har mer "kjøtt på benet" slik at Google kan rangere oss høyere.
+- Nettsiden er veldig optmalisert, og rammeverket er laget spesifikt for å lage slike nettsider som dette (high content, static).
+- Her får dere et helt CMS, og tilgang til å legge til nye ting selv!
