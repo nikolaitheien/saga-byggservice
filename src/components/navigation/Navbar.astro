@@ -12,25 +12,28 @@ interface Props {
 
 const { isTransparentHero = false } = Astro.props;
 
+const isEn = Astro.currentLocale === "en";
 const t = getTranslations(Astro.currentLocale);
-const prefix = Astro.currentLocale === "en" ? "/en" : "";
+const prefix = isEn ? "/en" : "";
 
-const serviceLinks = (
-	await getCollection("services", ({ id }) => !id.includes(".en"))
-).map((entry) => ({
-	label: entry.data.title,
-	href: `${prefix}/tjenester/${entry.slug}`,
-}));
+const serviceEntries = await getCollection("services", ({ id }) =>
+	isEn ? id.includes(".en") : !id.includes(".en"),
+);
+
+const serviceLinks = serviceEntries.map((entry) => {
+	const baseSlug = entry.id.split("/")[0];
+	return {
+		name: entry.data.title,
+		href: `${prefix}/tjenester/${baseSlug}`,
+	};
+});
 
 const navLinks = [
 	{ name: t("nav.home"), href: `${prefix}/` },
 	{
 		name: t("nav.services"),
 		href: `${prefix}/#tjenester`,
-		dropdown: serviceLinks.map((link) => ({
-			name: link.label,
-			href: link.href,
-		})),
+		dropdown: serviceLinks,
 	},
 	{ name: t("nav.projects"), href: `${prefix}/prosjekter` },
 	{ name: t("nav.about"), href: `${prefix}/om-oss` },
