@@ -39,6 +39,8 @@ const lang = Astro.currentLocale || "no";
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={socialImageURL} />
+        <meta property="og:locale" content={lang === "no" ? "nb_NO" : "en_US"} />
+        <meta property="og:locale:alternate" content={lang === "no" ? "en_US" : "nb_NO"} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content={canonicalURL} />
