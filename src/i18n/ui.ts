@@ -80,6 +80,14 @@ export const ui = {
 		"about.og.description":
 			"Bli kjent med teamet bak Saga Byggservice. Vi har over 20 års erfaring med totalrenovering av bolig i Drøbak, Nesodden, Ås og Vestby.",
 
+		// Page: Contact us
+		"contact.page.info.title": "La oss ta en prat",
+		"contact.page.info.text":
+			"Vi er alltid tilgjengelige for en uforpliktende samtale. Ta gjerne kontakt på telefon i våre åpningstider, eller send oss en e-post når det måtte passe deg.",
+		"contact.page.form.title": "Beskriv prosjektet ditt",
+		"contact.page.form.text":
+			"Fyll ut skjemaet nedenfor med en kort beskrivelse av hva du ønsker hjelp til, så kommer vi tilbake til deg så fort vi kan for å avtale en befaring.",
+
 		// Component: Testimonials
 		"testimonials.heading": "Hva sier kundene våre?",
 		"testimonials.subheading":
@@ -261,6 +269,14 @@ export const ui = {
 		"about.og.title": "About us",
 		"about.og.description":
 			"Get to know the team behind Saga Byggservice. We have over 20 years of experience with complete home renovations in Drøbak, Nesodden, Ås, and Vestby.",
+
+		// Page: Contact us
+		"contact.page.info.title": "Let's have a chat",
+		"contact.page.info.text":
+			"We are always available for a non-binding conversation. Feel free to contact us by phone during our opening hours, or send us an email whenever it suits you.",
+		"contact.page.form.title": "Describe your project",
+		"contact.page.form.text":
+			"Fill out the form below with a brief description of what you need help with, and we will get back to you as soon as possible to arrange an inspection.",
 
 		// Component: Testimonials
 		"testimonials.heading": "What do our customers say?",
