@@ -7,6 +7,7 @@ import { getTranslations } from "@/i18n/utils";
 const lang = Astro.currentLocale || "no";
 const t = getTranslations(lang);
 ---
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <form 
     id="contact-form" 
@@ -64,6 +65,8 @@ const t = getTranslations(lang);
         />
     </div>
 
+    <div class="cf-turnstile" data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY}></div>
+
     <button 
         type="submit" 
         id="submit-btn"
@@ -77,10 +80,17 @@ const t = getTranslations(lang);
     import { actions, isInputError } from "astro:actions";
     import { initFormDraft } from "@/components/forms/init-form-draft";
 
+    declare global {
+        interface Window {
+            turnstile?: {
+                reset: () => void;
+            };
+        }
+    }
+
     const form = document.getElementById("contact-form") as HTMLFormElement;
     const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
 
-    // Extract i18n strings from the form's data attributes
     const i18n = {
         btnDefault: form.dataset.i18nBtnDefault || "Send",
         btnSending: form.dataset.i18nBtnSending || "Sending...",
@@ -109,7 +119,8 @@ const t = getTranslations(lang);
             phone: formData.get("phone") as string,
             email: formData.get("email") as string,
             message: formData.get("message") as string,
-            consent: formData.get("consent") === "on", 
+            consent: formData.get("consent") === "on",
+            turnstileToken: formData.get("cf-turnstile-response") as string,
         };
 
         const { error } = await actions.sendContactEmail(data);
@@ -117,6 +128,8 @@ const t = getTranslations(lang);
         if (error) {
             submitBtn.textContent = i18n.btnDefault;
             submitBtn.disabled = false;
+
+            if (window.turnstile) window.turnstile.reset();
 
             if (isInputError(error)) {
                 for (const [field, messages] of Object.entries(error.fields)) {

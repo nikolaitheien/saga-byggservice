@@ -14,8 +14,29 @@ export const server = {
 			consent: z.boolean().refine((val) => val === true, {
 				message: "Du må samtykke til at vi kan kontakte deg.",
 			}),
+			turnstileToken: z
+				.string()
+				.min(1, "Vennligst bekreft at du ikke er en robot."),
 		}),
 		handler: async (input) => {
+			const verifyUrl =
+				"https://challenges.cloudflare.com/turnstile/v0/siteverify";
+			const formData = new FormData();
+			formData.append("secret", import.meta.env.TURNSTILE_SECRET_KEY);
+			formData.append("response", input.turnstileToken);
+
+			const verifyResponse = await fetch(verifyUrl, {
+				method: "POST",
+				body: formData,
+			});
+			const verifyJson = await verifyResponse.json();
+
+			if (!verifyJson.success) {
+				throw new Error(
+					"Bot-validering feilet. Vennligst last inn siden på nytt og prøv igjen.",
+				);
+			}
+
 			try {
 				const { error } = await resend.emails.send({
 					from: "Nettside <kontakt@cod.tools>",
