@@ -28,7 +28,7 @@ const linkClasses = `
             
             <div class="flex flex-col gap-4 md:col-span-6">
                 <a href={`${prefix}/`} class="inline-block rounded-md w-fit">
-                    <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" />
+                    <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" fetchpriority="high" />
                 </a>
                 <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
                     {t("footer.description")}
