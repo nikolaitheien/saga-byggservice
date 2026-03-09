@@ -113,7 +113,7 @@ export const ui = {
 		// Section: Services
 		"section.services.title": "Våre tjenester",
 		"section.services.subtitle":
-			"Vi tilbyr et bredt spekter av tradisjonelle tømrertjenester som dekker dine behov. Som totalentreprenør tar vi ansvar for hele prosessen.",
+			"Vi tilbyr et bredt spekter av tradisjonelle tømrertjenester for privat- og næringskunder i Drøbak, Nesodden, Ås, Vestby og resten av Follo. Som totalentreprenør tar vi gjerne ansvar for hele prosessen.",
 		"section.services.readMore": "Les mer",
 
 		// Section: Process
@@ -273,7 +273,7 @@ export const ui = {
 		// Section: Services
 		"section.services.title": "Our Services",
 		"section.services.subtitle":
-			"We offer a wide range of traditional carpentry services to meet your needs. As a general contractor, we take responsibility for the entire process.",
+			"We offer a wide range of traditional carpentry services for residential and commercial clients in Drøbak, Nesodden, Ås, Vestby, and the rest of Follo. As a general contractor, we gladly take responsibility for the entire process.",
 		"section.services.readMore": "Read more",
 
 		// Section: Process
