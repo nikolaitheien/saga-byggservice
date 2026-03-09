@@ -37,7 +37,7 @@ const en = ui.en;
 <script is:inline define:vars={{ no, en }}>
     if (window.location.pathname.startsWith('/en/')) {        
         document.getElementById('error-heading').textContent = en["404.heading"];
-        document.getElementById('error-body') = en["404.body"];
+        document.getElementById('error-body').textContent = en["404.body"];
         document.getElementById('error-back-btn').textContent = en["404.back"];
         document.getElementById('error-back-btn').href = "/en/";
     }
