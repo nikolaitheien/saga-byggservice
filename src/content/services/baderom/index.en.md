@@ -21,4 +21,16 @@ faqs:
     answer: We coordinate and take responsibility for the entire project, including plumber, electrician and tiler. You have one point of contact throughout.
 ---
 
-Tailored bathroom solutions from idea to finished result. We work closely with tilers, electricians and plumbers for the best solution.
+## Complete bathroom from A to Z
+
+A new bathroom is one of the best investments you can make in your home. We deliver custom bathroom solutions from concept to completion, working closely with tilers, plumbers and electricians.
+
+We take responsibility for the entire process: demolition, new membrane, plumbing, electrical, tiling, and installation of fixtures. You don't need to coordinate multiple contractors — we ensure everything flows smoothly.
+
+### Design and materials
+
+We help you choose tiles, fixtures, shower and fittings that match your style and budget. Whether you prefer modern minimalism or classic timelessness — we find the right solution.
+
+### Wet room standards
+
+Bathroom renovation requires knowledge of wet room standards and current regulations. We ensure correct membrane work, proper drainage slope, and adequate ventilation — so your bathroom is safe and durable.

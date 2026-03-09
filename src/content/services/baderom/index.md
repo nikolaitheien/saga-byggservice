@@ -21,4 +21,16 @@ faqs:
     answer: Vi koordinerer og er ansvarlig for hele prosjektet, inkludert rørlegger, elektriker og flislegger. Du har én kontaktperson gjennom hele prosessen.
 ---
 
-Skreddersydde baderomsløsninger fra idé til ferdig resultat. Vi samarbeider tett med flislegger, elektriker og rørlegger for den beste løsningen!
+## Komplett baderom fra A til Å
+
+Et nytt bad er en av de beste investeringene du kan gjøre i boligen. Vi leverer skreddersydde baderomsløsninger fra idé til ferdig resultat, i tett samarbeid med flislegger, rørlegger og elektriker.
+
+Vi tar ansvar for hele prosessen: riving av gammelt bad, ny membran, rørarbeid, elektro, flislegging, montering av innredning og armaturer. Du slipper å koordinere flere håndverkere selv — vi sørger for at alt flyter og at resultatet holder høy standard.
+
+### Design og materialvalg
+
+Vi hjelper deg med valg av fliser, innredning, dusj og armaturer som passer din stil og budsjett. Enten du foretrekker et moderne, minimalistisk uttrykk eller et klassisk, tidløst bad — vi finner løsningen som er riktig for deg.
+
+### Våtrom og forskrifter
+
+Baderomsrenovering krever kunnskap om våtromsnormen og gjeldende forskrifter. Vi sørger for korrekt membranarbeid, fall mot sluk, og riktig ventilasjon — slik at badet ditt er trygt og varig i mange år.

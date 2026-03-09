@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
@@ -38,12 +38,20 @@ const locale = Astro.currentLocale || "no";
 const t = getTranslations(locale);
 
 const { Content } = await service.render();
+
+const ogImage = await getImage({
+	src: service.data.coverImage,
+	width: 1200,
+	height: 630,
+	format: "jpg",
+	fit: "cover",
+});
 ---
 
 <Layout 
     title={`${service.data.title} | Saga Byggservice`} 
     description={service.data.description}
-    image={service.data.coverImage.src}
+    image={ogImage.src}
 >
     <div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
         <Image 
@@ -66,50 +74,71 @@ const { Content } = await service.render();
 
     <section class="w-full py-16 md:py-24 bg-background">
         <Container>
-            <article class="prose prose-lg dark:prose-invert max-w-prose mx-auto">
+            <article class="prose prose-lg dark:prose-invert max-w-4xl mx-auto prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:text-foreground">
                 <Content />
             </article>
         </Container>
     </section>
 
     {service.data.process && service.data.process.length >= 2 && (
-        <section class="w-full py-24 bg-muted">
+        <section class="w-full py-16 md:py-24 bg-muted">
             <Container>
+                <header class="mb-12 text-center max-w-prose mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
+                        {t("section.process.title")}
+                    </h2>
+                    <p class="text-lg text-muted-foreground leading-relaxed">
+                        {t("section.process.description")}
+                    </p>
+                </header>
                 <Process steps={service.data.process} />
             </Container>
         </section>
     )}  
 
     {service.data.faqs && service.data.faqs.length > 0 && (
-    <section class="w-full py-24 bg-background">
-        <Container>
-            <FAQ faqs={service.data.faqs} />
-        </Container>
-    </section>
+        <section class="w-full py-16 md:py-24 scroll-mt-16 bg-muted/20">
+            <Container>
+                <header class="mb-12 text-center max-w-prose mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
+                        {t("section.faq.title")}
+                    </h2>
+                </header>
+                
+                <div class="max-w-3xl mx-auto w-full">
+                    <FAQ faqs={service.data.faqs} />
+                </div>
+            </Container>
+        </section>
     )}
 
-    <section class="w-full py-12 pb-24 bg-background">
+    <section class="w-full py-16 md:py-24 bg-muted">
         <Container>
-            <div class="relative w-full overflow-hidden rounded-3xl bg-muted border border-border px-6 py-16 md:py-20 text-center flex flex-col items-center">
-                <div class="inline-flex items-center justify-center p-4 bg-primary/10 rounded-2xl mb-6 text-primary">
-                    <Icon name="lucide:hammer" class="w-8 h-8" />
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 border-y-2 border-foreground/10 py-16">
+                    
+                    <div class="w-full md:w-3/5 text-center md:text-left">
+                        <h2 class="text-2xl md:text-3xl font-bold text-foreground mb-4 tracking-tight">
+                            {t("services.cta.title")}
+                        </h2>
+                        <p class="text-lg text-muted-foreground leading-relaxed">
+                            {t("services.cta.description")}
+                        </p>
+                    </div>
+                    
+                    <div class="w-full md:w-2/5 flex justify-center md:justify-end mt-6 md:mt-0">
+                        <a 
+                            href={locale === "en" ? "/en/kontakt" : "/kontakt"} 
+                            class="group relative inline-flex items-center justify-center w-full md:w-auto px-8 py-4 border-2 border-primary text-primary font-bold text-lg uppercase tracking-wider overflow-hidden"
+                        >
+                            <span class="absolute inset-0 w-full h-full bg-primary -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"></span>
+                            
+                            <span class="relative z-10 transition-colors duration-300 group-hover:text-primary-foreground">
+                                {t("services.cta.button")}
+                            </span>
+                        </a>
+                    </div>
                 </div>
-
-                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
-                    {t("services.cta.title")}
-                </h2>
-                
-                <p class="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-                    {t("services.cta.description")}
-                </p>
-                
-                <a 
-                    href={locale === "en" ? "/en/#kontakt" : "/#kontakt"} 
-                    class="group inline-flex h-14 items-center justify-center rounded-full bg-primary px-8 text-base font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                    {t("services.cta.button")}
-                    <Icon name="lucide:arrow-right" class="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-                </a>
             </div>
         </Container>
     </section>
