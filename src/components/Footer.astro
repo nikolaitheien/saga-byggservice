@@ -86,9 +86,12 @@ const linkClasses = `
             </div>
         </div>
         
-        <div class="mt-12 pt-8 border-t border-footer-foreground/50 text-footer-foreground/50 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium uppercase tracking-tight">
-            <p>&copy; {currentYear} Saga Byggservice. {t("footer.rights")}</p>
-            <span>{t("footer.orgnr")} 914 617 974</span>
+        <div class="mt-12 pt-8 border-t border-footer-foreground/50 text-footer-foreground/50 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 text-xs font-medium uppercase tracking-tight text-center items-center">
+            <p class="md:text-left md:justify-self-start">&copy; {currentYear} Saga Byggservice. {t("footer.rights")}</p>
+            <a href={`${prefix}/personvern`} class="md:justify-self-center hover:text-foreground transition-colors underline-offset-4 hover:underline">
+                {Astro.currentLocale === "en" ? "Privacy Policy" : "Personvernerklæring"}
+            </a>
+            <span class="md:text-right md:justify-self-end">{t("footer.orgnr")} 914 617 974</span>
         </div>
     </div>
 </footer>
