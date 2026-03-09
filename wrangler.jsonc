@@ -4,8 +4,7 @@
 	"compatibility_date": "2026-03-05",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"vars": {
-		"NODE_VERSION": "24",
-		"PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAACocw4KH7ORqCtZr"
+		"NODE_VERSION": "24"
 	},
 	"observability": {
 		"enabled": true
