@@ -150,6 +150,8 @@ export const ui = {
 		"section.about.p2_end":
 			" i tett dialog med deg som kunde. Velger du oss, får du fagfolk med solid kompetanse og trygg prosjektstyring.",
 		"section.about.link": "Les mer om oss",
+		"section.about.p3":
+			"Følg gjerne med på vår arbeidshverdag og prosjekter på ",
 
 		// Section: Contact
 		"section.contact.title": "Klar for neste steg?",
@@ -310,6 +312,7 @@ export const ui = {
 		"section.about.p2_end":
 			" in close dialogue with you as a customer. If you choose us, you get professionals with solid expertise and secure project management.",
 		"section.about.link": "Read more about us",
+		"section.about.p3": "Feel free to follow our daily work and projects on ",
 
 		// Section: Contact
 		"section.contact.title": "Ready for the next step?",

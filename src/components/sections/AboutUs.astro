@@ -21,8 +21,14 @@ const prefix = lang === "en" ? "/en" : "";
             </p>
             <p>
                 {t("section.about.p2_start")}
-                <strong class="text-foreground font-semibold">{t("section.about.p2_bold")}</strong>
+                <strong class="font-semibold">{t("section.about.p2_bold")}</strong>
                 {t("section.about.p2_end")}
+            </p>
+            <p>
+                {t("section.about.p3")}
+                <a href="https://facebook.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary transition-all">Facebook</a>
+                {lang === 'no' ? ' og ' : ' and '}
+                <a href="https://instagram.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary transition-all">Instagram</a>.
             </p>
         </div>
         
@@ -43,5 +49,4 @@ const prefix = lang === "en" ? "/en" : "";
             widths={[400, 800]}
         />
     </div>
-
 </div>
