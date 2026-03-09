@@ -21,4 +21,4 @@ faqs:
     answer: Vi koordinerer og er ansvarlig for hele prosjektet, inkludert rørlegger, elektriker og flislegger. Du har én kontaktperson gjennom hele prosessen.
 ---
 
-Skreddersydde baderomsløsninger fra idé til ferdig resultat. Vi samarbeider tett med flislegger, elektriker og rørlegger for den beste løsningen.
+Skreddersydde baderomsløsninger fra idé til ferdig resultat. Vi samarbeider tett med flislegger, elektriker og rørlegger for den beste løsningen!
