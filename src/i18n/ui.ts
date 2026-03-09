@@ -22,7 +22,7 @@ export const ui = {
 		// Footer
 		"footer.description":
 			"Saga Byggservice leverer håndverk av høy kvalitet i Follo-regionen. Med over 20 års erfaring hjelper vi deg med alt fra oppussing til totalrenovering. Ta gjerne kontakt for en gratis befaring.",
-		"footer.followUs": "Følg oss i hverdagen på:",
+		"footer.areas": "Områder vi dekker",
 		"footer.contactTitle": "Kontakt oss",
 		"footer.hours": "Man - Fre: 08:00 - 16:00",
 		"footer.navTitle": "Navigasjon",
@@ -182,7 +182,7 @@ export const ui = {
 		// Footer
 		"footer.description":
 			"Saga Byggservice delivers high-quality craftsmanship in the Follo region. With over 20 years of experience, we help you with everything from light renovations to complete rebuilds. Contact us for a free inspection.",
-		"footer.followUs": "Follow our daily work on:",
+		"footer.areas": "Areas we cover",
 		"footer.contactTitle": "Contact us",
 		"footer.hours": "Mon - Fri: 08:00 - 16:00",
 		"footer.navTitle": "Navigation",

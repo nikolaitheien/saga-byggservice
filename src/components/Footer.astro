@@ -20,6 +20,9 @@ const linkClasses = `
   hover:text-foreground hover:underline transition-colors 
   rounded-sm
 `;
+
+// Definerer områdene her for ryddighetens skyld
+const areas = ["Drøbak", "Nesodden", "Ås", "Vestby", "Follo"];
 ---
 
 <footer class="bg-footer text-footer-foreground">
@@ -33,23 +36,18 @@ const linkClasses = `
                 <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
                     {t("footer.description")}
                 </p>
-                <div class="flex flex-col gap-3 mt-2">
+                
+                {/* Ny seksjon for lokasjoner */}
+                <div class="mt-4 flex flex-col gap-3">
                     <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
-                    {t("footer.followUs")}
+                        {t("footer.areas")}:
                     </p>
-                    
-                    <div class="flex items-center gap-4 text-sm">
-                        <a href="https://facebook.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-foreground transition-colors group">
-                            <Icon name="simple-icons:facebook" class="size-4 opacity-70 group-hover:opacity-100" />
-                            <span>Facebook</span>
-                        </a>
-
-                        <div class="w-px h-4 bg-border" aria-hidden="true"></div>
-
-                        <a href="https://instagram.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-foreground transition-colors group">
-                            <Icon name="simple-icons:instagram" class="size-4 opacity-70 group-hover:opacity-100" />
-                            <span>Instagram</span>
-                        </a>
+                    <div class="flex flex-wrap gap-2">
+                        {areas.map((area) => (
+                            <span class="px-3 py-1 bg-footer-foreground/10 border border-footer-foreground/20 rounded-full text-xs font-medium text-footer-foreground/90">
+                                {area}
+                            </span>
+                        ))}
                     </div>
                 </div>
             </div>
@@ -60,11 +58,11 @@ const linkClasses = `
                     <ul class="space-y-4 text-sm">
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:phone" class="size-5" />
-                            <a href="tel:+4700000000" class="hover:text-foreground transition-colors">+47 93 86 15 58</a>
+                            <a href="tel:+4793861558" class="hover:text-foreground transition-colors">+47 93 86 15 58</a>
                         </li>
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:mail" class="size-5" />
-                            <a href="mailto:sagabyggservice@gmail.no" class="hover:text-foreground transition-colors">sagabyggservice@gmail.com</a>
+                            <a href="mailto:sagabyggservice@gmail.com" class="hover:text-foreground transition-colors">sagabyggservice@gmail.com</a>
                         </li>
                         <li class="flex items-start gap-3">
                             <Icon name="lucide:map-pin" class="size-5" />
