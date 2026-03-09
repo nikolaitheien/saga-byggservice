@@ -24,7 +24,11 @@ const projects = await getCollection("projects", (entry) => {
 });
 ---
 
-<Layout title={`${t("projects.title")} | Saga Byggservice`}>
+<Layout 
+    title={`${t("projects.title")} | Saga Byggservice`} 
+    description={t("projects.description")} 
+    image="/opengraph/prosjekter.jpeg"
+>
     <div class="py-24 md:py-32">
         <Container>
             <header class="mb-20 max-w-3xl">

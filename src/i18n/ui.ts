@@ -76,6 +76,9 @@ export const ui = {
 		"about.socials.title": "Bli med oss på byggeplassen",
 		"about.socials.text":
 			"Vi elsker å vise frem hverdagen vår. Følg oss for oppdateringer, før-og-etter bilder, og et innblikk i våre prosjekter.",
+		"about.og.title": "Om oss",
+		"about.og.description":
+			"Bli kjent med teamet bak Saga Byggservice. Vi har over 20 års erfaring med totalrenovering av bolig i Drøbak, Nesodden, Ås og Vestby.",
 
 		// Component: Testimonials
 		"testimonials.heading": "Hva sier kundene våre?",
@@ -255,6 +258,9 @@ export const ui = {
 		"about.socials.title": "Join us on-site",
 		"about.socials.text":
 			"We love sharing what goes on behind the scenes. Follow us for project updates, before-and-after transformations, and a glimpse into our daily work.",
+		"about.og.title": "About us",
+		"about.og.description":
+			"Get to know the team behind Saga Byggservice. We have over 20 years of experience with complete home renovations in Drøbak, Nesodden, Ås, and Vestby.",
 
 		// Component: Testimonials
 		"testimonials.heading": "What do our customers say?",
