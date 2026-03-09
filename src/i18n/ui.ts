@@ -105,10 +105,13 @@ export const ui = {
 		"contact.form.toast.message": "Vi tar kontakt med deg så snart som mulig.",
 
 		// Section: Hero
-		"section.hero.title.line1": "Håndverk med",
-		"section.hero.title.highlight": "stolthet",
 		"section.hero.cta.primary": "Kontakt oss",
 		"section.hero.cta.secondary": "Våre tjenester",
+		"section.hero.kicker": "Din lokale byggmester i Follo",
+		"section.hero.title.line1": "Solid håndverk,",
+		"section.hero.title.highlight": "varige verdier",
+		"section.hero.description":
+			"Vi leverer skreddersydde løsninger og snekkerarbeid av høyeste kvalitet for ditt hjem. Med fokus på presisjon og åpen dialog, gjør vi hele byggeprosessen trygg fra første spikerslag.",
 
 		// Section: Services
 		"section.services.title": "Våre tjenester",
@@ -267,10 +270,13 @@ export const ui = {
 		"contact.form.toast.message": "We will contact you as soon as possible.",
 
 		// Section: Hero
-		"section.hero.title.line1": "Craftsmanship with",
-		"section.hero.title.highlight": "pride",
 		"section.hero.cta.primary": "Contact us",
 		"section.hero.cta.secondary": "Our services",
+		"section.hero.kicker": "Your local carpenter in Follo",
+		"section.hero.title.line1": "Solid craftsmanship,",
+		"section.hero.title.highlight": "lasting value",
+		"section.hero.description":
+			"We deliver custom solutions and premium carpentry for your home. With a focus on precision and open dialogue, we ensure a safe and seamless building process from start to finish.",
 
 		// Section: Services
 		"section.services.title": "Our Services",
