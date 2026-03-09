@@ -41,7 +41,7 @@ const services = await getCollection("services", (entry) => {
                     </p>
                     
                     <div class="mt-auto flex items-center text-muted-foreground font-medium group-hover:text-foreground transition-colors">
-                        Les mer 
+                        {t("section.services.readMore")}
                         <Icon name="lucide:arrow-right" class="ml-2 size-4 transition-transform group-hover:translate-x-1" />
                     </div>
                 </div>
@@ -49,10 +49,7 @@ const services = await getCollection("services", (entry) => {
                 <a 
                     href={`${prefix}/tjenester/${folderSlug}`} 
                     class="absolute inset-0 z-10 rounded-[2rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                >
-                    <span class="sr-only">Les mer om {s.data.title}</span>
-                </a>
-                
+                />      
             </li>
         )
     })}

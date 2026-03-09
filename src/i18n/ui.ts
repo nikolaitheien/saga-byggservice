@@ -114,6 +114,7 @@ export const ui = {
 		"section.services.title": "Våre tjenester",
 		"section.services.subtitle":
 			"Vi tilbyr et bredt spekter av tradisjonelle tømrertjenester som dekker dine behov. Som totalentreprenør tar vi ansvar for hele prosessen.",
+		"section.services.readMore": "Les mer",
 
 		// Section: Process
 		"section.process.title": "Slik jobber vi",
@@ -273,6 +274,7 @@ export const ui = {
 		"section.services.title": "Our Services",
 		"section.services.subtitle":
 			"We offer a wide range of traditional carpentry services to meet your needs. As a general contractor, we take responsibility for the entire process.",
+		"section.services.readMore": "Read more",
 
 		// Section: Process
 		"section.process.title": "How we work",
