@@ -66,4 +66,12 @@ export const collections = {
 				order: z.number().default(10),
 			}),
 	}),
+	settings: defineCollection({
+		type: "data",
+		schema: z.object({
+			hasWaitlist: z.boolean().default(true),
+			waitTime_no: z.string().optional(),
+			waitTime_en: z.string().optional(),
+		}),
+	}),
 };

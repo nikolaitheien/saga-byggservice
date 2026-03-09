@@ -1,10 +1,19 @@
 ---
+import { getEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
 import ContactForm from "@/components/forms/ContactForm.astro";
 import { getTranslations } from "@/i18n/utils";
 
 const lang = Astro.currentLocale || "no";
 const t = getTranslations(lang);
+
+const settingsEntry = await getEntry("settings", "general");
+const settings = settingsEntry?.data;
+
+const waitTimeText =
+	lang === "en"
+		? settings?.waitTime_en || "6 months"
+		: settings?.waitTime_no || "6 måneder";
 ---
 
 <div class="w-full">
@@ -13,9 +22,12 @@ const t = getTranslations(lang);
         <p class="text-muted-foreground mt-4 text-lg max-w-prose">
             {t("section.contact.subtitle")}
         </p>
-        <p class="text-muted-foreground mt-2 text-base leading-relaxed max-w-prose">
-            <em>{t("section.contact.notice")}</em>
-        </p>
+        
+        {settings?.hasWaitlist && (
+            <p class="text-muted-foreground mt-2 text-base leading-relaxed max-w-prose">
+                <em>{t("section.contact.notice", { waitTime: waitTimeText })}</em>
+            </p>
+        )}
     </header>
     
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 lg:items-center">
@@ -35,7 +47,7 @@ const t = getTranslations(lang);
                     </div>
                     <div class="flex flex-col">
                         <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.phone")}</span>
-                        <a href="tel:+4799999999" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
+                        <a href="tel:+4793861558" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
                             +47 93 86 15 58
                         </a>
                     </div>
@@ -47,7 +59,7 @@ const t = getTranslations(lang);
                     </div>
                     <div class="flex flex-col">
                         <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.email")}</span>
-                        <a href="mailto:post@sagabyggservice.no" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
+                        <a href="mailto:sagabyggservice@gmail.com" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
                             sagabyggservice@gmail.com
                         </a>
                     </div>

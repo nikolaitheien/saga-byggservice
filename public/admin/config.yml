@@ -258,3 +258,34 @@ collections:
         hint: "Skal denne kundeomtalen vises på hjemsiden?"
         default: false
         i18n: duplicate
+
+
+  - name: "settings"
+    label: "Innstillinger"
+    description: "Globale innstillinger for nettsiden"
+    files:
+      - label: "Generelt"
+        name: "general"
+        file: "src/content/settings/general.json"
+        format: json
+        fields:
+          - label: "Har vi ventetid nå?"
+            name: "hasWaitlist"
+            widget: "boolean"
+            default: true
+            required: false
+            hint: "Skru av denne for å vise 'Ledig kapasitet' på forsiden."
+          
+          - label: "Ventetid (Norsk)"
+            name: "waitTime_no"
+            widget: "string"
+            default: "ca. 6 måneder"
+            required: false
+            hint: "Vises bare hvis ventetid er skrudd PÅ. F.eks: 'omtrent 6 måneder', 'ca. 1 år', '2-3 uker'."
+            
+          - label: "Ventetid (Engelsk)"
+            name: "waitTime_en"
+            widget: "string"
+            default: "approx. 6 months"
+            required: false
+            hint: "F.eks: 'approx. 6 months', 'until autumn', '2-3 weeks'."

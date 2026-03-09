@@ -1,8 +1,9 @@
 ---
+import { getEntry } from "astro:content";
 import AboutUs from "@/components/sections/AboutUs.astro";
 import Contact from "@/components/sections/Contact.astro";
+import FAQ from "@/components/sections/FAQ.astro";
 import Hero from "@/components/sections/Hero.astro";
-import Process from "@/components/sections/Process.astro";
 import Projects from "@/components/sections/Projects.astro";
 import Services from "@/components/sections/Services.astro";
 import Testimonials from "@/components/sections/Testimonials.astro";
@@ -19,6 +20,34 @@ export function getStaticPaths() {
 
 const locale = Astro.currentLocale || "no";
 const t = getTranslations(locale);
+
+const settingsEntry = await getEntry("settings", "general");
+const settings = settingsEntry?.data;
+
+const waitTimeText =
+	locale === "en"
+		? settings?.waitTime_en || "6 months"
+		: settings?.waitTime_no || "6 måneder";
+
+const homeFaqs = [
+	{ question: t("home.faq.1.question"), answer: t("home.faq.1.answer") },
+	{ question: t("home.faq.2.question"), answer: t("home.faq.2.answer") },
+	{
+		question: t("home.faq.3.question"),
+		answer: settings?.hasWaitlist
+			? t("home.faq.3.answer", { waitTime: waitTimeText })
+			: t("home.faq.3.answer")
+					.replace(
+						"Vi har for tiden {waitTime} ventetid for nye prosjekter. ",
+						"",
+					)
+					.replace(
+						"We currently have an estimated {waitTime} wait time for new projects. ",
+						"",
+					),
+	},
+	{ question: t("home.faq.4.question"), answer: t("home.faq.4.answer") },
+];
 ---
 
 <Layout title="Saga Byggservice" isTransparentHero={true}>
@@ -43,20 +72,6 @@ const t = getTranslations(locale);
             <Container>
                 <header class="mb-12">
                     <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                        {t("section.process.title")}
-                    </h2>
-                    <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-                        {t("section.process.description")}
-                    </p>
-                </header>
-                <Process />
-            </Container>
-        </section>
-
-        <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted/20">
-            <Container>
-                <header class="mb-12">
-                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
                         {t("section.projects.title")}
                     </h2>
                     <p class="text-muted-foreground mt-4 text-lg max-w-prose">
@@ -64,6 +79,20 @@ const t = getTranslations(locale);
                     </p>
                 </header>
                 <Projects />
+            </Container>
+        </section>
+
+        <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted/20">
+            <Container>
+                <header class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
+                        {t("section.faq.title")}
+                    </h2>
+                </header>
+                
+                <div class="max-w-3xl mx-auto w-full">
+                    <FAQ faqs={homeFaqs} />
+                </div>
             </Container>
         </section>
 

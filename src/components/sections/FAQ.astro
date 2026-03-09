@@ -1,6 +1,5 @@
 ---
 import Accordion from "@/components/ui/Accordion.astro";
-import { getTranslations } from "@/i18n/utils";
 
 interface Props {
 	faqs: {
@@ -8,9 +7,6 @@ interface Props {
 		answer: string;
 	}[];
 }
-
-const locale = Astro.currentLocale || "no";
-const t = getTranslations(locale);
 
 const { faqs = [] } = Astro.props;
 
@@ -28,19 +24,14 @@ const schema = {
 };
 ---
 
-<div>
-    <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">{t("section.faq.title")}</h2>
-    </div>
-    
-    <div class="space-y-4">
-        {faqs.map((faq) => (
-            <Accordion title={faq.question}>
-                <p>{faq.answer}</p>
-            </Accordion>
-        ))}
-    </div>
+<div class="space-y-4">
+	{faqs.map((faq) => (
+		<Accordion title={faq.question}>
+			<p class="text-muted-foreground leading-relaxed">{faq.answer}</p>
+		</Accordion>
+	))}
 </div>
+
 
 {faqs.length > 0 && (
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />

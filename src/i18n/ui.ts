@@ -142,6 +142,20 @@ export const ui = {
 			"Et utvalg av vårt håndverk. Fra spesialbygde møbler til større rehabiliteringsprosjekter.",
 		"section.projects.seeAll": "Se alle prosjekter",
 
+		// Section: Home FAQ
+		"home.faq.1.question": "Hva koster totalrenovering?",
+		"home.faq.1.answer":
+			"Prisen avhenger av omfanget og materialvalgene. Vi tilbyr både timepris og fastpris — du velger selv hva som passer best. Kontakt oss for en uforpliktende befaring og pristilbud tilpasset ditt prosjekt.",
+		"home.faq.2.question": "Hvilke områder dekker dere?",
+		"home.faq.2.answer":
+			"Vi utfører oppdrag i hele Follo-regionen, inkludert Drøbak, Ås, Nesodden, Vestby, Ski og Oppegård. Som lokal aktør kjenner vi området godt og tilbyr personlig oppfølging.",
+		"home.faq.3.question": "Hvor lang er ventetiden?",
+		"home.faq.3.answer":
+			"Vi har for tiden {waitTime} ventetid for nye prosjekter. Vi anbefaler å ta kontakt tidlig slik at vi kan planlegge oppstart sammen.",
+		"home.faq.4.question": "Tilbyr dere gratis befaring?",
+		"home.faq.4.answer":
+			"Ja, vi tilbyr gratis og uforpliktende befaring. Ta kontakt så avtaler vi et tidspunkt som passer deg. Vi gir deg gjerne en vurdering og et pristilbud på stedet.",
+
 		// Section: About Us
 		"section.about.imageAlt": "Marius og Jonas fra Saga Byggservice",
 		"section.about.title": "Om Saga Byggservice",
@@ -161,7 +175,7 @@ export const ui = {
 		"section.contact.subtitle":
 			"Enten du vet nøyaktig hva du vil ha, eller bare ønsker å lufte en idé - ta kontakt for en hyggelig og uforpliktende prat.",
 		"section.contact.notice":
-			"Merk: Vi opplever for tiden stor pågang og har ca. 6 måneders ventetid, men vi planlegger gjerne ditt fremtidige prosjekt allerede nå.",
+			"Merk: Vi har for tiden {waitTime} ventetid for oppstart av nye prosjekter, men vi tar gjerne en befaring og planlegger prosjektet ditt allerede nå.",
 		"section.contact.orDirect": "...eller kontakt oss direkte",
 		"section.contact.phone": "Telefon",
 		"section.contact.email": "E-post",
@@ -307,6 +321,20 @@ export const ui = {
 			"A selection of our craftsmanship. From custom-built furniture to major rehabilitation projects.",
 		"section.projects.seeAll": "See all projects",
 
+		// Section: FAQ
+		"home.faq.1.question": "What does a complete renovation cost?",
+		"home.faq.1.answer":
+			"The price depends on the scope and choice of materials. We offer both hourly rates and fixed prices — you choose what suits you best. Contact us for a non-binding inspection and a quote tailored to your project.",
+		"home.faq.2.question": "Which areas do you cover?",
+		"home.faq.2.answer":
+			"We carry out projects throughout the Follo region, including Drøbak, Ås, Nesodden, Vestby, Ski, and Oppegård. As a local contractor, we know the area well and offer personal follow-up.",
+		"home.faq.3.question": "How long is the waiting time?",
+		"home.faq.3.answer":
+			"We currently have an estimated {waitTime} wait time for new projects. We recommend contacting us early so we can plan the start together.",
+		"home.faq.4.question": "Do you offer free inspections?",
+		"home.faq.4.answer":
+			"Yes, we offer free, non-binding inspections. Get in touch and we'll arrange a time that suits you. We are happy to provide an assessment and a quote on-site.",
+
 		// Section: About us
 		"section.about.imageAlt": "Marius and Jonas from Saga Byggservice",
 		"section.about.title": "About Saga Byggservice",
@@ -325,7 +353,7 @@ export const ui = {
 		"section.contact.subtitle":
 			"Whether you know exactly what you want or just want to pitch an idea - get in touch for a pleasant, no-obligation chat.",
 		"section.contact.notice":
-			"Note: We are currently experiencing high demand and have an approximate 6-month wait time, but we are happy to start planning your future project now.",
+			"Note: We currently have an estimated {waitTime} wait time for starting new projects, but we are happy to do an inspection and start planning your project now.",
 		"section.contact.orDirect": "...or contact us directly",
 		"section.contact.phone": "Phone",
 		"section.contact.email": "Email",
