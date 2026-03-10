@@ -1,6 +1,6 @@
 export const languages = {
-	no: { name: "Norsk", flag: "🇳🇴" },
-	en: { name: "English", flag: "🇬🇧" },
+	no: { name: "Norsk", flag: "circle-flags:no" },
+	en: { name: "English", flag: "circle-flags:uk" },
 };
 
 export const defaultLang = "no";
