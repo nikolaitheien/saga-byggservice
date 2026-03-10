@@ -20,6 +20,8 @@ const t = getTranslations(lang);
     data-i18n-toast-title={t("contact.form.toast.title")}
     data-i18n-toast-message={t("contact.form.toast.message")}
 >
+    <input type="hidden" name="lang" value={lang} />
+
     <div class="space-y-4">
         <InputField 
             id="name" 
@@ -105,6 +107,7 @@ const t = getTranslations(lang);
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
+        // Clear old errors
         document.querySelectorAll('[id^="error-"]').forEach(el => {
             el.classList.add("hidden");
             el.textContent = "";
@@ -114,6 +117,7 @@ const t = getTranslations(lang);
         submitBtn.disabled = true;
 
         const formData = new FormData(form);
+        
         const data = {
             name: formData.get("name") as string,
             phone: formData.get("phone") as string,
@@ -121,50 +125,67 @@ const t = getTranslations(lang);
             message: formData.get("message") as string,
             consent: formData.get("consent") === "on",
             turnstileToken: formData.get("cf-turnstile-response") as string,
+            lang: formData.get("lang") as string,
         };
 
-        const { error } = await actions.sendContactEmail(data);
+        try {
+            const { error } = await actions.sendContactEmail(data);
 
-        if (error) {
-            submitBtn.textContent = i18n.btnDefault;
-            submitBtn.disabled = false;
+            if (error) {
+                submitBtn.textContent = i18n.btnDefault;
+                submitBtn.disabled = false;
 
-            if (window.turnstile) window.turnstile.reset();
+                if (window.turnstile) window.turnstile.reset();
 
-            if (isInputError(error)) {
-                for (const [field, messages] of Object.entries(error.fields)) {
-                    const errorEl = document.getElementById(`error-${field}`);
-                    if (errorEl && messages && messages.length > 0) {
-                        errorEl.textContent = messages[0];
-                        errorEl.classList.remove("hidden");
+                if (isInputError(error)) {
+                    for (const [field, messages] of Object.entries(error.fields)) {
+                        const errorEl = document.getElementById(`error-${field}`);
+                        if (errorEl && messages && messages.length > 0) {
+                            errorEl.textContent = messages[0];
+                            errorEl.classList.remove("hidden");
+                        }
                     }
+                    return;
                 }
+                
+                alert(i18n.errorGeneric + error.message);
                 return;
             }
-            alert(i18n.errorGeneric + error.message);
-            return;
-        }
 
-        // --- SUCCESS STATE ---
-        form.reset();
-        clearDraft();
+            // --- SUCCESS STATE ---
+            form.reset();
+            clearDraft();
 
-        // Dispatch the custom event to trigger the universal Toast
-        window.dispatchEvent(new CustomEvent("show-toast", {
-            detail: {
-                title: i18n.toastTitle,
-                message: i18n.toastMessage
+            // Dispatch the custom event to trigger the universal Toast
+            window.dispatchEvent(new CustomEvent("show-toast", {
+                detail: {
+                    title: i18n.toastTitle,
+                    message: i18n.toastMessage
+                }
+            }));
+
+            // Button UI feedback
+            submitBtn.textContent = i18n.btnSent;
+            submitBtn.classList.replace("bg-primary", "bg-green-600");
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = i18n.btnDefault;
+                submitBtn.classList.replace("bg-green-600", "bg-primary");
+            }, 3000);
+
+        } catch (err) {
+            // THIS catches the "User went into a train tunnel" network failure
+            console.error("Fatal network error:", err);
+            
+            if (window.turnstile) {
+                window.turnstile.reset();
             }
-        }));
-
-        // Button UI feedback
-        submitBtn.textContent = i18n.btnSent;
-        submitBtn.classList.replace("bg-primary", "bg-green-600");
-
-        setTimeout(() => {
+            
+            alert(i18n.errorGeneric + " (Network error / Nettverksfeil)");
+            
             submitBtn.disabled = false;
             submitBtn.textContent = i18n.btnDefault;
-            submitBtn.classList.replace("bg-green-600", "bg-primary");
-        }, 3000);
+        }
     });
 </script>
