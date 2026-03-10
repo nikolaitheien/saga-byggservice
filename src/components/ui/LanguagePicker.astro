@@ -1,6 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
-import { getLanguageOptions } from "@/i18n/utils";
+import { languages } from "@/i18n/ui";
 
 interface Props {
 	variant?: "dropdown" | "list";
@@ -8,7 +8,23 @@ interface Props {
 
 const { variant = "dropdown" } = Astro.props;
 const lang = Astro.currentLocale;
-const options = getLanguageOptions(Astro.url.pathname);
+
+function getRelativeLocaleUrl(
+	locale: string | undefined,
+	currentPath: string,
+): string {
+	const prefix = locale === "en" ? "/en" : "";
+	const basePath = currentPath.replace(/^\/en(?=\/|$)/, "").replace(/\/$/, "");
+	return prefix + basePath || "/";
+}
+
+const options = Object.entries(languages).map(([code, { name, flag }]) => ({
+	code,
+	name,
+	flag,
+	href: getRelativeLocaleUrl(code, Astro.url.pathname),
+}));
+
 const currentLangObj = options.find((o) => o.code === lang);
 ---
 

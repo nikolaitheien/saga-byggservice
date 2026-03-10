@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import Container from "@/components/ui/Container.astro";
 import Lightbox from "@/components/ui/Lightbox.astro";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 
 export function getStaticPaths() {
@@ -14,14 +14,13 @@ export function getStaticPaths() {
 	];
 }
 
-const locale = Astro.currentLocale || "no";
-const t = getTranslations(locale);
-const prefix = locale === "en" ? "/en" : "";
+const lang = Astro.currentLocale;
+const t = getTranslations(lang);
+const localizePath = useTranslatedPath(lang);
 
-const projects = await getCollection("projects", (entry) => {
-	if (locale === "en") return entry.id.endsWith(".en");
-	return !entry.id.endsWith(".en");
-});
+const projects = await getCollection("projects", ({ id }) =>
+	lang === "en" ? id.endsWith(".en") : !id.endsWith(".en"),
+);
 ---
 
 <Layout 
@@ -58,7 +57,7 @@ const projects = await getCollection("projects", (entry) => {
                                 </div>
 
                                 <div class="order-3 mt-2 lg:mt-8 lg:pt-8 lg:border-t lg:border-border/40 px-1 lg:px-0">
-                                    <a href={`${prefix}/tjenester/${project.data.relatedService?.id}`} class="group block">
+                                    <a href={localizePath(`/tjenester/${project.data.relatedService?.id}`)} class="group block">
                                         <p class="text-muted-foreground font-medium mb-1 lg:mb-3 transition-colors group-hover:text-foreground">
                                             {project.data.ctaText}
                                         </p>

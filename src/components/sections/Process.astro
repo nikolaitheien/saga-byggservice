@@ -1,5 +1,5 @@
 ---
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
 interface Step {
 	title: string;
@@ -10,8 +10,8 @@ interface Props {
 	steps?: Step[];
 }
 
-const locale = Astro.currentLocale || "no";
-const t = getTranslations(locale);
+const lang = Astro.currentLocale;
+const t = getTranslations(lang);
 
 const defaultSteps: Step[] = [
 	{

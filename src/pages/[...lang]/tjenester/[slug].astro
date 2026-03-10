@@ -2,11 +2,10 @@
 import { getImage, Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
-import { Icon } from "astro-icon/components";
 import FAQ from "@/components/sections/FAQ.astro";
 import Process from "@/components/sections/Process.astro";
 import Container from "@/components/ui/Container.astro";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 import Layout from "@/layouts/Layout.astro";
 
 export async function getStaticPaths() {
@@ -36,6 +35,7 @@ const { service } = Astro.props;
 
 const locale = Astro.currentLocale || "no";
 const t = getTranslations(locale);
+const localizePath = useTranslatedPath(locale);
 
 const { Content } = await service.render();
 
@@ -128,7 +128,7 @@ const ogImage = await getImage({
                     
                     <div class="w-full md:w-2/5 flex justify-center md:justify-end mt-6 md:mt-0">
                         <a 
-                            href={locale === "en" ? "/en/kontakt" : "/kontakt"} 
+                            href={localizePath("/kontakt")}
                             class="group relative inline-flex items-center justify-center w-full md:w-auto px-8 py-4 border-2 border-primary text-primary font-bold text-lg uppercase tracking-wider overflow-hidden"
                         >
                             <span class="absolute inset-0 w-full h-full bg-primary -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"></span>

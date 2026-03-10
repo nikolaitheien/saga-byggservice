@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import DesktopNav from "@/components/navigation/Desktop.astro";
 import MobileNav from "@/components/navigation/Mobile.astro";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
 interface Props {
 	isTransparentHero?: boolean;
@@ -12,32 +12,30 @@ interface Props {
 
 const { isTransparentHero = false } = Astro.props;
 
-const isEn = Astro.currentLocale === "en";
-const t = getTranslations(Astro.currentLocale);
-const prefix = isEn ? "/en" : "";
+const lang = Astro.currentLocale;
+const t = getTranslations(lang);
+const localizePath = useTranslatedPath(lang);
 
 const serviceEntries = await getCollection("services", ({ id }) =>
-	isEn ? id.includes(".en") : !id.includes(".en"),
+	lang === "en" ? id.includes(".en") : !id.includes(".en"),
 );
 
-const serviceLinks = serviceEntries.map((entry) => {
-	const baseSlug = entry.id.split("/")[0];
-	return {
-		name: entry.data.title,
-		href: `${prefix}/tjenester/${baseSlug}`,
-	};
-});
-
 const navLinks = [
-	{ name: t("nav.home"), href: `${prefix}/` },
+	{ name: t("nav.home"), href: localizePath("/") },
 	{
 		name: t("nav.services"),
-		href: `${prefix}/#tjenester`,
-		dropdown: serviceLinks,
+		href: localizePath("/#tjenester"),
+		dropdown: serviceEntries.map((entry) => {
+			const baseSlug = entry.id.split("/")[0];
+			return {
+				name: entry.data.title,
+				href: localizePath(`/tjenester/${baseSlug}`),
+			};
+		}),
 	},
-	{ name: t("nav.projects"), href: `${prefix}/prosjekter` },
-	{ name: t("nav.about"), href: `${prefix}/om-oss` },
-	{ name: t("nav.contact"), href: `${prefix}/kontakt` },
+	{ name: t("nav.projects"), href: localizePath("/prosjekter") },
+	{ name: t("nav.about"), href: localizePath("/om-oss") },
+	{ name: t("nav.contact"), href: localizePath("/kontakt") },
 ];
 ---
 
@@ -51,7 +49,7 @@ const navLinks = [
     
     <div class="md:hidden max-w-6xl w-full mx-auto px-6 h-20 flex items-center justify-between">
         <a 
-            href={Astro.currentLocale === "en" ? "/en" : "/"} 
+            href={localizePath("/")} 
             aria-label={t("nav.logoAlt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >

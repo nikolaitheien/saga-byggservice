@@ -3,11 +3,11 @@ import { Image } from "astro:assets";
 import hero1 from "@/assets/hero/1.avif";
 import hero2 from "@/assets/hero/2.avif";
 import hero3 from "@/assets/hero/3.avif";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
-const lang = Astro.currentLocale || "no";
+const lang = Astro.currentLocale;
 const t = getTranslations(lang);
-const prefix = lang === "en" ? "/en" : "";
+const localizePath = useTranslatedPath(lang);
 ---
 
 <section 
@@ -54,13 +54,13 @@ const prefix = lang === "en" ? "/en" : "";
             
             <div class="flex flex-col sm:flex-row gap-4 pt-6 animate-fade-in-up opacity-0" style="animation-fill-mode: forwards; animation-delay: 500ms;">
                 <a 
-                    href={`${prefix}/kontakt`} 
+                    href={localizePath("/kontakt")} 
                     class="group inline-flex items-center justify-center px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
                 >
                     {t("section.hero.cta.primary")}
                 </a>
                 <a 
-                    href={`${prefix}/#tjenester`} 
+                    href={localizePath("/#tjenester")} 
                     class="group inline-flex items-center justify-center px-8 py-4 rounded-full text-sm font-bold tracking-widest uppercase bg-white/10 backdrop-blur-md border border-white/30 text-white hover:bg-white hover:text-black transition-all duration-300 hover:-translate-y-0.5"
                 >
                     {t("section.hero.cta.secondary")}

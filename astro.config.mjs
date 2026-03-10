@@ -11,6 +11,8 @@ export default defineConfig({
 	adapter: cloudflare({
 		imageService: "compile",
 	}),
+	trailingSlash: "never",
+	build: { format: "file" },
 
 	// 2. Features
 	integrations: [sitemap(), icon()],

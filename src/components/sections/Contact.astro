@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 import ContactForm from "@/components/forms/ContactForm.astro";
 import { getTranslations } from "@/i18n/utils";
 
-const lang = Astro.currentLocale || "no";
+const lang = Astro.currentLocale;
 const t = getTranslations(lang);
 
 const settingsEntry = await getEntry("settings", "general");

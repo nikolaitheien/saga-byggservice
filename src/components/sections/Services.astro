@@ -2,16 +2,15 @@
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
-const locale = Astro.currentLocale || "no";
-const t = getTranslations(locale);
-const prefix = locale === "en" ? "/en" : "";
+const lang = Astro.currentLocale;
+const t = getTranslations(lang);
+const localizePath = useTranslatedPath(lang);
 
-const services = await getCollection("services", (entry) => {
-	const isEnglish = entry.id.endsWith(".en.md") || entry.id.endsWith(".en.mdx");
-	return locale === "en" ? isEnglish : !isEnglish;
-});
+const services = await getCollection("services", ({ id }) =>
+	lang === "en" ? id.endsWith(".en.md") : !id.endsWith(".en.md"),
+);
 ---
 
 <ul class="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 pb-8 md:pb-0 pr-6 md:pr-0 hide-scrollbar">
@@ -47,7 +46,7 @@ const services = await getCollection("services", (entry) => {
                 </div>
                 
                 <a 
-                    href={`${prefix}/tjenester/${folderSlug}`} 
+                    href={localizePath(`/tjenester/${folderSlug}`)}
                     class="absolute inset-0 z-10 rounded-[2rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 />      
             </li>

@@ -1,17 +1,18 @@
 ---
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
-const t = getTranslations(Astro.currentLocale);
-const prefix = Astro.currentLocale === "en" ? "/en" : "";
+const lang = Astro.currentLocale;
+const t = getTranslations(lang);
+const localizePath = useTranslatedPath(lang);
 
 const navLinks = [
-	{ name: t("nav.home"), href: `${prefix}/` },
-	{ name: t("nav.services"), href: `${prefix}/#tjenester` },
-	{ name: t("nav.projects"), href: `${prefix}/prosjekter` },
-	{ name: t("nav.about"), href: `${prefix}/om-oss` },
-	{ name: t("nav.contact"), href: `${prefix}/kontakt` },
+	{ name: t("nav.home"), href: localizePath("/") },
+	{ name: t("nav.services"), href: localizePath("/#tjenester") },
+	{ name: t("nav.projects"), href: localizePath("/prosjekter") },
+	{ name: t("nav.about"), href: localizePath("/om-oss") },
+	{ name: t("nav.contact"), href: localizePath("/kontakt") },
 ];
 
 const currentYear = new Date().getFullYear();
@@ -27,7 +28,7 @@ const linkClasses = `
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
             
             <div class="flex flex-col gap-4 md:col-span-6">
-                <a href={`${prefix}/`} class="inline-block rounded-md w-fit">
+                <a href={localizePath("/")} class="inline-block rounded-md w-fit">
                     <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" fetchpriority="high" />
                 </a>
                 <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
@@ -88,7 +89,7 @@ const linkClasses = `
         
         <div class="mt-12 pt-8 border-t border-footer-foreground/50 text-footer-foreground/50 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 text-xs font-medium uppercase tracking-tight text-center items-center">
             <p class="md:text-left md:justify-self-start">&copy; {currentYear} Saga Byggservice. {t("footer.rights")}</p>
-            <a href={`${prefix}/personvern`} class="md:justify-self-center hover:text-foreground transition-colors underline-offset-4 hover:underline">
+            <a href={localizePath("/personvern")} class="md:justify-self-center hover:text-foreground transition-colors underline-offset-4 hover:underline">
                 {Astro.currentLocale === "en" ? "Privacy Policy" : "Personvernerklæring"}
             </a>
             <span class="md:text-right md:justify-self-end">{t("footer.orgnr")} 914 617 974</span>

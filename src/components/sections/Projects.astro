@@ -2,20 +2,19 @@
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
-const locale = Astro.currentLocale || "no";
-const t = getTranslations(locale);
-const prefix = locale === "en" ? "/en" : "";
+const lang = Astro.currentLocale;
+const t = getTranslations(lang);
+const localizePath = useTranslatedPath(lang);
 
-const localizedProjects = await getCollection("projects", (entry) => {
-	if (locale === "en") return entry.id.endsWith(".en");
-	return !entry.id.endsWith(".en");
-});
-
-const featuredProjects = localizedProjects
-	.filter((project) => project.data.featured)
-	.slice(0, 5);
+const featuredProjects = (
+	await getCollection("projects", ({ id, data }) => {
+		const isCorrectLang =
+			lang === "en" ? id.endsWith(".en") : !id.endsWith(".en");
+		return isCorrectLang && data.featured;
+	})
+).slice(0, 5);
 ---
 
 <div class="w-full">
@@ -25,7 +24,7 @@ const featuredProjects = localizedProjects
             
             return (
                 <a 
-                    href={`${prefix}/prosjekter`} 
+                    href={localizePath("/prosjekter")} 
                     class={`group relative overflow-hidden block ${isFeatured ? 'row-span-2 md:col-span-2' : 'col-span-1 row-span-1'}`}
                 >
                     {project.data.coverImage && (
@@ -55,7 +54,7 @@ const featuredProjects = localizedProjects
 
     <div class="mt-8 flex justify-center">
         <a 
-            href={`${prefix}/prosjekter`} 
+            href={localizePath("/prosjekter")} 
             class="group inline-flex items-center justify-center gap-2 mt-10 rounded-full bg-background px-6 py-3 text-sm font-bold uppercase tracking-widest text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm hover:shadow-md"
         >
             {t("section.projects.seeAll")}

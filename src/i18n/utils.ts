@@ -1,4 +1,4 @@
-import { defaultLang, languages, ui } from "@/i18n/ui";
+import { defaultLang, ui } from "@/i18n/ui";
 
 export function getTranslations(lang: string | undefined) {
 	const safeLang = lang && lang in ui ? (lang as keyof typeof ui) : defaultLang;
@@ -19,22 +19,10 @@ export function getTranslations(lang: string | undefined) {
 	};
 }
 
-export function getLanguageOptions(currentPath: string) {
-	return Object.entries(languages).map(([code, { name, flag }]) => {
-		return {
-			code,
-			name,
-			flag,
-			href: getRelativeLocaleUrl(code, currentPath),
-		};
-	});
-}
-
-export function getRelativeLocaleUrl(
-	lang: string | undefined,
-	currentPath: string,
-): string {
-	const prefix = lang === "en" ? "/en" : "";
-	const basePath = currentPath.replace(/^\/en(?=\/|$)/, "").replace(/\/$/, "");
-	return prefix + basePath || "/";
+export function useTranslatedPath(lang: string | undefined) {
+	return function translatePath(path: string): string {
+		const prefix = lang === "en" ? "/en" : "";
+		const safePath = path.startsWith("/") ? path : `/${path}`;
+		return prefix + safePath;
+	};
 }

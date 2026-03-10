@@ -2,11 +2,11 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import aboutUsImg from "@/assets/about-us/1.avif";
-import { getTranslations } from "@/i18n/utils";
+import { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
-const lang = Astro.currentLocale || "no";
+const lang = Astro.currentLocale;
 const t = getTranslations(lang);
-const prefix = lang === "en" ? "/en" : "";
+const localizePath = useTranslatedPath(lang);
 ---
 
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center w-full">
@@ -27,13 +27,13 @@ const prefix = lang === "en" ? "/en" : "";
             <p>
                 {t("section.about.p3")}
                 <a href="https://facebook.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary transition-all">Facebook</a>
-                {lang === 'no' ? ' og ' : ' and '}
+                {lang === 'en' ? ' and ' : ' og '}
                 <a href="https://instagram.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary transition-all">Instagram</a>.
             </p>
         </div>
         
         <a 
-            href={`${prefix}/om-oss`} 
+            href={localizePath("/om-oss")} 
             class="group inline-flex items-center justify-center gap-2 mt-10 rounded-full bg-muted px-6 py-3 text-sm font-bold uppercase tracking-widest text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm hover:shadow-md"
         >
             {t("section.about.link")}
