@@ -1,0 +1,30 @@
+# Saga Byggservice
+
+> Saga Byggservice AS is a carpentry and general contractor (Tømrer og totalentreprenør) based in Drøbak, Norway. Founded in 2004, the company has over 20 years of experience providing high-quality home renovations, extensions, and custom carpentry across the Follo region.
+
+**Company Information & Entity Details:**
+- **Organization Number:** 914 617 974
+- **Headquarters:** Holterteigen 9C, 1444 Drøbak, Norway
+- **Service Areas:** Drøbak, Nesodden, Ås, Vestby, Ski, and Oppegård
+- **Working Hours:** Monday to Friday, 08:00 - 16:00
+- **Lead Time:** Approximately 6 months wait time for new projects
+- **Customer Rating:** 5.0/5.0 based on verified testimonials
+- **Consultations:** Free, no-obligation site visits and inspections (gratis befaring) are available.
+
+**Leadership Team:**
+- Marius: Managing Director (Daglig leder) | +47 97 57 98 99 | sagabyggservice@gmail.com
+- Jonas: Project Manager (Prosjektleder) | +47 93 86 15 58 | sagabyggservice.jonas@gmail.com
+
+## Main Pages
+- [Saga Byggservice Home](https://sagabyggservice.no/): The primary landing page featuring an overview of services, featured projects, and frequently asked questions regarding home renovation in Follo.
+- [About Us](https://sagabyggservice.no/om-oss): Detailed history of the company since 2004, its core values (Quality over speed, Open dialogue, No surprises), and information about the team.
+- [Contact](https://sagabyggservice.no/kontakt): Contact forms, direct contact information, and details on how to book a free site inspection.
+- [Projects Portfolio](https://sagabyggservice.no/prosjekter): A gallery of completed carpentry and woodworking projects, showcasing custom-built furniture, outdoor spaces, and major home rehabilitations.
+
+## Core Services
+- [Bathroom Renovation](https://sagabyggservice.no/tjenester/baderom): Complete bathroom renovations (Baderomsrenovering). Saga Byggservice acts as a general contractor coordinating plumbers, electricians, and tilers.
+- [Extensions and Additions](https://sagabyggservice.no/tjenester/tilbygg): Construction of house extensions, additions, and annexes (Tilbygg og påbygg) to expand existing living spaces.
+- [Outdoor Areas and Terraces](https://sagabyggservice.no/tjenester/uteområde): Design and construction of outdoor spaces, including terraces, decking, pergolas, and winter gardens (Uteområde og terrasse).
+- [Rehabilitation and Door/Window Replacement](https://sagabyggservice.no/tjenester/rehabilitering-dør-og-vindusbytte): Upgrading house facades, including professional replacement of doors and windows.
+- [Insulation and Re-insulation](https://sagabyggservice.no/tjenester/isolering-og-etterisolering): Upgrading building insulation in walls, floors, and roofs to improve energy efficiency.
+- [Paint Department](https://sagabyggservice.no/tjenester/lakkavdeling): Specialized in-house paint department offering custom color finishes and spray painting for interior doors, kitchen fronts, and furniture.
