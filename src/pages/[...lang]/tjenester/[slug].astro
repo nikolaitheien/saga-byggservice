@@ -143,3 +143,23 @@ const ogImage = await getImage({
         </Container>
     </section>
 </Layout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": service.data.title,
+    "description": service.data.description,
+    "provider": {
+        "@type": "GeneralContractor",
+        "name": "Saga Byggservice",
+        "image": "https://sagabyggservice.no/favicon.ico"
+    },
+    "areaServed": [
+        { "@type": "City", "name": "Drøbak" },
+        { "@type": "City", "name": "Nesodden" },
+        { "@type": "City", "name": "Ås" },
+        { "@type": "City", "name": "Vestby" },
+        { "@type": "City", "name": "Ski" },
+        { "@type": "City", "name": "Oppegård" }
+    ]
+})} />

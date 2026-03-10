@@ -17,7 +17,39 @@ const testimonials = await getCollection("testimonials", (entry) => {
 	const isFeaturedMatch = onlyFeatured ? entry.data.featured === true : true;
 	return isLocaleMatch && isFeaturedMatch;
 });
+
+const totalRating = testimonials.reduce(
+	(acc, t) => acc + (t.data.stars || 5),
+	0,
+);
+const averageRating = (totalRating / testimonials.length).toFixed(1);
+
+const reviewSchema = {
+	"@context": "https://schema.org",
+	"@type": "GeneralContractor",
+	"@id": "https://sagabyggservice.no",
+	name: "Saga Byggservice",
+	aggregateRating: {
+		"@type": "AggregateRating",
+		ratingValue: averageRating,
+		reviewCount: testimonials.length.toString(),
+	},
+	review: testimonials.map((t) => ({
+		"@type": "Review",
+		author: {
+			"@type": "Person",
+			name: t.data.name,
+		},
+		datePublished: t.data.date,
+		reviewBody: t.data.body,
+		reviewRating: {
+			"@type": "Rating",
+			ratingValue: (t.data.stars || 5).toString(),
+		},
+	})),
+};
 ---
+
 
 <div class="w-full overflow-hidden" data-read-more={t("testimonials.readMore")} data-read-less={t("testimonials.readLess")} id="testimonials-container">
     <ul class="flex overflow-x-auto snap-x snap-mandatory gap-6 pt-4 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
@@ -68,6 +100,8 @@ const testimonials = await getCollection("testimonials", (entry) => {
         ))}
     </ul>
 </div>
+
+<script type="application/ld+json" set:html={JSON.stringify(reviewSchema)} is:inline />
 
 <script>
     function setupReviews() {
