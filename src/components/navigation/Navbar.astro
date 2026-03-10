@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import DesktopNav from "@/components/navigation/Desktop.astro";
-import MobileDrawer from "@/components/navigation/Mobile.astro";
+import MobileNav from "@/components/navigation/Mobile.astro";
 import { getTranslations } from "@/i18n/utils";
 
 interface Props {
@@ -45,12 +45,13 @@ const navLinks = [
     id="site-header" 
     data-scrolled={isTransparentHero ? "false" : "true"}
     data-transparent-hero={isTransparentHero.toString()}
-    class="group fixed top-0 z-50 w-full transition-all duration-300 border-none bg-transparent data-[scrolled=true]:bg-background/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:shadow-lg"
+    class="group fixed top-0 z-50 w-full transition-all duration-300 border-none bg-transparent data-[scrolled=true]:bg-background/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:shadow-lg flex flex-col"
 >
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-        
+    <DesktopNav navLinks={navLinks} t={t} />
+    
+    <div class="md:hidden max-w-6xl w-full mx-auto px-6 h-20 flex items-center justify-between">
         <a 
-            href={navLinks[0].href} 
+            href={Astro.currentLocale === "en" ? "/en" : "/"} 
             aria-label={t("nav.logoAlt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >
@@ -62,22 +63,17 @@ const navLinks = [
             />
         </a>
         
-        <DesktopNav navLinks={navLinks} />
-
         <button 
             id="mobile-menu-btn" 
-            class="md:hidden p-2 -mr-2 relative z-60 text-background group-data-[scrolled=true]:text-foreground transition-colors"
+            class="p-2 -mr-2 relative z-60 text-background group-data-[scrolled=true]:text-foreground transition-colors"
             aria-label={t("nav.ariaOpen")}
         >
-            <Icon name="lucide:menu" class="size-5" />
+            <Icon name="lucide:menu" class="size-7" />
         </button>
     </div>
 </header>
 
-<MobileDrawer 
-    t={t} 
-    navLinks={navLinks} 
-/>
+<MobileNav navLinks={navLinks} t={t} />
 
 <script>
     const header = document.getElementById('site-header');
