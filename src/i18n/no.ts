@@ -51,6 +51,33 @@ export const no = {
 	"page.projects.cta.url": (service: string) => `Les mer om ${service}`,
 
 	// About us
+	"page.about-us.og.title": "Om oss | Saga Byggservice",
+	"page.about-us.og.description":
+		"Møt ditt lokale tømrerfirma i Follo. Vi brenner for ekte håndverk, yrkesstolthet og en trygg byggeprosess uten overraskelser. Les mer om hvem vi er her.",
+	"page.about-us.title": "Ditt lokale tømrerfirma",
+	"page.about-us.intro.title": "Om oss i Saga Byggservice",
+	"page.about-us.intro":
+		"Vi er ditt lokale tømrerfirma og utfører både store og små oppdrag. For oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den best mulig – faglig solid og i tett samarbeid med deg som kunde. Vi har høy yrkesstolthet og lever av vårt rykte og ettermæle i lokalmiljøet. Derfor har vi et kompromissløst fokus på åpen dialog og tett oppfølging fra første spikerslag til ferdig prosjekt. Hos oss får du ingen ubehagelige overraskelser, og du har alltid friheten til å velge mellom timepris eller et forutsigbart fastpristilbud.",
+	"page.about-us.team.title": "Fagfolkene bak navnet",
+	"page.about-us.history.title": "Vår historie",
+	"page.about-us.history.body":
+		"Saga Byggservice ble grunnlagt i 2004 med en enkel, men urokkelig visjon: å levere håndverk av ypperste kvalitet i Follo-regionen. Det som startet som et lite tømrerfirma i Drøbak, har gjennom to tiår med hardt arbeid vokst til et anerkjent byggefirma. I dag består vi av et dedikert team med fagfolk og har hundrevis av fornøyde kunder å vise til. Vi har kontinuerlig tilpasset oss kundenes behov, noe som blant annet har resultert i vår egen spesialiserte lakkavdeling. Her kan vi tilby skreddersydde fargeløsninger for alt fra innerdører og takrenner til håndkletørkere og brytere – i nøyaktig den fargen du ønsker. I tillegg har vi etablert et tett og stolt samarbeid med Haver Interiør for å sikre at estetikk og teknisk utførelse går hånd i hånd.",
+	"page.about-us.socials.title": "Bli med oss på byggeplassen!",
+	"page.about-us.socials.description":
+		"Vi elsker å vise frem hverdagen vår. Følg oss for oppdateringer, før-og-etter bilder, og et innblikk i våre prosjekter.",
+	"page.about-us.values.title": "Hvorfor velge akkurat oss?",
+	"page.about-us.values.1.title": "Kvalitet fremfor hastighet",
+	"page.about-us.values.1.body":
+		"Når du velger oss, velger du fagfolk med solid utdanning og høy kompetanse. Flere i teamet har omfattende faglig bakgrunn og videreutdanning innen bygg og rehabilitering. Vi gjør ikke alltid jobben raskest mulig, men vi gjør den best mulig. Hvert prosjekt får den tiden og oppmerksomheten det fortjener, med kun godkjente materialer og høyt detaljfokus. Resultatet er varige løsninger og arbeid du kan være trygg på i mange år.",
+	"page.about-us.values.2.title": "Åpen dialog og trygghet",
+	"page.about-us.values.2.body":
+		"Tett kommunikasjon er selve grunnlaget for et godt resultat. Du har alltid en fast kontaktperson gjennom hele prosjektet, og vet til enhver tid hva som skjer. Vi har stort fokus på oppfølging slik at du føler deg trygg og ivaretatt fra første befaring til nøkkelen overleveres.",
+	"page.about-us.values.3.title": "Ingen overraskelser",
+	"page.about-us.values.3.body":
+		"Vi tror på full åpenhet. Du velger selv om du foretrekker timepris eller fastpris. Vi gir deg et tydelig, gjennomarbeidet tilbud helt uten skjulte kostnader. Avtalene våre er ryddige, og vi arbeider systematisk med strukturert prosjektstyring for å sikre at budsjett og tidsrammer overholdes.",
+	"page.about-us.values.4.title": "Ansvar og garanti",
+	"page.about-us.values.4.body":
+		"Vi arbeider utelukkende etter gjeldende lover, forskrifter og bransjestandarder, og vi sørger for all nødvendig dokumentasjon der det kreves. Vi gir garanti på alt utført arbeid i henhold til norsk lovverk og våre leveransevilkår. Skulle det mot formodning oppstå noe i etterkant, er vi en lokal aktør som alltid tar ansvar og rydder opp.",
 
 	// Contact us
 	"page.contact-us.og.title": "Kontakt oss | Saga Byggservice",

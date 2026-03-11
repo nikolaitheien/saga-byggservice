@@ -6,7 +6,7 @@ import heroImg from "@/assets/about-us/1.avif";
 import historyImg from "@/assets/about-us/2.avif";
 import Testimonials from "@/components/sections/Testimonials.astro";
 import Container from "@/components/ui/Container.astro";
-import { getTranslations } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
 
 export function getStaticPaths() {
@@ -16,48 +16,47 @@ export function getStaticPaths() {
 	];
 }
 
-const { locale } = Astro.props;
-const t = getTranslations(locale);
+const t = useTranslation(Astro.currentLocale);
 
 const teamMembers = await getCollection("team", (entry) => {
-	if (locale === "en") return entry.id.endsWith(".en");
+	if (Astro.currentLocale === "en") return entry.id.endsWith(".en");
 	return !entry.id.endsWith(".en");
 });
 teamMembers.sort((a, b) => (a.data.order || 10) - (b.data.order || 10));
 
 const values = [
 	{
-		title: t("about.values.1.title"),
-		text: t("about.values.1.text"),
+		title: t("page.about-us.values.1.title"),
+		text: t("page.about-us.values.1.body"),
 		icon: "lucide:award",
 	},
 	{
-		title: t("about.values.2.title"),
-		text: t("about.values.2.text"),
+		title: t("page.about-us.values.2.title"),
+		text: t("page.about-us.values.2.body"),
 		icon: "lucide:messages-square",
 	},
 	{
-		title: t("about.values.3.title"),
-		text: t("about.values.3.text"),
+		title: t("page.about-us.values.3.title"),
+		text: t("page.about-us.values.3.body"),
 		icon: "lucide:shield-check",
 	},
 	{
-		title: t("about.values.4.title"),
-		text: t("about.values.4.text"),
+		title: t("page.about-us.values.4.title"),
+		text: t("page.about-us.values.4.body"),
 		icon: "lucide:hard-hat",
 	},
 ];
 ---
 
 <Layout 
-  title={`${t("about.og.title")} | Saga Byggservice`}
-  description={t("about.og.description")}
+  title={t("page.about-us.og.title")}
+  description={t("page.about-us.og.description")}
   image="/opengraph/om-oss.jpeg"
 >
   <main>
     
     {/* 1. HERO */}
-    <section class="relative h-[80vh] min-h-150 w-full flex items-center justify-center overflow-hidden">
+    <section class="relative h-[60vh] min-h-100 w-full flex items-center justify-center overflow-hidden">
       <Image 
         src={heroImg} 
         alt="Saga Byggservice" 
@@ -68,36 +67,31 @@ const values = [
 
       <div class="relative z-10 mx-auto max-w-7xl px-6 w-full mt-16">
         <div class="max-w-3xl">
-          <span class="text-primary font-bold tracking-[0.2em] uppercase text-sm mb-4 block border-l-4 border-primary pl-4">
-            {t("about.hero.subtitle")}
-          </span>
           <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white mb-6 leading-[1.1]">
-            {t("about.hero.title")}
+            {t("page.about-us.title")}
           </h1>
         </div>
       </div>
     </section>
 
-    {/* 2. INTRO */}
     <section class="w-full py-24 md:py-32 bg-background">
         <Container>
             <div class="max-w-4xl mx-auto text-center">
                 <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-8">
-                    {t("about.hero.subtitle")}
+                    {t("page.about-us.intro.title")}
                 </h2>
                 <p class="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                    {t("about.intro")}
+                    {t("page.about-us.intro")}
                 </p>
             </div>
         </Container>
     </section>
 
-    {/* 3. TEAM */}
     <section class="w-full py-24 md:py-32 bg-muted/50">
         <Container>
             <header class="mb-16 md:mb-24 text-center">
                 <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                    {t("about.team.title")}
+                    {t("page.about-us.team.title")}
                 </h2>
             </header>
             <div class="flex flex-wrap justify-center gap-12 lg:gap-16">
@@ -132,16 +126,15 @@ const values = [
         </Container>
     </section>
 
-    {/* 4. HISTORIE */}
     <section class="w-full py-24 md:py-32 bg-background">
         <Container>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
                 <div class="order-1">
                     <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-8">
-                        {t("about.history.title")}
+                        {t("page.about-us.history.title")}
                     </h2>
                     <p class="text-lg text-muted-foreground leading-relaxed">
-                        {t("about.history.text")}
+                        {t("page.about-us.history.body")}
                     </p>
                 </div>
                 <div class="order-2 relative mt-4 lg:mt-0">
@@ -162,10 +155,10 @@ const values = [
             <div class="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-16">
                 <div class="max-w-xl text-center md:text-left">
                     <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-white">
-                        {t("about.socials.title")}
+                        {t("page.about-us.socials.title")}
                     </h2>
                     <p class="text-primary-foreground/80 text-lg">
-                        {t("about.socials.text")}
+                        {t("page.about-us.socials.description")}
                     </p>
                 </div>
                 <div class="flex items-center gap-6 shrink-0">
@@ -187,7 +180,7 @@ const values = [
         <Container>
             <header class="mb-12 md:mb-24 text-center">
                 <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                    {t("about.values.title")}
+                    {t("page.about-us.values.title")}
                 </h2>
             </header>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-x-16 md:gap-y-24">

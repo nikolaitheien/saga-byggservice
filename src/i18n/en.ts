@@ -53,6 +53,33 @@ export const en: TranslationDictionary = {
 	"page.projects.cta.url": (service: string) => `Read more about ${service}`,
 
 	// About us
+	"page.about-us.og.title": "About us | Saga Byggservice",
+	"page.about-us.og.description":
+		"Meet your local carpentry experts in Follo. Dedicated to premium craftsmanship, professional pride, and a transparent building process. Discover our story here.",
+	"page.about-us.title": "Your local carpenter",
+	"page.about-us.intro.title": "About Saga Byggservice",
+	"page.about-us.intro":
+		"We are your local carpentry company, handling both large and small projects. For us, it is not about finishing the job as quickly as possible, but doing it as well as possible – professionally sound and in close collaboration with you. We take immense pride in our trade and live by our reputation in the local community. That is why we maintain an uncompromising focus on open dialogue and close follow-up from the first nail to the finished project. With us, there are no unpleasant surprises, and you always have the freedom to choose between an hourly rate or a predictable fixed-price quote.",
+	"page.about-us.team.title": "The professionals behind the name",
+	"page.about-us.history.title": "Our history",
+	"page.about-us.history.body":
+		"Saga Byggservice was founded in 2004 with a simple but unwavering vision: to deliver premium craftsmanship in the Follo region. What started as a small carpentry business in Drøbak has, over two decades of hard work, grown into a recognized construction company. Today, we consist of a dedicated team of professionals with hundreds of satisfied customers. We have continuously adapted to our customers' needs, which has led to the creation of our own specialized paint department. Here, we can offer custom color solutions for everything from interior doors and gutters to towel heaters and switches – in exactly the color you desire. In addition, we have established a close and proud partnership with Haver Interiør to ensure that aesthetics and technical execution go hand in hand.",
+	"page.about-us.socials.title": "Join us on-site!",
+	"page.about-us.socials.description":
+		"We love sharing what goes on behind the scenes. Follow us for project updates, before-and-after transformations, and a glimpse into our daily work.",
+	"page.about-us.values.title": "Why choose us?",
+	"page.about-us.values.1.title": "Quality over speed",
+	"page.about-us.values.1.body":
+		"When you choose us, you are choosing professionals with solid education and high expertise. Several members of our team have an extensive professional background and further education in construction and rehabilitation. We do not always do the job the fastest, but we do it the best. Every project gets the time and attention it deserves, using only approved materials and a high focus on details. The result is durable solutions and work you can trust for many years.",
+	"page.about-us.values.2.title": "Open dialogue and security",
+	"page.about-us.values.2.body":
+		"Close communication is the very foundation of a good result. You always have a dedicated contact person throughout the project and know exactly what is happening at all times. We focus heavily on follow-up so that you feel secure and taken care of from the first inspection until the key is handed over.",
+	"page.about-us.values.3.title": "No surprises",
+	"page.about-us.values.3.body":
+		"We believe in full transparency. You choose whether you prefer an hourly rate or a fixed price. We provide a clear, well-thought-out quote with absolutely no hidden costs. Our agreements are tidy, and we work systematically with structured project management to ensure budgets and timelines are met.",
+	"page.about-us.values.4.title": "Responsibility and warranty",
+	"page.about-us.values.4.body":
+		"We work exclusively according to current laws, regulations, and industry standards, and we provide all necessary documentation where required. We offer a warranty on all completed work in accordance with Norwegian legislation and our terms of delivery. Should anything unexpectedly occur afterwards, we are a local company that always takes responsibility and sorts it out.",
 
 	// Contact us
 	"page.contact-us.og.title": "Contact us | Saga Byggservice",
