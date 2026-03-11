@@ -40,7 +40,7 @@ export const no = {
 	"page.home.about-us.p1":
 		"Med over 20 års erfaring i bransjen er vi ditt lokale tømrerfirma. Vi utfører store og små oppdrag i Drøbak, Nesodden, Ås og Vestby. ",
 	"page.home.about-us.p2":
-		"Vi har høy yrkesstolthet og for oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den bold_text i tett dialog med deg som kunde. Velger du oss, får du fagfolk med solid kompetanse og trygg prosjektstyring.",
+		"Vi har høy yrkesstolthet og for oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den best mulig i tett dialog med deg som kunde. Velger du oss, får du fagfolk med solid kompetanse og trygg prosjektstyring.",
 	"page.home.about-us.p3":
 		"Følg gjerne med på vår arbeidshverdag og prosjekter på ",
 	"page.home.about-us.read-more": "Les mer om oss",
@@ -104,7 +104,7 @@ export const no = {
 		"Vi arbeider utelukkende etter gjeldende lover, forskrifter og bransjestandarder, og vi sørger for all nødvendig dokumentasjon der det kreves. Vi gir garanti på alt utført arbeid i henhold til norsk lovverk og våre leveransevilkår. Skulle det mot formodning oppstå noe i etterkant, er vi en lokal aktør som alltid tar ansvar og rydder opp.",
 	"page.about-us.testimonials.title": "Noen ord fra kundene våre...",
 	"page.about-us.testimonials.description":
-		"Vi kunne snakket i timevis om hva vi brenner for, men vi lar heller kundene våre ta ordet. Her er deres ærlige tilbakemeldinger på hvordan det er å jobbe med oss og resultatene vi har skapt.",
+		"Vi kunne snakket i timevis om hva vi brenner for, men vi lar heller kundene våre ta ordet. Her er deres tilbakemeldinger på hvordan det er å jobbe med oss, og resultatene vi har skapt sammen.",
 
 	// Contact us
 	"page.contact-us.og.title": "Kontakt oss | Saga Byggservice",
