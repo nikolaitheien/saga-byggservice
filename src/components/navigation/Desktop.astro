@@ -2,7 +2,7 @@
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import LanguagePicker from "@/components/ui/LanguagePicker.astro";
-import type { getTranslations, useTranslatedPath } from "@/i18n/utils";
+import { useLocalizedPath, useTranslation } from "@/i18n";
 
 interface NavLink {
 	name: string;
@@ -15,11 +15,12 @@ interface NavLink {
 
 interface Props {
 	navLinks: NavLink[];
-	t: ReturnType<typeof getTranslations>;
-	localizePath: ReturnType<typeof useTranslatedPath>;
 }
 
-const { navLinks, t, localizePath } = Astro.props;
+const { navLinks } = Astro.props;
+
+const t = useTranslation(Astro.currentLocale);
+const lp = useLocalizedPath(Astro.currentLocale);
 ---
 
 <div class="hidden md:flex flex-col w-full">
@@ -44,7 +45,7 @@ const { navLinks, t, localizePath } = Astro.props;
 
     <div class="max-w-6xl w-full mx-auto px-6 h-20 flex items-center justify-between relative">
         <a 
-            href={localizePath("/")} 
+            href={lp("/")} 
             aria-label={t("nav.logo-alt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >

@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import DesktopNav from "@/components/navigation/Desktop.astro";
 import MobileNav from "@/components/navigation/Mobile.astro";
-import { getTranslations, useTranslatedPath } from "@/i18n/utils";
+import { useLocalizedPath, useTranslation } from "@/i18n";
 
 interface Props {
 	isTransparentHero?: boolean;
@@ -12,30 +12,29 @@ interface Props {
 
 const { isTransparentHero = false } = Astro.props;
 
-const lang = Astro.currentLocale;
-const t = getTranslations(lang);
-const localizePath = useTranslatedPath(lang);
+const t = useTranslation(Astro.currentLocale);
+const lp = useLocalizedPath(Astro.currentLocale);
 
 const serviceEntries = await getCollection("services", ({ id }) =>
-	lang === "en" ? id.includes(".en") : !id.includes(".en"),
+	Astro.currentLocale === "en" ? id.includes(".en") : !id.includes(".en"),
 );
 
 const navLinks = [
-	{ name: t("nav.home"), href: localizePath("/") },
+	{ name: t("nav.home"), href: lp("/") },
 	{
 		name: t("nav.services"),
-		href: localizePath("/#tjenester"),
+		href: lp("/#tjenester"),
 		dropdown: serviceEntries.map((entry) => {
 			const baseSlug = entry.id.split("/")[0];
 			return {
 				name: entry.data.title,
-				href: localizePath(`/tjenester/${baseSlug}`),
+				href: lp(`/tjenester/${baseSlug}`),
 			};
 		}),
 	},
-	{ name: t("nav.projects"), href: localizePath("/prosjekter") },
-	{ name: t("nav.about-us"), href: localizePath("/om-oss") },
-	{ name: t("nav.contact-us"), href: localizePath("/kontakt") },
+	{ name: t("nav.projects"), href: lp("/prosjekter") },
+	{ name: t("nav.about-us"), href: lp("/om-oss") },
+	{ name: t("nav.contact-us"), href: lp("/kontakt") },
 ];
 ---
 
@@ -45,11 +44,11 @@ const navLinks = [
     data-transparent-hero={isTransparentHero.toString()}
     class="group fixed top-0 z-50 w-full transition-all duration-300 border-none bg-transparent data-[scrolled=true]:bg-background/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:shadow-lg flex flex-col"
 >
-    <DesktopNav navLinks={navLinks} t={t} localizePath={localizePath} />
+    <DesktopNav navLinks={navLinks} />
     
     <div class="md:hidden max-w-6xl w-full mx-auto px-6 h-20 flex items-center justify-between">
         <a 
-            href={localizePath("/")} 
+            href={lp("/")} 
             aria-label={t("nav.logo-alt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >
@@ -71,7 +70,7 @@ const navLinks = [
     </div>
 </header>
 
-<MobileNav navLinks={navLinks} t={t} />
+<MobileNav navLinks={navLinks} />
 
 <script>
     const header = document.getElementById('site-header');

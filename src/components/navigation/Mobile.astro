@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import LanguagePicker from "@/components/ui/LanguagePicker.astro";
-import type { getTranslations } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 
 interface NavLink {
 	name: string;
@@ -14,10 +14,11 @@ interface NavLink {
 
 interface Props {
 	navLinks: NavLink[];
-	t: ReturnType<typeof getTranslations>;
 }
 
-const { navLinks, t } = Astro.props;
+const { navLinks } = Astro.props;
+
+const t = useTranslation(Astro.currentLocale);
 ---
 
 <mobile-menu class="md:hidden block">
