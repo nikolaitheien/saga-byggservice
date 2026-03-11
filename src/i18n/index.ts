@@ -52,3 +52,30 @@ export function useLocalizedPath(locale: string | undefined) {
 		return prefix + safePath;
 	};
 }
+
+/**
+ * Function to get alternate language paths for hreflang tags.
+ * Usage: const alternates = getAlternatePaths(Astro.url.pathname);
+ */
+export function getAlternatePaths(pathname: string): {
+	no: string;
+	en: string;
+} {
+	// Strip trailing slash to keep URLs consistent (unless it's exactly "/")
+	const path =
+		pathname.endsWith("/") && pathname.length > 1
+			? pathname.slice(0, -1)
+			: pathname;
+
+	// Check if the current path is already the English route
+	const isEnglish = path === "/en" || path.startsWith("/en/");
+
+	// Calculate paths
+	const noPath = isEnglish ? path.replace(/^\/en/, "") || "/" : path;
+	const enPath = isEnglish ? path : `/en${path === "/" ? "" : path}`;
+
+	return {
+		no: noPath,
+		en: enPath,
+	};
+}

@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import Footer from "@/components/Footer.astro";
 import Navbar from "@/components/navigation/Navbar.astro";
 import Toast from "@/components/ui/Toast.astro";
+import { getAlternatePaths } from "@/i18n";
 
 interface Props {
 	title?: string;
@@ -18,8 +19,15 @@ const {
 	isTransparentHero = false,
 } = Astro.props;
 
+// Core URLs
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(image, Astro.url.origin);
+
+// Alternative language URLs for hreflang
+const alternates = getAlternatePaths(Astro.url.pathname);
+const urlNo = new URL(alternates.no, Astro.site);
+const urlEn = new URL(alternates.en, Astro.site);
+
 const lang = Astro.currentLocale || "no";
 ---
 
@@ -32,7 +40,14 @@ const lang = Astro.currentLocale || "no";
         <title>{title}</title>
         <meta name="title" content={title} />
         <meta name="description" content={description} />
+        <meta name="generator" content={Astro.generator} />
+
+        <link rel="sitemap" href="/sitemap-index.xml" />
         <link rel="canonical" href={canonicalURL} />
+
+        <link rel="alternate" hreflang="no" href={urlNo} />
+        <link rel="alternate" hreflang="en" href={urlEn} />
+        <link rel="alternate" hreflang="x-default" href={urlNo} />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonicalURL} />
