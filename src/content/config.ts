@@ -70,8 +70,8 @@ export const collections = {
 		type: "data",
 		schema: z.object({
 			hasWaitlist: z.boolean().default(true),
-			waitTime_no: z.string().optional(),
-			waitTime_en: z.string().optional(),
+			waitTime_no: z.string(),
+			waitTime_en: z.string(),
 		}),
 	}),
 };

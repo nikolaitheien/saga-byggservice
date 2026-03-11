@@ -48,8 +48,8 @@ const ogImage = await getImage({
 ---
 
 <Layout 
-    title={`${service.data.title} | Saga Byggservice`} 
-    description={service.data.description}
+    title={t("page.services.og.title", service.data.title)}
+    description={t("page.services.og.description", service.data.description)}
     image={ogImage.src}
 >
     <div class="relative h-[60vh] min-h-100 w-full flex items-center justify-center">
