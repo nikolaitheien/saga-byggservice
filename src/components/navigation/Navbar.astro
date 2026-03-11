@@ -34,8 +34,8 @@ const navLinks = [
 		}),
 	},
 	{ name: t("nav.projects"), href: localizePath("/prosjekter") },
-	{ name: t("nav.about"), href: localizePath("/om-oss") },
-	{ name: t("nav.contact"), href: localizePath("/kontakt") },
+	{ name: t("nav.about-us"), href: localizePath("/om-oss") },
+	{ name: t("nav.contact-us"), href: localizePath("/kontakt") },
 ];
 ---
 
@@ -45,12 +45,12 @@ const navLinks = [
     data-transparent-hero={isTransparentHero.toString()}
     class="group fixed top-0 z-50 w-full transition-all duration-300 border-none bg-transparent data-[scrolled=true]:bg-background/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:shadow-lg flex flex-col"
 >
-    <DesktopNav navLinks={navLinks} t={t} />
+    <DesktopNav navLinks={navLinks} t={t} localizePath={localizePath} />
     
     <div class="md:hidden max-w-6xl w-full mx-auto px-6 h-20 flex items-center justify-between">
         <a 
             href={localizePath("/")} 
-            aria-label={t("nav.logoAlt")} 
+            aria-label={t("nav.logo-alt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >
             <img 
@@ -64,7 +64,7 @@ const navLinks = [
         <button 
             id="mobile-menu-btn" 
             class="p-2 -mr-2 relative z-60 text-background group-data-[scrolled=true]:text-foreground transition-colors"
-            aria-label={t("nav.ariaOpen")}
+            aria-label={t("nav.mobile.menu.open")}
         >
             <Icon name="lucide:menu" class="size-7" />
         </button>

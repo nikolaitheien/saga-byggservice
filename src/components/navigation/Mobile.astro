@@ -13,11 +13,11 @@ interface NavLink {
 }
 
 interface Props {
-	t: ReturnType<typeof getTranslations>;
 	navLinks: NavLink[];
+	t: ReturnType<typeof getTranslations>;
 }
 
-const { t, navLinks } = Astro.props;
+const { navLinks, t } = Astro.props;
 ---
 
 <mobile-menu class="md:hidden block">
@@ -26,8 +26,8 @@ const { t, navLinks } = Astro.props;
     <div id="mobile-menu-drawer" class="fixed inset-y-0 right-0 z-70 w-[85vw] max-w-sm bg-background shadow-2xl transition-transform duration-300 translate-x-full flex flex-col" aria-modal="true" role="dialog" aria-label="Mobilmeny">
         
         <div class="flex items-center justify-between p-6 border-b border-border/40">
-            <span class="font-semibold tracking-wide text-lg text-foreground">Meny</span>
-            <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors bg-muted/50 rounded-full" aria-label={t("nav.ariaClose")}>
+            <span class="font-semibold tracking-wide text-lg text-foreground">{t("nav.mobile.menu")}</span>
+            <button id="mobile-menu-close" class="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors bg-muted/50 rounded-full" aria-label={t("nav.mobile.menu.close")}>
                 <Icon name="lucide:x" class="size-5" />
             </button>
         </div>
@@ -77,13 +77,13 @@ const { t, navLinks } = Astro.props;
                     <div class="bg-background p-2.5 rounded-full shadow-sm border border-border/50">
                         <Icon name="lucide:phone" class="size-4 text-primary" />
                     </div>
-                    <span class="text-base font-medium">+47 123 45 678</span>
+                    <span class="text-base font-medium">+47 938 61 558</span>
                 </a>
                 <a href="mailto:post@sagabyggservice.no" class="flex items-center gap-4 text-foreground/80 hover:text-primary transition-colors">
                     <div class="bg-background p-2.5 rounded-full shadow-sm border border-border/50">
                         <Icon name="lucide:mail" class="size-4 text-primary" />
                     </div>
-                    <span class="text-base font-medium">post@sagabyggservice.no</span>
+                    <span class="text-base font-medium">sagabyggservice@gmail.com</span>
                 </a>
             </div>
             

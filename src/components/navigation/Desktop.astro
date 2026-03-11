@@ -2,7 +2,7 @@
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
 import LanguagePicker from "@/components/ui/LanguagePicker.astro";
-import type { getTranslations } from "@/i18n/utils";
+import type { getTranslations, useTranslatedPath } from "@/i18n/utils";
 
 interface NavLink {
 	name: string;
@@ -16,9 +16,10 @@ interface NavLink {
 interface Props {
 	navLinks: NavLink[];
 	t: ReturnType<typeof getTranslations>;
+	localizePath: ReturnType<typeof useTranslatedPath>;
 }
 
-const { navLinks, t } = Astro.props;
+const { navLinks, t, localizePath } = Astro.props;
 ---
 
 <div class="hidden md:flex flex-col w-full">
@@ -27,7 +28,7 @@ const { navLinks, t } = Astro.props;
             <div class="flex items-center gap-6">
                 <a href="tel:+4712345678" class="flex items-center gap-2 hover:text-white transition-colors">
                     <Icon name="lucide:phone" class="size-3.5" />
-                    <span>+47 93 86 15 58</span>
+                    <span>+47 938 61 558</span>
                 </a>
                 <a href="mailto:post@sagabyggservice.no" class="flex items-center gap-2 hover:text-white transition-colors">
                     <Icon name="lucide:mail" class="size-3.5" />
@@ -36,15 +37,15 @@ const { navLinks, t } = Astro.props;
             </div>
             <div class="flex items-center gap-2">
                 <Icon name="lucide:map-pin" class="size-3.5" />
-                <span>Follo og omegn</span>
+                <span>{t("nav.dekstop.top-bar.locations")}</span>
             </div>
         </div>
     </div>
 
     <div class="max-w-6xl w-full mx-auto px-6 h-20 flex items-center justify-between relative">
         <a 
-            href={navLinks[0].href} 
-            aria-label={t("nav.logoAlt")} 
+            href={localizePath("/")} 
+            aria-label={t("nav.logo-alt")} 
             class="flex items-center transition-opacity hover:opacity-90 rounded-md relative z-60"
         >
             <img 
