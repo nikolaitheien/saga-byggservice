@@ -1,20 +1,30 @@
 ---
 import { Icon } from "astro-icon/components";
-import { useLocalizedPath, useTranslation } from "@/i18n";
+import { ui } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
 
-// 1. Detect the language based on the broken URL
-const pathname = Astro.url.pathname;
-const locale = pathname.startsWith("/en/") ? "en" : "no";
+const no = ui.no;
+const en = ui.en;
 
-// 2. Initialize your beautiful new hooks!
-const t = useTranslation(locale);
-const lp = useLocalizedPath(locale);
+const i18n404 = {
+	no: {
+		heading: no["page.404.heading"],
+		body: no["page.404.body"],
+		back: no["page.404.go-back"],
+		description: no["page.404.description"],
+	},
+	en: {
+		heading: en["page.404.heading"],
+		body: en["page.404.body"],
+		back: en["page.404.go-back"],
+		description: en["page.404.description"],
+	},
+};
 ---
 
 <Layout 
     title="404 | Saga Byggservice" 
-    description={t("page.404.description")}
+    description={i18n404.no.description}
 >
     <main class="flex flex-col items-center justify-center min-h-[70vh] py-24 px-4 sm:px-6 lg:px-8 text-center">
         <div class="space-y-8 max-w-2xl mx-auto flex flex-col items-center">
@@ -24,18 +34,27 @@ const lp = useLocalizedPath(locale);
             </div>
             
             <div class="space-y-4">
-                <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-                    {t("page.404.heading")}
+                <h1 id="error-heading" class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+                    {i18n404.no.heading}
                 </h1>
-                <p class="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
-                    {t("page.404.body")}
+                <p id="error-body" class="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
+                    {i18n404.no.body}
                 </p>
             </div>
 
-            <a href={lp("/")} class="text-lg text-muted-foreground hover:text-primary/80 underline underline-offset-4 transition-colors">
-                {t("page.404.go-back")}
+            <a id="error-back-btn" href="/" class="text-lg text-muted-foreground hover:text-primary/80 underline underline-offset-4 transition-colors">
+                {i18n404.no.back}
             </a>
-            
         </div>
     </main>
 </Layout>
+
+<script is:inline define:vars={{ i18n404 }}>
+    if (window.location.pathname.startsWith('/en/')) {        
+        document.getElementById('error-heading').textContent = i18n404.en.heading;
+        document.getElementById('error-body').textContent = i18n404.en.body;
+        document.getElementById('error-back-btn').textContent = i18n404.en.back;
+        document.getElementById('error-back-btn').href = "/en/";
+        document.title = "404 | Saga Byggservice";
+    }
+</script>
