@@ -98,6 +98,33 @@ export const no = {
 	"page.contact-us.faq.title":
 		"Fortsatt usikker? Her er noen vanlige spørsmål...",
 
+	// Privacy Policy
+	"page.privacy-policy.og.title": "Personvernerklæring | Saga Byggservice",
+	"page.privacy-policy.og.description":
+		"Les mer om hvordan vi samler inn, lagrer, og behandler dataene dine.",
+	"page.privacy-policy.title": "Personvernerklæring",
+	"page.privacy-policy.last-updated": "Sist oppdatert:",
+	"page.privacy-policy.date": "Mars 2026",
+	"page.privacy-policy.s1.title": "1. Behandlingsansvarlig",
+	"page.privacy-policy.s1.body":
+		"Saga Byggservice (Org.nr: 914 617 974) er behandlingsansvarlig for personopplysningene som samles inn på denne nettsiden.",
+	"page.privacy-policy.s2.title": "2. Hvilke opplysninger vi samler inn",
+	"page.privacy-policy.s2.body":
+		"Når du bruker vårt kontaktskjema, samler vi inn:",
+	"page.privacy-policy.s2.list.1": "Navn",
+	"page.privacy-policy.s2.list.2": "Telefonnummer",
+	"page.privacy-policy.s2.list.3": "E-postadresse",
+	"page.privacy-policy.s2.list.4": "Informasjon om prosjektet ditt",
+	"page.privacy-policy.s3.title": "3. Formålet med innsamlingen",
+	"page.privacy-policy.s3.body":
+		"Opplysningene brukes utelukkende for å kunne besvare din henvendelse, ta kontakt for en uforpliktende prat, og eventuelt avtale en befaring. Opplysningene sendes direkte til vår bedriftse-post.",
+	"page.privacy-policy.s4.title": "4. Lokal lagring i nettleseren",
+	"page.privacy-policy.s4.body":
+		"For å gi deg en bedre brukeropplevelse, lagrer vi et utkast av kontaktskjemaet lokalt i din nettleser i opptil 1 time. Dette forhindrer at du mister informasjonen du har skrevet inn dersom du ved et uhell lukker fanen. Denne informasjonen sendes ikke til våre servere før du aktivt trykker på send-knappen.",
+	"page.privacy-policy.s5.title": "5. Dine rettigheter",
+	"page.privacy-policy.s5.body":
+		"Du har rett til å kreve innsyn, retting eller sletting av personopplysningene vi behandler om deg. Ta kontakt med oss på sagabyggservice@gmail.com for å benytte deg av dine rettigheter.",
+
 	// 404
 	"page.404.description": "Beklager, vi fant ikke siden du lette etter.",
 	"page.404.heading": "Har vi navigert til feil byggeplass?",

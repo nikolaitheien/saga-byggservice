@@ -100,6 +100,32 @@ export const en: TranslationDictionary = {
 	"page.contact-us.faq.title":
 		"Fortsatt usikker? Her er noen vanlige spørsmål...",
 
+	// Privacy Policy
+	"page.privacy-policy.og.title": "Privacy policy | Saga Byggservice",
+	"page.privacy-policy.og.description":
+		"Read more about how we collect, store, and use your data.",
+	"page.privacy-policy.title": "Privacy Policy",
+	"page.privacy-policy.last-updated": "Last updated:",
+	"page.privacy-policy.date": "March 2026",
+	"page.privacy-policy.s1.title": "1. Data Controller",
+	"page.privacy-policy.s1.body":
+		"Saga Byggservice (Org.no: 914 617 974) is the data controller for the personal information collected on this website.",
+	"page.privacy-policy.s2.title": "2. What information we collect",
+	"page.privacy-policy.s2.body": "When you use our contact form, we collect:",
+	"page.privacy-policy.s2.list.1": "Name",
+	"page.privacy-policy.s2.list.2": "Phone number",
+	"page.privacy-policy.s2.list.3": "Email address",
+	"page.privacy-policy.s2.list.4": "Information about your project",
+	"page.privacy-policy.s3.title": "3. Purpose of collection",
+	"page.privacy-policy.s3.body":
+		"The information is used exclusively to respond to your inquiry, contact you for a chat, and potentially arrange an on-site consultation. The information is sent directly to our company email.",
+	"page.privacy-policy.s4.title": "4. Local storage in the browser",
+	"page.privacy-policy.s4.body":
+		"To provide a better user experience, we save a draft of the contact form locally in your browser for up to 1 hour. This prevents you from losing the information you have entered if you accidentally close the tab. This information is not sent to our servers until you actively press the send button.",
+	"page.privacy-policy.s5.title": "5. Your rights",
+	"page.privacy-policy.s5.body":
+		"You have the right to request access, correction, or deletion of the personal data we process about you. Contact us at sagabyggservice@gmail.com to exercise your rights.",
+
 	// 404
 	"page.404.description":
 		"Sorry, we couldn't find the page you're looking for.",

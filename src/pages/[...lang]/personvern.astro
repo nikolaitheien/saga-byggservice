@@ -10,40 +10,38 @@ export function getStaticPaths() {
 	];
 }
 
-const { locale } = Astro.props;
-const t = getTranslations(locale);
+const t = getTranslations(Astro.currentLocale);
 
-const isNo = locale === "no";
-const title = isNo ? "Personvernerklæring" : "Privacy Policy";
+const title = t("page.privacy-policy.title");
 ---
 
-<Layout title={`${title} | Saga Byggservice`} description={title}>
+<Layout title={t("page.privacy-policy.og.title")} description={t("page.privacy-policy.og.description")}>
     <main class="py-24 md:py-32 bg-background">
         <Container>
             <div class="max-w-3xl mx-auto prose prose-neutral">
                 <h1>{title}</h1>
-                <p><strong>{isNo ? "Sist oppdatert:" : "Last updated:"}</strong> Mars 2026</p>
+                <p><strong>{t("page.privacy-policy.last-updated")}</strong> {t("page.privacy-policy.date")}</p>
 
-                <h2>{isNo ? "1. Behandlingsansvarlig" : "1. Data Controller"}</h2>
-                <p>{isNo ? "Saga Byggservice (Org.nr: 914 617 974) er behandlingsansvarlig for personopplysningene som samles inn på denne nettsiden." : "Saga Byggservice (Org.no: 914 617 974) is the data controller for the personal information collected on this website."}</p>
+                <h2>{t("page.privacy-policy.s1.title")}</h2>
+                <p>{t("page.privacy-policy.s1.body")}</p>
 
-                <h2>{isNo ? "2. Hvilke opplysninger vi samler inn" : "2. What information we collect"}</h2>
-                <p>{isNo ? "Når du bruker vårt kontaktskjema, samler vi inn:" : "When you use our contact form, we collect:"}</p>
+                <h2>{t("page.privacy-policy.s2.title")}</h2>
+                <p>{t("page.privacy-policy.s2.body")}</p>
                 <ul>
-                    <li>{isNo ? "Navn" : "Name"}</li>
-                    <li>{isNo ? "Telefonnummer" : "Phone number"}</li>
-                    <li>{isNo ? "E-postadresse" : "Email address"}</li>
-                    <li>{isNo ? "Informasjon om prosjektet ditt" : "Information about your project"}</li>
+                    <li>{t("page.privacy-policy.s2.list.1")}</li>
+                    <li>{t("page.privacy-policy.s2.list.2")}</li>
+                    <li>{t("page.privacy-policy.s2.list.3")}</li>
+                    <li>{t("page.privacy-policy.s2.list.4")}</li>
                 </ul>
 
-                <h2>{isNo ? "3. Formålet med innsamlingen" : "3. Purpose of collection"}</h2>
-                <p>{isNo ? "Opplysningene brukes utelukkende for å kunne besvare din henvendelse, ta kontakt for en uforpliktende prat, og eventuelt avtale en befaring. Opplysningene sendes direkte til vår bedriftse-post." : "The information is used exclusively to respond to your inquiry, contact you for a chat, and potentially arrange an inspection. The information is sent directly to our company email."}</p>
+                <h2>{t("page.privacy-policy.s3.title")}</h2>
+                <p>{t("page.privacy-policy.s3.body")}</p>
 
-                <h2>{isNo ? "4. Lokal lagring i nettleseren" : "4. Local storage in the browser"}</h2>
-                <p>{isNo ? "For å gi deg en bedre brukeropplevelse, lagrer vi et utkast av kontaktskjemaet lokalt i din nettleser i opptil 1 time. Dette forhindrer at du mister informasjonen du har skrevet inn dersom du ved et uhell lukker fanen. Denne informasjonen sendes ikke til våre servere før du aktivt trykker på send-knappen." : "To provide a better user experience, we save a draft of the contact form locally in your browser for up to 1 hour. This prevents you from losing the information you have entered if you accidentally close the tab. This information is not sent to our servers until you actively press the send button."}</p>
+                <h2>{t("page.privacy-policy.s4.title")}</h2>
+                <p>{t("page.privacy-policy.s4.body")}</p>
 
-                <h2>{isNo ? "5. Dine rettigheter" : "5. Your rights"}</h2>
-                <p>{isNo ? "Du har rett til å kreve innsyn, retting eller sletting av personopplysningene vi behandler om deg. Ta kontakt med oss på sagabyggservice@gmail.com for å benytte deg av dine rettigheter." : "You have the right to request access, correction, or deletion of the personal data we process about you. Contact us at sagabyggservice@gmail.com to exercise your rights."}</p>
+                <h2>{t("page.privacy-policy.s5.title")}</h2>
+                <p>{t("page.privacy-policy.s5.body")}</p>
             </div>
         </Container>
     </main>
