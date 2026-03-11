@@ -42,6 +42,12 @@ export function useLocalizedPath(locale: string | undefined) {
 	return function lp(path: string): string {
 		const prefix = safeLocale === "en" ? "/en" : "";
 		const safePath = path.startsWith("/") ? path : `/${path}`;
+
+		// Strip trailing slash on hash link (e.g. /en/#tjenester -> /en#tjenester)
+		if (prefix === "/en" && safePath.startsWith("/#")) {
+			return `/en${safePath.substring(1)}`;
+		}
+
 		if (safePath === "/" && prefix === "/en") return "/en";
 		return prefix + safePath;
 	};
