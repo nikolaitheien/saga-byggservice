@@ -29,6 +29,24 @@ export const en: TranslationDictionary = {
 	// Pages
 	// -------------------
 
+	// Home
+
+	// Services
+	"page.services.cta.title": "Ready to start your project?",
+	"page.services.cta.description":
+		"Feel free to get in touch for a friendly, no-obligation chat about your project. If you'd like to take things further, we're happy to provide a free on-site consultation.",
+	"page.services.cta.button": "Get in touch today",
+
+	// Projects
+	"page.projects.title": "Projects",
+	"page.projects.description":
+		"Take a look at our some of our completed projects. We take pride in delivering tailored, high-quality results, whether we're building custom furniture, renovating your home, or creating a perfect outdoor area.",
+	"page.projects.cta.url": (service: string) => `Read more about ${service}`,
+
+	// About us
+
+	// Contact us
+
 	// 404
 	"page.404.description":
 		"Sorry, we couldn't find the page you're looking for.",

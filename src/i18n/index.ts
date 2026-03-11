@@ -12,18 +12,6 @@ const legacyNo = {
 	// Toast
 	"toast.success": "Vellykket!",
 
-	// Page: Services
-	"services.cta.title": "Klar for å starte ditt prosjekt?",
-	"services.cta.description":
-		"Ta kontakt for en uforpliktende prat og en gratis befaring.",
-	"services.cta.button": "Kontakt oss i dag",
-
-	// Page: Projects
-	"projects.title": "Våre Prosjekter",
-	"projects.description":
-		"Se vårt utførte snekker- og tømrerarbeid. Vi leverer skreddersydde løsninger av høy kvalitet - fra plassbygde møbler og interiør til større rehabiliteringsprosjekter og utemiljø.",
-	"projects.ctaUrl": "Les mer om tjenesten",
-
 	// Page: About us
 	"about.hero.title": "Håndverk av ypperste kvalitet",
 	"about.hero.subtitle": "Saga Byggservice",
@@ -178,12 +166,6 @@ const legacyEn = {
 	"services.cta.description":
 		"Get in touch for a no-obligation chat and a free inspection.",
 	"services.cta.button": "Contact us today",
-
-	// Page: Projects
-	"projects.title": "Our Projects",
-	"projects.description":
-		"View our completed carpentry and woodworking projects. We deliver high-quality custom solutions - from built-in furniture and interiors to major renovation projects and outdoor spaces.",
-	"projects.ctaUrl": "Read more about the service",
 
 	// Page: About
 	"about.hero.title": "Craftsmanship of the highest quality",

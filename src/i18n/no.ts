@@ -27,6 +27,24 @@ export const no = {
 	// Pages
 	// -------------------
 
+	// Home
+
+	// Services
+	"page.services.cta.title": "Klar for å starte prosjektet ditt?",
+	"page.services.cta.description":
+		"Det er bare å ta kontakt for en uforpliktende prat. Vi kommer gjerne på en gratis befaring dersom du ønsker et pristilbud på ditt prosjekt.",
+	"page.services.cta.button": "Ta kontakt i dag",
+
+	// Projects
+	"page.projects.title": "Prosjekter",
+	"page.projects.description":
+		"Se et utvalg av våre tidligere prosjekter. Vi legger vår yrkesstolthet i å levere skreddersydde løsninger av høy kvalitet, enten vi bygger plassbygde møbler, renoverer boligen din eller skaper den perfekte uteplassen.",
+	"page.projects.cta.url": (service: string) => `Les mer om ${service}`,
+
+	// About us
+
+	// Contact us
+
 	// 404
 	"page.404.description": "Beklager, vi fant ikke siden du lette etter.",
 	"page.404.heading": "Har vi navigert til feil byggeplass?",
