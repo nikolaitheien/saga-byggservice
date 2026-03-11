@@ -26,7 +26,7 @@ const rawProjects = await getCollection("projects", ({ id }) =>
 
 const projects = rawProjects.map((project) => {
 	const serviceEntry = rawServices.find(
-		(s) => s.slug === project.data.relatedService?.id,
+		(s) => s.slug.split("/")[0] === project.data.relatedService?.id,
 	);
 	return {
 		...project,
