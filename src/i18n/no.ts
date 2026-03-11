@@ -22,6 +22,17 @@ export const no = {
 		`© ${year} Saga Byggservice. Alle rettigheter forbeholdt.`,
 	"footer.privacy-policy": "Personvernserklæring",
 	"footer.org-nr": "Org.no: 914 617 974",
+
+	// -------------------
+	// Pages
+	// -------------------
+
+	// 404
+	"page.404.description": "Beklager, vi fant ikke siden du lette etter.",
+	"page.404.heading": "Har vi navigert til feil byggeplass?",
+	"page.404.body":
+		"Akkurat som i byggebransjen, kan man noen ganger havne på feil adresse. Siden du leter etter er enten revet, under ombygging, eller så har vi tegnet feil på arbeidstegningene.",
+	"page.404.go-back": "Bli med tilbake til trygg grunn",
 } as const;
 
 export type TranslationDictionary = {

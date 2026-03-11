@@ -24,4 +24,16 @@ export const en: TranslationDictionary = {
 		`© ${year} Saga Byggservice. All rights reserved.`,
 	"footer.privacy-policy": "Privacy policy",
 	"footer.org-nr": "Org.nr: 914 617 974",
+
+	// -------------------
+	// Pages
+	// -------------------
+
+	// 404
+	"page.404.description":
+		"Sorry, we couldn't find the page you're looking for.",
+	"page.404.heading": "Did we navigate to the wrong construction site?",
+	"page.404.body":
+		"Just like in construction, you can sometimes end up at the wrong address. The page you're looking for has either been torn down, is under reconstruction, or we drew the blueprints wrong.",
+	"page.404.go-back": "Return to safe ground",
 } as const;
