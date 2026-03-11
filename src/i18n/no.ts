@@ -10,6 +10,22 @@ export const no = {
 	"nav.mobile.menu.open": "Åpne meny",
 	"nav.mobile.menu.close": "Lukk meny",
 	"nav.logo-alt": "Hjem - Saga Byggservice logo",
+
+	// Footer
+	"footer.description":
+		"Saga Byggservice leverer håndverk av høy kvalitet i Follo-regionen. Med over 20 års erfaring hjelper vi deg med alt fra oppussing til totalrenovering. Ta gjerne kontakt for en gratis befaring.",
+	"footer.areas-covered": "Områder vi dekker",
+	"footer.contact-us": "Kontakt oss",
+	"footer.opening-hours": "Man - Fre: 08:00 - 16:00",
+	"footer.navigation": "Navigasjon",
+	"footer.copyright": (year: number) =>
+		`© ${year} Saga Byggservice. Alle rettigheter forbeholdt.`,
+	"footer.privacy-policy": "Personvernserklæring",
+	"footer.org-nr": "Org.no: 914 617 974",
 } as const;
 
-export type TranslationDictionary = Record<keyof typeof no, string>;
+export type TranslationDictionary = {
+	[K in keyof typeof no]: (typeof no)[K] extends string
+		? string
+		: (typeof no)[K];
+};

@@ -9,16 +9,6 @@ export const languages = {
 export const defaultLang = "no";
 
 const legacyNo = {
-	// Footer
-	"footer.description":
-		"Saga Byggservice leverer håndverk av høy kvalitet i Follo-regionen. Med over 20 års erfaring hjelper vi deg med alt fra oppussing til totalrenovering. Ta gjerne kontakt for en gratis befaring.",
-	"footer.areas": "Områder vi dekker",
-	"footer.contactTitle": "Kontakt oss",
-	"footer.hours": "Man - Fre: 08:00 - 16:00",
-	"footer.navTitle": "Navigasjon",
-	"footer.rights": "Alle rettigheter forbeholdt.",
-	"footer.orgnr": "Org.nr:",
-
 	// Toast
 	"toast.success": "Vellykket!",
 
@@ -187,16 +177,6 @@ const legacyNo = {
 };
 
 const legacyEn = {
-	// Footer
-	"footer.description":
-		"Saga Byggservice delivers high-quality craftsmanship in the Follo region. With over 20 years of experience, we help you with everything from light renovations to complete rebuilds. Contact us for a free inspection.",
-	"footer.areas": "Areas we cover",
-	"footer.contactTitle": "Contact us",
-	"footer.hours": "Mon - Fri: 08:00 - 16:00",
-	"footer.navTitle": "Navigation",
-	"footer.rights": "All rights reserved.",
-	"footer.orgnr": "Org.no:",
-
 	// Toast
 	"toast.success": "Success!",
 
@@ -373,21 +353,23 @@ export const ui = { no, en } as const;
  * Usage: const t = useTranslation(Astro.currentLocale);
  */
 export function useTranslation(locale: string | undefined) {
-	const safeLocale = locale === "en" ? "en" : "no";
+	const activeLocale = locale === "en" ? "en" : "no";
 
 	return function t<K extends keyof typeof no>(
 		key: K,
 		...args: (typeof no)[K] extends (...args: infer P) => unknown
 			? P
 			: [variables?: Record<string, string>]
-	) {
-		const translation = ui[safeLocale][key] || ui["no"][key];
+	): string {
+		const dictionary = ui[activeLocale] as Record<string, unknown>;
+		const fallback = ui.no as Record<string, unknown>;
+
+		const translation = dictionary[key as string] || fallback[key as string];
 
 		if (typeof translation === "function") {
 			return (translation as (...a: unknown[]) => string)(...args);
 		}
 
-		// Migration bridge for legacy regex variables
 		const legacyVariables = args[0] as Record<string, string> | undefined;
 		if (typeof translation === "string" && legacyVariables) {
 			let text = translation;
@@ -397,7 +379,7 @@ export function useTranslation(locale: string | undefined) {
 			return text;
 		}
 
-		return translation as string;
+		return String(translation);
 	};
 }
 

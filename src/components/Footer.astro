@@ -1,21 +1,18 @@
 ---
 import { Icon } from "astro-icon/components";
 import logo from "@/assets/logo.svg";
-import { getTranslations, useTranslatedPath } from "@/i18n/utils";
+import { useLocalizedPath, useTranslation } from "@/i18n";
 
-const lang = Astro.currentLocale;
-const t = getTranslations(lang);
-const localizePath = useTranslatedPath(lang);
+const t = useTranslation(Astro.currentLocale);
+const lp = useLocalizedPath(Astro.currentLocale);
 
 const navLinks = [
-	{ name: t("nav.home"), href: localizePath("/") },
-	{ name: t("nav.services"), href: localizePath("/#tjenester") },
-	{ name: t("nav.projects"), href: localizePath("/prosjekter") },
-	{ name: t("nav.about"), href: localizePath("/om-oss") },
-	{ name: t("nav.contact"), href: localizePath("/kontakt") },
+	{ name: t("nav.home"), href: lp("/") },
+	{ name: t("nav.services"), href: lp("/#tjenester") },
+	{ name: t("nav.projects"), href: lp("/prosjekter") },
+	{ name: t("nav.about-us"), href: lp("/om-oss") },
+	{ name: t("nav.contact-us"), href: lp("/kontakt") },
 ];
-
-const currentYear = new Date().getFullYear();
 
 const linkClasses = `
   hover:text-foreground hover:underline transition-colors 
@@ -28,8 +25,8 @@ const linkClasses = `
         <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
             
             <div class="flex flex-col gap-4 md:col-span-6">
-                <a href={localizePath("/")} class="inline-block rounded-md w-fit">
-                    <img src={logo.src} alt="Saga Byggservice Logo" class="h-10 w-auto brightness-0 dark:invert" fetchpriority="high" />
+                <a href={lp("/")} class="inline-block rounded-md w-fit">
+                    <img src={logo.src} alt={t("nav.logo-alt")} class="h-10 w-auto brightness-0 dark:invert" fetchpriority="high" />
                 </a>
                 <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
                     {t("footer.description")}
@@ -37,7 +34,7 @@ const linkClasses = `
                 
                 <div class="flex flex-col gap-3">
                     <p class="text-sm leading-relaxed max-w-md text-footer-foreground/75">
-                        {t("footer.areas")}:
+                        {t("footer.areas-covered")}:
                     </p>
                     <div class="flex flex-wrap gap-2">
                         {["Drøbak", "Nesodden", "Ås", "Vestby", "Follo"].map((area) => (
@@ -50,12 +47,12 @@ const linkClasses = `
             </div>
 
             <div class="md:col-span-4">
-                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">{t("footer.contactTitle")}</h2>
+                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">{t("footer.contact-us")}</h2>
                 <address class="not-italic text-footer-foreground/75">
                     <ul class="space-y-4 text-sm">
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:phone" class="size-5" />
-                            <a href="tel:+4793861558" class="hover:text-foreground transition-colors">+47 93 86 15 58</a>
+                            <a href="tel:+4793861558" class="hover:text-foreground transition-colors">+47 938 61 558</a>
                         </li>
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:mail" class="size-5" />
@@ -69,14 +66,14 @@ const linkClasses = `
                         </li>
                         <li class="flex items-center gap-3">
                             <Icon name="lucide:clock" class="size-5" />
-                            <span>{t("footer.hours")}</span>
+                            <span>{t("footer.opening-hours")}</span>
                         </li>
                     </ul>
                 </address>
             </div>
 
             <div class="md:col-span-2">
-                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">{t("footer.navTitle")}</h2>
+                <h2 class="font-semibold mb-4 text-base uppercase tracking-wider">{t("footer.navigation")}</h2>
                 <nav aria-label="Footer navigasjon">
                     <ul class="space-y-3 text-sm text-footer-foreground/75">
                         {navLinks.map((link) => (
@@ -88,11 +85,15 @@ const linkClasses = `
         </div>
         
         <div class="mt-12 pt-8 border-t border-footer-foreground/50 text-footer-foreground/50 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 text-xs font-medium uppercase tracking-tight text-center items-center">
-            <p class="md:text-left md:justify-self-start">&copy; {currentYear} Saga Byggservice. {t("footer.rights")}</p>
-            <a href={localizePath("/personvern")} class="md:justify-self-center hover:text-foreground transition-colors underline-offset-4 hover:underline">
-                {Astro.currentLocale === "en" ? "Privacy Policy" : "Personvernerklæring"}
+            <p class="md:text-left md:justify-self-start">
+                {t("footer.copyright", new Date().getFullYear())}
+            </p>
+            <a href={lp("/personvern")} class="md:justify-self-center hover:text-foreground transition-colors underline-offset-4 hover:underline">
+                {t("footer.privacy-policy")}
             </a>
-            <span class="md:text-right md:justify-self-end">{t("footer.orgnr")} 914 617 974</span>
+            <span class="md:text-right md:justify-self-end">
+                {t("footer.org-nr")}
+            </span>
         </div>
     </div>
 </footer>
