@@ -2,14 +2,13 @@
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import { getTranslations, useTranslatedPath } from "@/i18n/utils";
+import { useLocalizedPath, useTranslation } from "@/i18n";
 
-const lang = Astro.currentLocale;
-const t = getTranslations(lang);
-const localizePath = useTranslatedPath(lang);
+const t = useTranslation(Astro.currentLocale);
+const lp = useLocalizedPath(Astro.currentLocale);
 
 const services = await getCollection("services", ({ id }) =>
-	lang === "en" ? id.endsWith(".en.md") : !id.endsWith(".en.md"),
+	Astro.currentLocale === "en" ? id.endsWith(".en.md") : !id.endsWith(".en.md"),
 );
 ---
 
@@ -40,13 +39,13 @@ const services = await getCollection("services", ({ id }) =>
                     </p>
                     
                     <div class="mt-auto flex items-center text-muted-foreground font-medium group-hover:text-foreground transition-colors">
-                        {t("section.services.readMore")}
+                        {t("page.home.services.read-more")}
                         <Icon name="lucide:arrow-right" class="ml-2 size-4 transition-transform group-hover:translate-x-1" />
                     </div>
                 </div>
                 
                 <a 
-                    href={localizePath(`/tjenester/${folderSlug}`)}
+                    href={lp(`/tjenester/${folderSlug}`)}
                     class="absolute inset-0 z-10 rounded-[2rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 />      
             </li>

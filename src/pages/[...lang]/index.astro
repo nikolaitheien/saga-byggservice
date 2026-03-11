@@ -1,14 +1,15 @@
 ---
-import { getEntry } from "astro:content";
-import AboutUs from "@/components/sections/AboutUs.astro";
-import Contact from "@/components/sections/Contact.astro";
-import FAQ from "@/components/sections/FAQ.astro";
-import Hero from "@/components/sections/Hero.astro";
-import Projects from "@/components/sections/Projects.astro";
-import Services from "@/components/sections/Services.astro";
-import Testimonials from "@/components/sections/Testimonials.astro";
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import aboutUsImg from "@/assets/about-us/1.avif";
+import FAQ from "@/components/FAQ.astro";
+import Contact from "@/components/home/Contact.astro";
+import Hero from "@/components/home/Hero.astro";
+import Projects from "@/components/home/Projects.astro";
+import Services from "@/components/home/Services.astro";
+import Testimonials from "@/components/Testimonials.astro";
 import Container from "@/components/ui/Container.astro";
-import { getTranslations } from "@/i18n/utils";
+import { useLocalizedPath, useTranslation } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
 
 export function getStaticPaths() {
@@ -18,39 +19,15 @@ export function getStaticPaths() {
 	];
 }
 
-const locale = Astro.currentLocale || "no";
-const t = getTranslations(locale);
-
-const settingsEntry = await getEntry("settings", "general");
-const settings = settingsEntry?.data;
-
-const waitTimeText =
-	locale === "en"
-		? settings?.waitTime_en || "6 months"
-		: settings?.waitTime_no || "6 måneder";
-
-const homeFaqs = [
-	{ question: t("home.faq.1.question"), answer: t("home.faq.1.answer") },
-	{ question: t("home.faq.2.question"), answer: t("home.faq.2.answer") },
-	{
-		question: t("home.faq.3.question"),
-		answer: settings?.hasWaitlist
-			? t("home.faq.3.answer", { waitTime: waitTimeText })
-			: t("home.faq.3.answer")
-					.replace(
-						"Vi har for tiden {waitTime} ventetid for nye prosjekter. ",
-						"",
-					)
-					.replace(
-						"We currently have an estimated {waitTime} wait time for new projects. ",
-						"",
-					),
-	},
-	{ question: t("home.faq.4.question"), answer: t("home.faq.4.answer") },
-];
+const t = useTranslation(Astro.currentLocale);
+const lp = useLocalizedPath(Astro.currentLocale);
 ---
 
-<Layout title="Saga Byggservice" isTransparentHero={true}>
+<Layout 
+    title={t("page.home.og.title")} 
+    description={t("page.home.og.description")} 
+    isTransparentHero={true}
+>
     <main>
         <Hero />
         
@@ -58,10 +35,10 @@ const homeFaqs = [
             <Container>
                 <header class="mb-12">
                     <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                        {t("section.services.title")}
+                        {t("page.home.services.title")}
                     </h2>
                     <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-                        {t("section.services.subtitle")}
+                        {t("page.home.services.description")}
                     </p>
                 </header>
                 <Services />
@@ -72,13 +49,24 @@ const homeFaqs = [
             <Container>
                 <header class="mb-12">
                     <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                        {t("section.projects.title")}
+                        {t("page.home.projects.title")}
                     </h2>
                     <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-                        {t("section.projects.description")}
+                        {t("page.home.projects.description")}
                     </p>
                 </header>
+
                 <Projects />
+
+                <div class="mt-8 flex justify-center">
+                    <a 
+                        href={lp("/prosjekter")} 
+                        class="group inline-flex items-center justify-center gap-2 mt-10 rounded-full bg-background px-6 py-3 text-sm font-bold uppercase tracking-widest text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm hover:shadow-md"
+                    >
+                        {t("page.home.projects.see-more")}
+                        <Icon name="lucide:arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+                    </a>
+                </div>
             </Container>
         </section>
 
@@ -86,12 +74,12 @@ const homeFaqs = [
             <Container>
                 <header class="text-center mb-12">
                     <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                        {t("section.faq.title")}
+                        {t("component.faq.title")}
                     </h2>
                 </header>
                 
                 <div class="max-w-3xl mx-auto w-full">
-                    <FAQ faqs={homeFaqs} />
+                    <FAQ />
                 </div>
             </Container>
         </section>
@@ -100,10 +88,10 @@ const homeFaqs = [
             <Container>
                 <header class="text-center mb-8">
                     <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
-                        {t("testimonials.heading")}
+                        {t("page.home.testimonials.title")}
                     </h2>
                     <p class="text-muted-foreground mt-4 text-lg">
-                        {t("testimonials.subheading")}
+                        {t("page.home.testimonials.description")}
                     </p>
                 </header>
                 <Testimonials onlyFeatured />
@@ -112,7 +100,45 @@ const homeFaqs = [
 
         <section class="w-full py-24 md:py-32 scroll-mt-16 bg-muted/20">
             <Container>
-                <AboutUs />
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center w-full">
+                    <div class="order-1 lg:col-span-3 flex flex-col items-start">
+                        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-8">
+                            {t("page.home.about-us.title")}
+                        </h2>
+                        
+                        <div class="space-y-6 text-muted-foreground text-lg leading-relaxed max-w-prose">
+                            <p>
+                                {t("page.home.about-us.p1")}
+                            </p>
+                            <p>
+                                {t("page.home.about-us.p2")}
+                            </p>
+                            <p>
+                                {t("page.home.about-us.p3")}
+                                <a href="https://facebook.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary transition-all">Facebook</a>
+                                {Astro.currentLocale === 'en' ? ' and ' : ' og '}
+                                <a href="https://instagram.com/sagabyggservice" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary transition-all">Instagram</a>.
+                            </p>
+                        </div>
+                        
+                        <a 
+                            href={lp("/om-oss")} 
+                            class="group inline-flex items-center justify-center gap-2 mt-10 rounded-full bg-muted px-6 py-3 text-sm font-bold uppercase tracking-widest text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm hover:shadow-md"
+                        >
+                            {t("page.home.about-us.read-more")}
+                            <Icon name="lucide:arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+                        </a>
+                    </div>
+
+                    <div class="order-2 lg:col-span-2 relative mt-8 lg:mt-0 w-full max-w-xl mx-auto lg:max-w-none">
+                        <Image 
+                            src={aboutUsImg} 
+                            alt={t("page.home.about-us.image-alt")} 
+                            class="rounded-[2rem] shadow-lg w-full object-cover object-bottom-right aspect-4/3 xl:aspect-square border border-border" 
+                            widths={[400, 800]}
+                        />
+                    </div>
+                </div>
             </Container>
         </section>
 

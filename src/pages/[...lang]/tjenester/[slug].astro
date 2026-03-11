@@ -2,8 +2,8 @@
 import { getImage, Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
-import FAQ from "@/components/sections/FAQ.astro";
-import Process from "@/components/sections/Process.astro";
+import FAQ from "@/components/FAQ.astro";
+import Process from "@/components/Process.astro";
 import Container from "@/components/ui/Container.astro";
 import { useLocalizedPath, useTranslation } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
@@ -84,10 +84,10 @@ const ogImage = await getImage({
             <Container>
                 <header class="mb-12 text-center max-w-prose mx-auto">
                     <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
-                        {t("section.process.title")}
+                        {t("page.services.process.title")}
                     </h2>
                     <p class="text-lg text-muted-foreground leading-relaxed">
-                        {t("section.process.description")}
+                        {t("page.services.process.description")}
                     </p>
                 </header>
                 <Process steps={service.data.process} />
@@ -100,7 +100,7 @@ const ogImage = await getImage({
             <Container>
                 <header class="mb-12 text-center max-w-prose mx-auto">
                     <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
-                        {t("section.faq.title")}
+                        {t("component.faq.title")}
                     </h2>
                 </header>
                 

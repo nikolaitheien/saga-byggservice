@@ -1,4 +1,4 @@
-import type { TranslationDictionary } from "./no";
+import type { TranslationDictionary } from "@/i18n/no";
 
 export const en: TranslationDictionary = {
 	// -------------------
@@ -13,31 +13,55 @@ export const en: TranslationDictionary = {
 	"common.opening-hours.title": "Opening hours",
 	"common.opening-hours": "Mon - Fri: 08:00 - 16:00",
 
-	// General FAQ
-	"common.faq.1.question": "What does a complete renovation cost?",
-	"common.faq.1.answer":
-		"The price depends on the scope and choice of materials. We offer both hourly rates and fixed prices — you choose what suits you best. Contact us for a non-binding inspection and a quote tailored to your project.",
-	"common.faq.2.question": "Which areas do you cover?",
-	"common.faq.2.answer":
-		"We carry out projects throughout the Follo region, including Drøbak, Ås, Nesodden, Vestby, Ski, and Oppegård. As a local contractor, we know the area well and offer personal follow-up.",
-	"common.faq.3.question": "How long is the waitlist?",
-	"common.faq.3.answer": (waitTime: string) =>
-		`We currently have an estimated ${waitTime} waitlist for new projects. We recommend contacting us early so we can plan the start together.`,
-	"common.faq.4.question": "Do you offer free consultations?",
-	"common.faq.4.answer":
-		"Yes, we offer free, non-binding inspections. Get in touch and we'll arrange a time that suits you. We are happy to provide an assessment and a quote on-site.",
-
 	// -------------------
 	// Pages
 	// -------------------
 
 	// Home
+	"page.home.og.title": "Saga Byggservice",
+	"page.home.og.description":
+		"With over 20 years of experience in the industry, we are your local carpentry firm. We carry out large and small projects in Drøbak, Nesodden, Ås, and Vestby.",
+	"page.home.hero.title.line1": "Solid craftmanship,",
+	"page.home.hero.title.highlight": "lasting value",
+	"page.home.hero.cta.primary": "Contact us",
+	"page.home.hero.cta.secondary": "Our services",
+	"page.home.hero.description":
+		"We deliver custom solutions and premium carpentry for your home. With a focus on precision and open dialogue, we ensure a safe and seamless building process from start to finish.",
+	"page.home.services.title": "Our services",
+	"page.home.services.description":
+		"We offer a wide range of traditional carpentry services for residential and commercial clients in Drøbak, Nesodden, Ås, Vestby, and the rest of Follo. As a general contractor, we gladly take responsibility for the entire process.",
+	"page.home.services.read-more": "Read more",
+	"page.home.projects.title": "Projects",
+	"page.home.projects.description":
+		"A selection of our craftsmanship. From custom-built furniture to major rehabilitation projects.",
+	"page.home.projects.see-more": "See more projects",
+	"page.home.testimonials.title": "What do our customers say?",
+	"page.home.testimonials.description":
+		"We live by our reputation. Here are a few words from people we've worked with.",
+	"page.home.about-us.title": "About Saga Byggservice",
+	"page.home.about-us.p1":
+		"With over 20 years of experience in the industry, we are your local carpentry firm. We carry out large and small projects in Drøbak, Nesodden, Ås, and Vestby.",
+	"page.home.about-us.p2":
+		"We take great pride in our work, and for us, it is not about doing the job as fast as possible, but doing it the best way possible. in close dialogue with you as a customer. If you choose us, you get professionals with solid expertise and secure project management. ",
+	"page.home.about-us.p3":
+		"Feel free to follow our daily work and projects on ",
+	"page.home.about-us.read-more": "Read more about us",
+	"page.home.about-us.image-alt": "Marius and Jonas from Saga Byggservice",
+	"page.home.contact-us.title": "Ready for the next step?",
+	"page.home.contact-us.description":
+		"Whether you know exactly what you want or just want to pitch an idea - get in touch for a pleasant, no-obligation chat.",
+	"page.home.contact-us.notice": (waitTime: string) =>
+		`Note: We currently have an estimated ${waitTime} wait time for starting new projects, but we are happy to do an inspection and start planning your project now.`,
+	"page.home.contact-us.or-directly": "...or contact us directly",
 
 	// Services
 	"page.services.og.title": (service: string) =>
 		`${service} | Saga Byggservice`,
 	"page.services.og.description": (service_description: string) =>
 		`${service_description}`,
+	"page.services.process.title": "How we work",
+	"page.services.process.description":
+		"From the initial inspection to the completed project – we ensure a safe, tidy, and professional building process.",
 	"page.services.cta.title": "Ready to start your project?",
 	"page.services.cta.description":
 		"Feel free to get in touch for a friendly, no-obligation chat about your project. If you'd like to take things further, we're happy to provide a free on-site consultation.",
@@ -80,6 +104,9 @@ export const en: TranslationDictionary = {
 	"page.about-us.values.4.title": "Responsibility and warranty",
 	"page.about-us.values.4.body":
 		"We work exclusively according to current laws, regulations, and industry standards, and we provide all necessary documentation where required. We offer a warranty on all completed work in accordance with Norwegian legislation and our terms of delivery. Should anything unexpectedly occur afterwards, we are a local company that always takes responsibility and sorts it out.",
+	"page.about-us.testimonials.title": "A few words from our customers...",
+	"page.about-us.testimonials.description":
+		"We could talk for hours about what we do, but we'd much rather let our customers do the talking. Here is their honest feedback on what it's like to work with us and the results we've achieved.",
 
 	// Contact us
 	"page.contact-us.og.title": "Contact us | Saga Byggservice",
@@ -162,6 +189,42 @@ export const en: TranslationDictionary = {
 	"component.contact-form.toast.success-title": "Message sent!",
 	"component.contact-form.toast.success-message":
 		"We will get back to you as soon as possible.",
+
+	// FAQ
+	"component.faq.title": "Frequently asked questions",
+	"component.faq.1.question": "What does a complete renovation cost?",
+	"component.faq.1.answer":
+		"The price depends on the scope and choice of materials. We offer both hourly rates and fixed prices — you choose what suits you best. Contact us for a non-binding inspection and a quote tailored to your project.",
+	"component.faq.2.question": "Which areas do you cover?",
+	"component.faq.2.answer":
+		"We carry out projects throughout the Follo region, including Drøbak, Ås, Nesodden, Vestby, Ski, and Oppegård. As a local contractor, we know the area well and offer personal follow-up.",
+	"component.faq.3.question": "How long is the waitlist?",
+	"component.faq.3.answer": (waitTime: string) =>
+		`We currently have an estimated ${waitTime} waitlist for new projects. We recommend contacting us early so we can plan the start together.`,
+	"component.faq.4.question": "Do you offer free consultations?",
+	"component.faq.4.answer":
+		"Yes, we offer free, non-binding inspections. Get in touch and we'll arrange a time that suits you. We are happy to provide an assessment and a quote on-site.",
+
+	// Section: Process
+	"component.process.title": "How we work",
+	"component.process.description":
+		"From the initial inspection to the completed project – we ensure a safe, tidy, and professional building process.",
+	"component.process.step1.title": "Inspection and assessment",
+	"component.process.step1.desc":
+		"We visit your home for a no-obligation inspection, listen to your needs, and provide an honest assessment along with a clear quote.",
+	"component.process.step2.title": "Planning",
+	"component.process.step2.desc":
+		"We develop a detailed plan for the work, including material choices and a timeframe. You know exactly what you are getting and what it costs.",
+	"component.process.step3.title": "Execution",
+	"component.process.step3.desc":
+		"Our team carries out the work with a focus on quality and minimal disruption to your daily life. We coordinate all tradespeople.",
+	"component.process.step4.title": "Completion and handover",
+	"component.process.step4.desc":
+		"We clean up after ourselves, conduct a thorough review with you, and ensure you are 100% satisfied with the result.",
+
+	// Testimonials
+	"components.testimonials.show-more": "Show more",
+	"components.testimonials.show-less": "Show less",
 
 	// -------------------
 	// Others

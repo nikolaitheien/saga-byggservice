@@ -1,19 +1,21 @@
 ---
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import { getTranslations } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 
 interface Props {
 	onlyFeatured?: boolean;
 }
 
 const { onlyFeatured = false } = Astro.props;
-const locale = Astro.currentLocale || "no";
-const t = getTranslations(locale);
+
+const t = useTranslation(Astro.currentLocale);
 
 const testimonials = await getCollection("testimonials", (entry) => {
 	const isLocaleMatch =
-		locale === "en" ? entry.id.endsWith(".en") : !entry.id.endsWith(".en");
+		Astro.currentLocale === "en"
+			? entry.id.endsWith(".en")
+			: !entry.id.endsWith(".en");
 	const isFeaturedMatch = onlyFeatured ? entry.data.featured === true : true;
 	return isLocaleMatch && isFeaturedMatch;
 });
@@ -51,7 +53,7 @@ const reviewSchema = {
 ---
 
 
-<div class="w-full overflow-hidden" data-read-more={t("testimonials.readMore")} data-read-less={t("testimonials.readLess")} id="testimonials-container">
+<div class="w-full overflow-hidden" data-read-more={t("components.testimonials.show-more")} data-read-less={t("components.testimonials.show-less")} id="testimonials-container">
     <ul class="flex overflow-x-auto snap-x snap-mandatory gap-6 pt-4 pb-8 -mx-4 px-4 md:mx-0 md:px-0 items-start [scrollbar-width:thin] [scrollbar-color:hsl(var(--border))_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-border/80 [&::-webkit-scrollbar-thumb]:rounded-full transition-colors">
         {testimonials.map((testimonial) => (
             <li class="review-card group relative bg-card text-card-foreground p-8 rounded-2xl shadow-sm border border-border/50 flex flex-col shrink-0 w-[85vw] md:w-112.5 min-h-105 snap-center transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-1">
@@ -80,7 +82,7 @@ const reviewSchema = {
                 </div>
 
                 <button class="expand-btn hidden text-left text-sm font-semibold text-primary hover:underline mb-6 w-fit transition-colors relative z-10">
-                    {t("testimonials.readMore")}
+                    {t("components.testimonials.show-more")}
                 </button>
 
                 <div class="mt-auto flex items-center justify-between border-t border-border/50 pt-5">
@@ -106,7 +108,7 @@ const reviewSchema = {
 <script>
     function setupReviews() {
         const container = document.getElementById('testimonials-container');
-        const readMoreText = container?.getAttribute('data-read-more') || 'Les mer';
+        const readMoreText = container?.getAttribute('data-read-more') || 'Vis mer';
         const readLessText = container?.getAttribute('data-read-less') || 'Vis mindre';
 
         document.querySelectorAll('.review-card').forEach(card => {

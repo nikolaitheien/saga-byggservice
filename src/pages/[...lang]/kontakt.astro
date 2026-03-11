@@ -3,8 +3,8 @@ import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
 import heroImg from "@/assets/contact/1.avif";
+import FAQ from "@/components/FAQ.astro";
 import ContactForm from "@/components/forms/ContactForm.astro";
-import FAQ from "@/components/sections/FAQ.astro";
 import Container from "@/components/ui/Container.astro";
 import { useTranslation } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
@@ -19,35 +19,14 @@ export function getStaticPaths() {
 const t = useTranslation(Astro.currentLocale);
 
 const settingsEntry = await getEntry("settings", "general");
-
 if (!settingsEntry) {
 	throw new Error(
 		"Could not find 'src/content/settings/general.json'. Check Decap CMS config.",
 	);
 }
-
 const settings = settingsEntry.data;
 const waitTime =
 	Astro.currentLocale === "en" ? settings.waitTime_en : settings.waitTime_no;
-
-const faqs = [
-	{
-		question: t("common.faq.1.question"),
-		answer: t("common.faq.1.answer"),
-	},
-	{
-		question: t("common.faq.2.question"),
-		answer: t("common.faq.2.answer"),
-	},
-	{
-		question: t("common.faq.3.question"),
-		answer: t("common.faq.3.answer", waitTime),
-	},
-	{
-		question: t("common.faq.4.question"),
-		answer: t("common.faq.4.answer"),
-	},
-];
 ---
 
 <Layout 
@@ -154,7 +133,7 @@ const faqs = [
                     </h2>
                 </header>
                 <div class="border-t border-border pt-8">
-                    <FAQ faqs={faqs} />
+                    <FAQ />
                 </div>
             </div>
         </Container>

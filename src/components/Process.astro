@@ -1,5 +1,5 @@
 ---
-import { getTranslations, useTranslatedPath } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 
 interface Step {
 	title: string;
@@ -10,25 +10,24 @@ interface Props {
 	steps?: Step[];
 }
 
-const lang = Astro.currentLocale;
-const t = getTranslations(lang);
+const t = useTranslation(Astro.currentLocale);
 
 const defaultSteps: Step[] = [
 	{
-		title: t("section.process.step1.title"),
-		description: t("section.process.step1.desc"),
+		title: t("component.process.step1.title"),
+		description: t("component.process.step1.desc"),
 	},
 	{
-		title: t("section.process.step2.title"),
-		description: t("section.process.step2.desc"),
+		title: t("component.process.step2.title"),
+		description: t("component.process.step2.desc"),
 	},
 	{
-		title: t("section.process.step3.title"),
-		description: t("section.process.step3.desc"),
+		title: t("component.process.step3.title"),
+		description: t("component.process.step3.desc"),
 	},
 	{
-		title: t("section.process.step4.title"),
-		description: t("section.process.step4.desc"),
+		title: t("component.process.step4.title"),
+		description: t("component.process.step4.desc"),
 	},
 ];
 

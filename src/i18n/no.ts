@@ -11,31 +11,55 @@ export const no = {
 	"common.opening-hours.title": "Åpningstider",
 	"common.opening-hours": "Man - Fre: 08:00 - 16:00",
 
-	// General FAQ
-	"common.faq.1.question": "Hva koster totalrenovering?",
-	"common.faq.1.answer":
-		"Prisen avhenger av omfanget og materialvalgene. Vi tilbyr både timepris og fastpris — du velger selv hva som passer best. Kontakt oss for en uforpliktende befaring og pristilbud tilpasset ditt prosjekt.",
-	"common.faq.2.question": "Hvilke områder dekker dere?",
-	"common.faq.2.answer":
-		"Vi utfører oppdrag i hele Follo-regionen, inkludert Drøbak, Ås, Nesodden, Vestby, Ski og Oppegård. Som lokal aktør kjenner vi området godt og tilbyr personlig oppfølging.",
-	"common.faq.3.question": "Hvor lang er ventetiden?",
-	"common.faq.3.answer": (waitTime: string) =>
-		`Vi har for tiden omtrent ${waitTime} ventetid for nye prosjekter. Vi anbefaler å ta kontakt tidlig slik at vi kan planlegge oppstart sammen.`,
-	"common.faq.4.question": "Tilbyr dere gratis befaring?",
-	"common.faq.4.answer":
-		"Ja, vi tilbyr gratis og uforpliktende befaring. Ta kontakt så avtaler vi et tidspunkt som passer deg. Vi gir deg gjerne en vurdering og et pristilbud på stedet.",
-
 	// -------------------
 	// Pages
 	// -------------------
 
 	// Home
+	"page.home.og.title": "Saga Byggservice",
+	"page.home.og.description":
+		"Med over 20 års erfaring i bransjen er vi ditt lokale tømrerfirma. Vi utfører store og små oppdrag i Follo og omegn.",
+	"page.home.hero.title.line1": "Solid håndverk,",
+	"page.home.hero.title.highlight": "varige verdier",
+	"page.home.hero.cta.primary": "Kontakt oss",
+	"page.home.hero.cta.secondary": "Våre tjenester",
+	"page.home.hero.description":
+		"Vi leverer skreddersydde løsninger og snekkerarbeid av høyeste kvalitet for ditt hjem. Med fokus på presisjon og åpen dialog, gjør vi hele byggeprosessen trygg fra første spikerslag.",
+	"page.home.services.title": "Våre tjenester",
+	"page.home.services.description":
+		"Vi tilbyr et bredt spekter av tradisjonelle tømrertjenester for privat- og næringskunder i Drøbak, Nesodden, Ås, Vestby og resten av Follo. Som totalentreprenør tar vi gjerne ansvar for hele prosessen.",
+	"page.home.services.read-more": "Les mer",
+	"page.home.projects.title": "Prosjekter",
+	"page.home.projects.description":
+		"Et utvalg av vårt håndverk. Fra spesialbygde møbler til større rehabiliteringsprosjekter.",
+	"page.home.projects.see-more": "Se fler prosjekter",
+	"page.home.testimonials.title": "Hva sier kundene våre?",
+	"page.home.testimonials.description":
+		"Vi lever av vårt ettermæle. Her er noen ord fra folk vi har jobbet med.",
+	"page.home.about-us.title": "Om Saga Byggservice",
+	"page.home.about-us.p1":
+		"Med over 20 års erfaring i bransjen er vi ditt lokale tømrerfirma. Vi utfører store og små oppdrag i Drøbak, Nesodden, Ås og Vestby. ",
+	"page.home.about-us.p2":
+		"Vi har høy yrkesstolthet og for oss handler det ikke om å gjøre jobben raskest mulig, men å gjøre den bold_text i tett dialog med deg som kunde. Velger du oss, får du fagfolk med solid kompetanse og trygg prosjektstyring.",
+	"page.home.about-us.p3":
+		"Følg gjerne med på vår arbeidshverdag og prosjekter på ",
+	"page.home.about-us.read-more": "Les mer om oss",
+	"page.home.about-us.image-alt": "Marius og Jonas fra Saga Byggservice",
+	"page.home.contact-us.title": "Klar for å ta neste steg?",
+	"page.home.contact-us.description":
+		"Enten du vet nøyaktig hva du vil ha, eller bare ønsker å lufte en idé - ta kontakt for en hyggelig og uforpliktende prat.",
+	"page.home.contact-us.notice": (waitTime: string) =>
+		`Merk: Vi har for tiden ${waitTime} ventetid for oppstart av nye prosjekter, men vi tar gjerne en befaring og planlegger prosjektet ditt allerede nå.`,
+	"page.home.contact-us.or-directly": "...eller ta kontakt med oss direkte",
 
 	// Services
 	"page.services.og.title": (service: string) =>
 		`${service} | Saga Byggservice`,
 	"page.services.og.description": (service_description: string) =>
 		`${service_description}`,
+	"page.services.process.title": "Slik jobber vi",
+	"page.services.process.description":
+		"Fra første befaring til ferdig prosjekt – vi sørger for en trygg, ryddig og profesjonell byggeprosess.",
 	"page.services.cta.title": "Klar for å starte prosjektet ditt?",
 	"page.services.cta.description":
 		"Det er bare å ta kontakt for en uforpliktende prat. Vi kommer gjerne på en gratis befaring dersom du ønsker et pristilbud på ditt prosjekt.",
@@ -78,6 +102,9 @@ export const no = {
 	"page.about-us.values.4.title": "Ansvar og garanti",
 	"page.about-us.values.4.body":
 		"Vi arbeider utelukkende etter gjeldende lover, forskrifter og bransjestandarder, og vi sørger for all nødvendig dokumentasjon der det kreves. Vi gir garanti på alt utført arbeid i henhold til norsk lovverk og våre leveransevilkår. Skulle det mot formodning oppstå noe i etterkant, er vi en lokal aktør som alltid tar ansvar og rydder opp.",
+	"page.about-us.testimonials.title": "Noen ord fra kundene våre...",
+	"page.about-us.testimonials.description":
+		"Vi kunne snakket i timevis om hva vi brenner for, men vi lar heller kundene våre ta ordet. Her er deres ærlige tilbakemeldinger på hvordan det er å jobbe med oss og resultatene vi har skapt.",
 
 	// Contact us
 	"page.contact-us.og.title": "Kontakt oss | Saga Byggservice",
@@ -159,6 +186,42 @@ export const no = {
 	"component.contact-form.toast.success-title": "Melding sendt!",
 	"component.contact-form.toast.success-message":
 		"Vi tar kontakt med deg så snart som mulig.",
+
+	// FAQ
+	"component.faq.title": "Ofte stilte spørsmål",
+	"component.faq.1.question": "Hvor mye koster totalrenovering?",
+	"component.faq.1.answer":
+		"Prisen avhenger av omfanget og materialvalgene. Vi tilbyr både timepris og fastpris — du velger selv hva som passer best. Kontakt oss for en uforpliktende befaring og pristilbud tilpasset ditt prosjekt.",
+	"component.faq.2.question": "Hvilke områder dekker dere?",
+	"component.faq.2.answer":
+		"Vi utfører oppdrag i hele Follo-regionen, inkludert Drøbak, Ås, Nesodden, Vestby, Ski og Oppegård. Som lokal aktør kjenner vi området godt og tilbyr personlig oppfølging.",
+	"component.faq.3.question": "Hvor lang er ventetiden?",
+	"component.faq.3.answer": (waitTime: string) =>
+		`Vi har for tiden omtrent ${waitTime} ventetid for nye prosjekter. Vi anbefaler å ta kontakt tidlig slik at vi kan planlegge oppstart sammen.`,
+	"component.faq.4.question": "Tilbyr dere gratis befaring?",
+	"component.faq.4.answer":
+		"Ja, vi tilbyr gratis og uforpliktende befaring. Ta kontakt så avtaler vi et tidspunkt som passer deg. Vi gir deg gjerne en vurdering og et pristilbud på stedet.",
+
+	// Process
+	"component.process.title": "Slik jobber vi",
+	"component.process.description":
+		"Fra første befaring til ferdig prosjekt – vi sørger for en trygg, ryddig og profesjonell byggeprosess.",
+	"component.process.step1.title": "Befaring og vurdering",
+	"component.process.step1.desc":
+		"Vi kommer hjem til deg på en uforpliktende befaring, lytter til dine behov og gir deg en ærlig vurdering samt et tydelig pristilbud.",
+	"component.process.step2.title": "Planlegging",
+	"component.process.step2.desc":
+		"Vi utarbeider en detaljert plan for arbeidet, inkludert materialvalg og tidsramme. Du vet nøyaktig hva du får og hva det koster.",
+	"component.process.step3.title": "Utførelse",
+	"component.process.step3.desc":
+		"Vårt team gjennomfører arbeidet med fokus på kvalitet og minimal forstyrrelse i hverdagen din. Vi koordinerer alle fagfolk.",
+	"component.process.step4.title": "Ferdigstilling og overlevering",
+	"component.process.step4.desc":
+		"Vi rydder opp etter oss, gjør en grundig gjennomgang sammen med deg, og sørger for at du er 100% fornøyd med resultatet.",
+
+	// Testimonials
+	"components.testimonials.show-more": "Vis mer",
+	"components.testimonials.show-less": "Vis mindre",
 
 	// -------------------
 	// Others

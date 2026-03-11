@@ -1,6 +1,6 @@
 ---
 import Container from "@/components/ui/Container.astro";
-import { getTranslations } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
 
 export function getStaticPaths() {
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 	];
 }
 
-const t = getTranslations(Astro.currentLocale);
+const t = useTranslation(Astro.currentLocale);
 
 const title = t("page.privacy-policy.title");
 ---

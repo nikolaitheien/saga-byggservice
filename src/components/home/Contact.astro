@@ -2,30 +2,33 @@
 import { getEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
 import ContactForm from "@/components/forms/ContactForm.astro";
-import { getTranslations } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 
-const lang = Astro.currentLocale;
-const t = getTranslations(lang);
+const t = useTranslation(Astro.currentLocale);
 
 const settingsEntry = await getEntry("settings", "general");
-const settings = settingsEntry?.data;
-
-const waitTimeText =
-	lang === "en"
-		? settings?.waitTime_en || "6 months"
-		: settings?.waitTime_no || "6 måneder";
+if (!settingsEntry) {
+	throw new Error(
+		"Could not find 'src/content/settings/general.json'. Check Decap CMS config.",
+	);
+}
+const settings = settingsEntry.data;
+const waitTime =
+	Astro.currentLocale === "en" ? settings.waitTime_en : settings.waitTime_no;
 ---
 
 <div class="w-full">
     <header class="mb-12">
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">{t("section.contact.title")}</h2>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
+            {t("page.home.contact-us.title")}
+        </h2>
         <p class="text-muted-foreground mt-4 text-lg max-w-prose">
-            {t("section.contact.subtitle")}
+            {t("page.home.contact-us.description")}
         </p>
         
         {settings?.hasWaitlist && (
             <p class="text-muted-foreground mt-2 text-base leading-relaxed max-w-prose">
-                <em>{t("section.contact.notice", { waitTime: waitTimeText })}</em>
+                <em>{t("page.home.contact-us.notice", waitTime)}</em>
             </p>
         )}
     </header>
@@ -38,7 +41,7 @@ const waitTimeText =
         </div>
 
         <div class="lg:col-span-4 lg:col-start-9 relative flex flex-col">
-            <h3 class="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-6">{t("section.contact.orDirect")}</h3>
+            <h3 class="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-6">{t("page.home.contact-us.or-directly")}</h3>
             
             <ul class="flex flex-col gap-6">
                 <li class="group flex items-center gap-4">
@@ -46,9 +49,9 @@ const waitTimeText =
                         <Icon name="lucide:phone" class="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.phone")}</span>
+                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("common.phone")}</span>
                         <a href="tel:+4793861558" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
-                            +47 93 86 15 58
+                            +47 938 61 558
                         </a>
                     </div>
                 </li>
@@ -58,7 +61,7 @@ const waitTimeText =
                         <Icon name="lucide:mail" class="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.email")}</span>
+                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("common.email")}</span>
                         <a href="mailto:sagabyggservice@gmail.com" class="text-lg font-medium text-foreground hover:text-primary transition-colors focus:outline-none">
                             sagabyggservice@gmail.com
                         </a>
@@ -72,8 +75,8 @@ const waitTimeText =
                         <Icon name="lucide:clock" class="size-4 text-muted-foreground" />
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("section.contact.hoursLabel")}</span>
-                        <span class="text-lg text-foreground">{t("section.contact.hoursValue")}</span>
+                        <span class="text-xs font-medium text-muted-foreground mb-0.5 uppercase tracking-widest">{t("common.opening-hours.title")}</span>
+                        <span class="text-lg text-foreground">{t("common.opening-hours")}</span>
                     </div>
                 </li>
             </ul>

@@ -1,17 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import { Icon } from "astro-icon/components";
-import { getTranslations, useTranslatedPath } from "@/i18n/utils";
+import { useLocalizedPath } from "@/i18n";
 
-const lang = Astro.currentLocale;
-const t = getTranslations(lang);
-const localizePath = useTranslatedPath(lang);
+const lp = useLocalizedPath(Astro.currentLocale);
 
 const featuredProjects = (
 	await getCollection("projects", ({ id, data }) => {
 		const isCorrectLang =
-			lang === "en" ? id.endsWith(".en") : !id.endsWith(".en");
+			Astro.currentLocale === "en" ? id.endsWith(".en") : !id.endsWith(".en");
 		return isCorrectLang && data.featured;
 	})
 ).slice(0, 5);
@@ -24,7 +21,7 @@ const featuredProjects = (
             
             return (
                 <a 
-                    href={localizePath("/prosjekter")} 
+                    href={lp("/prosjekter")} 
                     class={`group relative overflow-hidden block ${isFeatured ? 'row-span-2 md:col-span-2' : 'col-span-1 row-span-1'}`}
                 >
                     {project.data.coverImage && (
@@ -51,15 +48,4 @@ const featuredProjects = (
             )
         })}
     </div>
-
-    <div class="mt-8 flex justify-center">
-        <a 
-            href={localizePath("/prosjekter")} 
-            class="group inline-flex items-center justify-center gap-2 mt-10 rounded-full bg-background px-6 py-3 text-sm font-bold uppercase tracking-widest text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-sm hover:shadow-md"
-        >
-            {t("section.projects.seeAll")}
-            <Icon name="lucide:arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
-        </a>
-    </div>
-            
 </div>

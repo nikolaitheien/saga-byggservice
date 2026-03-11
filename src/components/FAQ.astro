@@ -1,0 +1,71 @@
+---
+import { getEntry } from "astro:content";
+import Accordion from "@/components/ui/Accordion.astro";
+import { useTranslation } from "@/i18n";
+
+interface Props {
+	faqs?: {
+		question: string;
+		answer: string;
+	}[];
+}
+
+const t = useTranslation(Astro.currentLocale);
+
+const settingsEntry = await getEntry("settings", "general");
+if (!settingsEntry) {
+	throw new Error(
+		"Could not find 'src/content/settings/general.json'. Check Decap CMS config.",
+	);
+}
+const settings = settingsEntry.data;
+const waitTime =
+	Astro.currentLocale === "en" ? settings.waitTime_en : settings.waitTime_no;
+
+const {
+	faqs = [
+		{
+			question: t("component.faq.1.question"),
+			answer: t("component.faq.1.answer"),
+		},
+		{
+			question: t("component.faq.2.question"),
+			answer: t("component.faq.2.answer"),
+		},
+		{
+			question: t("component.faq.3.question"),
+			answer: t("component.faq.3.answer", waitTime),
+		},
+		{
+			question: t("component.faq.4.question"),
+			answer: t("component.faq.4.answer"),
+		},
+	],
+} = Astro.props;
+
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((faq) => ({
+		"@type": "Question",
+		name: faq.question,
+		acceptedAnswer: {
+			"@type": "Answer",
+			text: faq.answer,
+		},
+	})),
+};
+---
+
+<div class="space-y-4">
+	{faqs.map((faq) => (
+		<Accordion title={faq.question}>
+			<p class="text-muted-foreground leading-relaxed">{faq.answer}</p>
+		</Accordion>
+	))}
+</div>
+
+
+{faqs.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}
