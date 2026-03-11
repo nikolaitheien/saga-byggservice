@@ -9,35 +9,12 @@ export const languages = {
 export const defaultLang = "no";
 
 const legacyNo = {
-	// Toast
-	"toast.success": "Vellykket!",
-
 	// Component: Testimonials
 	"testimonials.heading": "Hva sier kundene våre?",
 	"testimonials.subheading":
 		"Vi lever av vårt ettermæle. Her er noen ord fra folk vi har jobbet med.",
 	"testimonials.readMore": "Les mer",
 	"testimonials.readLess": "Vis mindre",
-
-	// Component: Contact Form
-	"contact.form.name.label": "Navn",
-	"contact.form.name.placeholder": "Ola Nordmann",
-	"contact.form.phone.label": "Telefon",
-	"contact.form.phone.placeholder": "+47 99 99 99 99",
-	"contact.form.email.label": "E-post",
-	"contact.form.email.placeholder": "ola@eksempel.no",
-	"contact.form.message.label": "Kort beskrivelse av prosjektet",
-	"contact.form.message.placeholder":
-		"Fortell oss litt om hva du ønsker hjelp til...",
-	"contact.form.consent.label": "Jeg samtykker",
-	"contact.form.consent.description":
-		"Jeg godtar at Saga Byggservice lagrer mine detaljer for å kunne svare på min henvendelse.",
-	"contact.form.btn.default": "Send henvendelse",
-	"contact.form.btn.sending": "Sender...",
-	"contact.form.btn.sent": "Sendt!",
-	"contact.form.error.generic": "Noe gikk galt under sending: ",
-	"contact.form.toast.title": "Melding sendt!",
-	"contact.form.toast.message": "Vi tar kontakt med deg så snart som mulig.",
 
 	// Section: Hero
 	"section.hero.cta.primary": "Kontakt oss",
@@ -121,35 +98,12 @@ const legacyNo = {
 };
 
 const legacyEn = {
-	// Toast
-	"toast.success": "Success!",
-
 	// Component: Testimonials
 	"testimonials.heading": "What do our customers say?",
 	"testimonials.subheading":
 		"We live by our reputation. Here are a few words from people we've worked with.",
 	"testimonials.readMore": "Read more",
 	"testimonials.readLess": "Show less",
-
-	// Component: Contact Form
-	"contact.form.name.label": "Name",
-	"contact.form.name.placeholder": "John Doe",
-	"contact.form.phone.label": "Phone",
-	"contact.form.phone.placeholder": "+47 99 99 99 99",
-	"contact.form.email.label": "Email",
-	"contact.form.email.placeholder": "john@example.com",
-	"contact.form.message.label": "Brief description of the project",
-	"contact.form.message.placeholder":
-		"Tell us a bit about what you need help with...",
-	"contact.form.consent.label": "I consent",
-	"contact.form.consent.description":
-		"I agree that Saga Byggservice can store my details to respond to my inquiry.",
-	"contact.form.btn.default": "Send message",
-	"contact.form.btn.sending": "Sending...",
-	"contact.form.btn.sent": "Sent!",
-	"contact.form.error.generic": "Something went wrong while sending: ",
-	"contact.form.toast.title": "Message sent!",
-	"contact.form.toast.message": "We will contact you as soon as possible.",
 
 	// Section: Hero
 	"section.hero.cta.primary": "Contact us",

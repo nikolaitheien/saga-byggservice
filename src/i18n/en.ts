@@ -109,6 +109,35 @@ export const en: TranslationDictionary = {
 	"page.404.go-back": "Return to safe ground",
 
 	// -------------------
+	// Components
+	// -------------------
+
+	// Toast
+	"component.toast.success": "Success!",
+
+	// Contact Form
+	"component.contact-form.name.label": "Name",
+	"component.contact-form.name.placeholder": "John Doe",
+	"component.contact-form.phone.label": "Phone",
+	"component.contact-form.phone.placeholder": "+47 999 99 999",
+	"component.contact-form.email.label": "Email",
+	"component.contact-form.email.placeholder": "john@example.com",
+	"component.contact-form.message.label": "Project description",
+	"component.contact-form.message.placeholder":
+		"Tell us a bit about what you need help with...",
+	"component.contact-form.consent.label": "I agree",
+	"component.contact-form.consent.description":
+		"I agree that Saga Byggservice stores my details to respond to my inquiry.",
+	"component.contact-form.button.idle": "Send inquiry",
+	"component.contact-form.button.sending": "Sending...",
+	"component.contact-form.button.success": "Sent!",
+	"component.contact-form.error.generic":
+		"Something went wrong while sending: ",
+	"component.contact-form.toast.success-title": "Message sent!",
+	"component.contact-form.toast.success-message":
+		"We will get back to you as soon as possible.",
+
+	// -------------------
 	// Others
 	// -------------------
 

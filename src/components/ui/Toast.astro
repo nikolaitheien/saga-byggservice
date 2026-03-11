@@ -1,14 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
-import { getTranslations } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 
-const lang = Astro.currentLocale || "no";
-const t = getTranslations(lang);
+const t = useTranslation(Astro.currentLocale);
 ---
 
 <div 
     id="global-toast"
-    data-default-title={t("toast.success")}
+    data-default-title={t("component.toast.success")}
     class="fixed bottom-6 right-6 translate-y-24 opacity-0 transition-all duration-500 bg-background border border-border shadow-2xl px-6 py-4 rounded-xl z-50 flex items-center gap-4 pointer-events-none"
     aria-hidden="true"
 >
@@ -16,7 +15,7 @@ const t = getTranslations(lang);
         <Icon name="lucide:check" class="w-6 h-6" />
     </div>
     <div>
-        <h4 id="toast-title" class="font-bold text-foreground">{t("toast.success")}</h4>
+        <h4 id="toast-title" class="font-bold text-foreground">{t("component.toast.success")}</h4>
         <p id="toast-message" class="text-sm text-muted-foreground"></p>
     </div>
 </div>
@@ -29,9 +28,7 @@ const t = getTranslations(lang);
 
     window.addEventListener("show-toast", ((e: CustomEvent) => {
         if (!toast || !titleEl || !messageEl) return;
-
-        // Grab the translated default title from our data attribute
-        const defaultTitle = toast.dataset.defaultTitle || "Vellykket!";
+        const defaultTitle = toast.dataset.defaultTitle;
 
         // Update text
         titleEl.textContent = e.detail.title || defaultTitle;

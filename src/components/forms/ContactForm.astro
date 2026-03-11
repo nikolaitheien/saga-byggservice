@@ -2,10 +2,9 @@
 import CheckboxField from "@/components/forms/CheckboxField.astro";
 import InputField from "@/components/forms/InputField.astro";
 import TextareaField from "@/components/forms/TextareaField.astro";
-import { getTranslations } from "@/i18n/utils";
+import { useTranslation } from "@/i18n";
 
-const lang = Astro.currentLocale || "no";
-const t = getTranslations(lang);
+const t = useTranslation(Astro.currentLocale);
 ---
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
@@ -13,21 +12,21 @@ const t = getTranslations(lang);
     id="contact-form" 
     class="space-y-6" 
     novalidate
-    data-i18n-btn-default={t("contact.form.btn.default")}
-    data-i18n-btn-sending={t("contact.form.btn.sending")}
-    data-i18n-btn-sent={t("contact.form.btn.sent")}
-    data-i18n-error-generic={t("contact.form.error.generic")}
-    data-i18n-toast-title={t("contact.form.toast.title")}
-    data-i18n-toast-message={t("contact.form.toast.message")}
+    data-i18n-btn-default={t("component.contact-form.button.idle")}
+    data-i18n-btn-sending={t("component.contact-form.button.sending")}
+    data-i18n-btn-sent={t("component.contact-form.button.success")}
+    data-i18n-error-generic={t("component.contact-form.error.generic")}
+    data-i18n-toast-title={t("component.contact-form.toast.success-title")}
+    data-i18n-toast-message={t("component.contact-form.toast.success-message")}
 >
-    <input type="hidden" name="lang" value={lang} />
+    <input type="hidden" name="lang" value={Astro.currentLocale || "no"} />
 
     <div class="space-y-4">
         <InputField 
             id="name" 
             name="name" 
-            label={t("contact.form.name.label")} 
-            placeholder={t("contact.form.name.placeholder")} 
+            label={t("component.contact-form.name.label")} 
+            placeholder={t("component.contact-form.name.placeholder")} 
             required 
         />
 
@@ -36,16 +35,16 @@ const t = getTranslations(lang);
                 type="tel" 
                 id="phone" 
                 name="phone" 
-                label={t("contact.form.phone.label")} 
-                placeholder={t("contact.form.phone.placeholder")} 
+                label={t("component.contact-form.phone.label")} 
+                placeholder={t("component.contact-form.phone.placeholder")} 
                 required 
             />
             <InputField 
                 type="email" 
                 id="email" 
                 name="email" 
-                label={t("contact.form.email.label")} 
-                placeholder={t("contact.form.email.placeholder")} 
+                label={t("component.contact-form.email.label")} 
+                placeholder={t("component.contact-form.email.placeholder")} 
                 required 
             />
         </div>
@@ -53,16 +52,16 @@ const t = getTranslations(lang);
         <TextareaField 
             id="message" 
             name="message" 
-            label={t("contact.form.message.label")} 
-            placeholder={t("contact.form.message.placeholder")} 
+            label={t("component.contact-form.message.label")} 
+            placeholder={t("component.contact-form.message.placeholder")} 
             required 
         />
 
         <CheckboxField 
             id="consent" 
             name="consent" 
-            label={t("contact.form.consent.label")} 
-            description={t("contact.form.consent.description")} 
+            label={t("component.contact-form.consent.label")} 
+            description={t("component.contact-form.consent.description")} 
             required 
         />
     </div>
@@ -74,7 +73,7 @@ const t = getTranslations(lang);
         id="submit-btn"
         class="w-full md:w-auto px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors"
     >
-        {t("contact.form.btn.default")}
+        {t("component.contact-form.button.idle")}
     </button>
 </form>
 
@@ -107,7 +106,6 @@ const t = getTranslations(lang);
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        // Clear old errors
         document.querySelectorAll('[id^="error-"]').forEach(el => {
             el.classList.add("hidden");
             el.textContent = "";
@@ -152,11 +150,9 @@ const t = getTranslations(lang);
                 return;
             }
 
-            // --- SUCCESS STATE ---
             form.reset();
             clearDraft();
 
-            // Dispatch the custom event to trigger the universal Toast
             window.dispatchEvent(new CustomEvent("show-toast", {
                 detail: {
                     title: i18n.toastTitle,
@@ -164,7 +160,6 @@ const t = getTranslations(lang);
                 }
             }));
 
-            // Button UI feedback
             submitBtn.textContent = i18n.btnSent;
             submitBtn.classList.replace("bg-primary", "bg-green-600");
 
@@ -175,7 +170,6 @@ const t = getTranslations(lang);
             }, 3000);
 
         } catch (err) {
-            // THIS catches the "User went into a train tunnel" network failure
             console.error("Fatal network error:", err);
             
             if (window.turnstile) {

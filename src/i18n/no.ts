@@ -109,6 +109,30 @@ export const no = {
 	// Components
 	// -------------------
 
+	// Toast
+	"component.toast.success": "Vellykket!",
+
+	// Contact Form
+	"component.contact-form.name.label": "Navn",
+	"component.contact-form.name.placeholder": "Ola Nordmann",
+	"component.contact-form.phone.label": "Telefon",
+	"component.contact-form.phone.placeholder": "+47 999 99 999",
+	"component.contact-form.email.label": "E-post",
+	"component.contact-form.email.placeholder": "ola@eksempel.no",
+	"component.contact-form.message.label": "Kort beskrivelse av prosjektet",
+	"component.contact-form.message.placeholder":
+		"Fortell oss litt om hva du ønsker hjelp til...",
+	"component.contact-form.consent.label": "Jeg samtykker",
+	"component.contact-form.consent.description":
+		"Jeg godtar at Saga Byggservice lagrer mine detaljer for å kunne svare på min henvendelse.",
+	"component.contact-form.button.idle": "Send henvendelse",
+	"component.contact-form.button.sending": "Sender...",
+	"component.contact-form.button.success": "Sendt!",
+	"component.contact-form.error.generic": "Noe gikk galt under sending: ",
+	"component.contact-form.toast.success-title": "Melding sendt!",
+	"component.contact-form.toast.success-message":
+		"Vi tar kontakt med deg så snart som mulig.",
+
 	// -------------------
 	// Others
 	// -------------------
